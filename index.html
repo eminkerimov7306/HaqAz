@@ -1,21 +1,178 @@
 <!DOCTYPE html>
 <html lang="az">
-<head>     
+<head>
     <meta charset="UTF-8">
-    <title>HaqAz</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HaqAz — İmadəddin Nəsimi haqqında məqalə, həyatı və fəlsəfi irsi.">
+    <title>HaqAz — İmadəddin Nəsimi</title>
     <link rel="icon" type="image/png" href="Gemini_Generated_Image_db0bc294a17f5732.png?v=7">
     <link rel="shortcut icon" type="image/png" href="Gemini_Generated_Image_db0bc294a17f5732.png?v=7">
-     <meta name="google-site-verification" content="x4STLIJeBF6IVI36AAefm486Lq233vVr9dUyp5m6Q84" />
+    <style>
+        :root {
+            --bg: #0e1116;
+            --card: #161b22;
+            --text: #e6edf3;
+            --muted: #9da7b3;
+            --accent: #d4af37;
+            --accent-soft: rgba(212, 175, 55, 0.14);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 32px 18px 56px;
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+            background:
+                radial-gradient(circle at top right, rgba(212, 175, 55, 0.12), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(56, 139, 253, 0.10), transparent 45%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 22px 26px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+            margin-bottom: 24px;
+        }
+
+        .logo {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-size: 1.75rem;
+            letter-spacing: 0.5px;
+            color: var(--accent);
+        }
+
+        .brand-sub {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 0.98rem;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 290px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        article {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px 30px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+        }
+
+        article h1 {
+            margin: 0 0 18px;
+            font-size: 1.45rem;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        article p {
+            margin: 0 0 16px;
+            font-size: 1.04rem;
+            color: var(--text);
+        }
+
+        article p:last-child {
+            margin-bottom: 0;
+        }
+
+        aside {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
+            text-align: center;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+        }
+
+        aside img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            display: block;
+            border: 1px solid var(--border);
+        }
+
+        .caption {
+            margin-top: 12px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            margin-top: 28px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 760px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <meta name="google-site-verification" content="x4STLIJeBF6IVI36AAefm486Lq233vVr9dUyp5m6Q84" />
 </head>
 <body>
-    <h4>XIV əsrin sonu – XV əsrin əvvəllərində yaşayan İmadəddin Nəsimi Azərbaycan və ümumilikdə Şərq ədəbiyyatının ən parlaq simalarından biridir. O, yalnız mahir qəzəl ustası kimi deyil, həm də insan ləyaqətini, azad düşüncəni və mənəvi kamilliyi uca tutan dərin fəlsəfi dünyagörüşün daşıyıcısı kimi tarixdə iz qoymuşdur.
+    <div class="container">
+        <header>
+            <img class="logo" src="Gemini_Generated_Image_db0bc294a17f5732.png?v=7" alt="HaqAz loqosu">
+            <div>
+                <h2 class="brand-title">HaqAz</h2>
+                <p class="brand-sub">Söz, fəlsəfə və tarix səhifəsi</p>
+            </div>
+        </header>
 
-Nəsimi yaradıcılığının əsas özəyi hürufilik fəlsəfəsi ilə sıx bağlıdır. Bu təlimdə insan kainatın kiçik modeli, söz və hərf isə həqiqətin açarı sayılır. Şair öz şeirlərində zahiri ehkamlardan çox, daxili saflığı, sevgini və insanın öz mahiyyətini dərk etməsini önə çəkir. Onun yaradıcılığının tarixi əhəmiyyətini artıran mühüm cəhətlərdən biri də Azərbaycan türkcəsinin bədii ifadə imkanlarını misilsiz səviyyəyə yüksəltməsidir.
+        <div class="content-grid">
+            <article>
+                <h1>İmadəddin Nəsimi</h1>
+                <p>XIV əsrin sonu – XV əsrin əvvəllərində yaşayan İmadəddin Nəsimi Azərbaycan və ümumilikdə Şərq ədəbiyyatının ən parlaq simalarından biridir. O, yalnız mahir qəzəl ustası kimi deyil, həm də insan ləyaqətini, azad düşüncəni və mənəvi kamilliyi uca tutan dərin fəlsəfi dünyagörüşün daşıyıcısı kimi tarixdə iz qoymuşdur.</p>
+                <p>Nəsimi yaradıcılığının əsas özəyi hürufilik fəlsəfəsi ilə sıx bağlıdır. Bu təlimdə insan kainatın kiçik modeli, söz və hərf isə həqiqətin açarı sayılır. Şair öz şeirlərində zahiri ehkamlardan çox, daxili saflığı, sevgini və insanın öz mahiyyətini dərk etməsini önə çəkir. Onun yaradıcılığının tarixi əhəmiyyətini artıran mühüm cəhətlərdən biri də Azərbaycan türkcəsinin bədii ifadə imkanlarını misilsiz səviyyəyə yüksəltməsidir.</p>
+                <p>Nəsiminin şeirlərindəki cəsarət, dogmalara meydan oxuyan pafos dövrünün hakim dairələri ilə kəskin ziddiyyət yaradırdı. O, təqiblərdən və sürgünlərdən çəkinmədən öz amalını müdafiə etdi. Hələb şəhərində faciəli edamı şairin bədənini tarixdən silsə də, onun əqidəsini daha da əfsanələşdirdi: Nəsimi azad sözün simvoluna çevrildi.</p>
+                <p>Bu gün İmadəddin Nəsimi irsi həm ədəbiyyatşünaslıq, həm də fəlsəfi fikir tarixi üçün tükənməz mənbədir. Onun misraları göstərir ki, həqiqi sənət zamanın sərhədlərini aşır və insanın özünüaxtarış yolunda daim bələdçi rolunu oynayır.</p>
+            </article>
 
-Nəsiminin şeirlərindəki cəsarət, dogmalara meydan oxuyan pafos dövrünün hakim dairələri ilə kəskin ziddiyyət yaradırdı. O, təqiblərdən və sürgünlərdən çəkinmədən öz amalını müdafiə etdi. Hələb şəhərində faciəli edamı şairin bədənini tarixdən silsə də, onun əqidəsini daha da əfsanələşdirdi: Nəsimi azad sözün simvoluna çevrildi.
+            <aside>
+                <img src="https://comunicom.ru/images/Poets/Nasimi.jpg" alt="İmadəddin Nəsimi">
+                <div class="caption">İmadəddin Nəsimi</div>
+            </aside>
+        </div>
 
-Bu gün İmadəddin Nəsimi irsi həm ədəbiyyatşünaslıq, həm də fəlsəfi fikir tarixi üçün tükənməz mənbədir. Onun misraları göstərir ki, həqiqi sənət zamanın sərhədlərini aşır və insanın özünüaxtarış yolunda daim bələdçi rolunu oynayır.</h4>
-
-    <img src="https://comunicom.ru/images/Poets/Nasimi.jpg" alt="İmadəddin Nəsimi" width="300">
+        <footer>HaqAz · GitHub Pages</footer>
+    </div>
 </body>
 </html>
