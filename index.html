@@ -43,12 +43,12 @@
         }
 
         .topbar-inner {
-            max-width: 1120px;
+            max-width: 1160px;
             margin: 0 auto;
             padding: 14px 18px;
             display: flex;
             align-items: center;
-            gap: 18px;
+            gap: 16px;
         }
 
         .brand {
@@ -78,7 +78,7 @@
         .search-wrap {
             position: relative;
             flex: 1;
-            max-width: 560px;
+            max-width: 540px;
         }
 
         .search-input {
@@ -106,6 +106,36 @@
             color: var(--muted);
             font-size: 0.95rem;
             pointer-events: none;
+        }
+
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .lang-btn {
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--muted);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .lang-btn:hover {
+            color: var(--text);
+            border-color: rgba(212, 175, 55, 0.45);
+        }
+
+        .lang-btn.active {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-color: var(--accent);
         }
 
         .suggestions {
@@ -153,7 +183,7 @@
         .suggestion-empty { padding: 14px; color: var(--muted); font-size: 0.92rem; text-align: center; }
 
         .container {
-            max-width: 1120px;
+            max-width: 1160px;
             margin: 0 auto;
             padding: 36px 18px 60px;
         }
@@ -174,7 +204,7 @@
 
         .hero p {
             margin: 12px auto 0;
-            max-width: 700px;
+            max-width: 720px;
             color: var(--muted);
             font-size: 1.05rem;
         }
@@ -311,9 +341,9 @@
 
         footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 0.9rem; }
 
-        @media (max-width: 780px) {
-            .topbar-inner { flex-direction: column; align-items: stretch; gap: 10px; }
-            .brand { justify-content: center; }
+        @media (max-width: 860px) {
+            .topbar-inner { flex-wrap: wrap; }
+            .search-wrap { order: 3; max-width: 100%; flex-basis: 100%; }
             .detail-grid { grid-template-columns: 1fr; }
         }
     </style>
@@ -338,14 +368,20 @@
                 >
                 <div id="suggestions" class="suggestions"></div>
             </div>
+
+            <div class="lang-switch" aria-label="Language switcher">
+                <button type="button" class="lang-btn active" data-lang="az">AZ</button>
+                <button type="button" class="lang-btn" data-lang="ru">RU</button>
+                <button type="button" class="lang-btn" data-lang="en">EN</button>
+            </div>
         </div>
     </header>
 
     <main class="container">
         <section id="listView">
             <div class="hero">
-                <h1>Azərbaycan Tarixi</h1>
-                <p>Azərbaycan elminə, fəlsəfəsinə, texnologiyasına və ədəbiyyatına dərin iz qoymuş böyük alim və mütəfəkkirlər.</p>
+                <h1 id="heroTitle">Azərbaycan Tarixi</h1>
+                <p id="heroSubtitle">Azərbaycan elminə, fəlsəfəsinə, texnologiyasına və ədəbiyyatına dərin iz qoymuş böyük alim və mütəfəkkirlər.</p>
             </div>
             <div id="cardsGrid" class="grid"></div>
         </section>
@@ -365,92 +401,272 @@
             </div>
         </section>
 
-        <footer>HaqAz · Azərbaycan Tarixi · GitHub Pages</footer>
+        <footer id="footerText">HaqAz · Azərbaycan Tarixi · GitHub Pages</footer>
     </main>
 
     <script>
         const FALLBACK_IMAGE = "Gemini_Generated_Image_db0bc294a17f5732.png?v=7";
 
+        const UI_TEXT = {
+            az: {
+                pageTitle: "HaqAz — Azərbaycan Tarixi",
+                heroTitle: "Azərbaycan Tarixi",
+                heroSubtitle: "Azərbaycan elminə, fəlsəfəsinə, texnologiyasına və ədəbiyyatına dərin iz qoymuş böyük alim və mütəfəkkirlər.",
+                searchPlaceholder: "Alim və ya sahə axtar (məs: Nəsimi, Tusi, kimya)...",
+                backBtn: "← Bütün şəxsiyyətlərə qayıt",
+                noResults: (q) => `“${q}” üzrə nəticə tapılmadı`,
+                footer: "HaqAz · Azərbaycan Tarixi · GitHub Pages"
+            },
+            ru: {
+                pageTitle: "HaqAz — История Азербайджана",
+                heroTitle: "История Азербайджана",
+                heroSubtitle: "Великие учёные и мыслители, оставившие глубокий след в науке, философии, технологиях и литературе Азербайджана.",
+                searchPlaceholder: "Поиск учёного или области (напр.: Насими, Туси, химия)...",
+                backBtn: "← Назад ко всем личностям",
+                noResults: (q) => `По запросу «${q}» ничего не найдено`,
+                footer: "HaqAz · История Азербайджана · GitHub Pages"
+            },
+            en: {
+                pageTitle: "HaqAz — History of Azerbaijan",
+                heroTitle: "History of Azerbaijan",
+                heroSubtitle: "Great scholars and thinkers who shaped Azerbaijani science, philosophy, technology, and literature.",
+                searchPlaceholder: "Search scholar or field (e.g., Nasimi, Tusi, chemistry)...",
+                backBtn: "← Back to all figures",
+                noResults: (q) => `No results found for “${q}”`,
+                footer: "HaqAz · History of Azerbaijan · GitHub Pages"
+            }
+        };
+
         const scholars = [
             {
                 id: "nasimi",
-                name: "İmadəddin Nəsimi",
                 years: "1369–1417",
-                field: "Şair, mütəfəkkir, hürufilik fəlsəfəsi",
                 image: "https://comunicom.ru/images/Poets/Nasimi.jpg",
-                paragraphs: [
-                    "XIV əsrin sonu və XV əsrin əvvəlləri Şərq fikir tarixində həm böyük poeziyanın, həm də kəskin mənəvi sınaqların dövrü idi. İmadəddin Nəsimi məhz bu qovşaqda ortaya çıxaraq sözü sadəcə estetik bəzək olmaqdan çıxardı və onu insanın daxili azadlığının, ləyaqətinin və kosmik idrakının manifestinə çevirdi. Onun yaradıcılığında lirika ilə fəlsəfə bir-birindən ayrılmır; hər misra həm bədii nəfəs, həm də dünyanı anlamaq cəhdidir.",
-                    "Nəsimi düşüncəsinin əsas dayağı hürufilik təlimi olsa da, şair onu quru sxemə qapatmır. İnsan onun şeirlərində kainatın kiçik aynası, dil və məna isə həqiqətə aparan körpüdür. O, zahiri qaydaların və formalizmın arxasında gizlənən riyakarlığı tənqid edərək, həqiqi yaxınlığın sevgi, dərk və daxili bütövlüklə mümkün olduğunu göstərirdi. Eyni zamanda, Azərbaycan türkcəsinin qəzəl və tarsiya janrlarında bu qədər dərin fəlsəfi yük daşıya bilməsi dilimizin tarixi imkanlarını bütün Şərqə sübut etdi.",
-                    "Nəsiminin faciəsi onun zəifliyindən yox, məhz güzəştsizliyindən doğurdu. Dövrünün siyasi və dini strukturları ilə toqquşan azad söz sürgünlərlə, təqiblərlə və nəhayət Hələbdəki edamla qarşılaşdı. Lakin tarix paradoksal şəkildə işlədi: fiziki cəza şairin səsini boğmaq əvəzinə, onu əfsanəvi simvola, hər hansı təzyiq qarşısında əyilməyən mənəvi arxetipə çevirdi.",
-                    "Bu gün Nəsimi irsi həm ədəbiyyatşünaslıq, həm də fəlsəfi antropologiya üçün canlı suallar doğurur. O bizə xatırladır ki, mədəniyyəti yaşadan təkcə qorunan abidələr deyil, həm də öz həqiqətini deməyə cəsarət edən insanlardır."
-                ]
+                i18n: {
+                    az: {
+                        name: "İmadəddin Nəsimi",
+                        field: "Şair, mütəfəkkir, hürufilik fəlsəfəsi",
+                        paragraphs: [
+                            "XIV əsrin sonu və XV əsrin əvvəlləri Şərq fikir tarixində həm böyük poeziyanın, həm də kəskin mənəvi sınaqların dövrü idi. İmadəddin Nəsimi məhz bu qovşaqda ortaya çıxaraq sözü sadəcə estetik bəzək olmaqdan çıxardı və onu insanın daxili azadlığının, ləyaqətinin və kosmik idrakının manifestinə çevirdi.",
+                            "Nəsimi düşüncəsinin əsas dayağı hürufilik təlimi olsa da, şair onu quru sxemə qapatmır. İnsan onun şeirlərində kainatın kiçik aynası, dil və məna isə həqiqətə aparan körpüdür. Azərbaycan türkcəsinin qəzəl və tarsiya janrlarında bu qədər dərin fəlsəfi yük daşıya bilməsi dilimizin tarixi imkanlarını bütün Şərqə sübut etdi.",
+                            "Nəsiminin faciəsi onun zəifliyindən yox, məhz güzəştsizliyindən doğurdu. Hələbdəki edam şairin səsini boğmaq əvəzinə, onu əfsanəvi simvola, hər hansı təzyiq qarşısında əyilməyən mənəvi arxetipə çevirdi.",
+                            "Bu gün Nəsimi irsi həm ədəbiyyatşünaslıq, həm də fəlsəfi antropologiya üçün canlı suallar doğurur və azad sözün məsuliyyətini xatırladır."
+                        ]
+                    },
+                    ru: {
+                        name: "Имадеддин Насими",
+                        field: "Поэт, мыслитель, философия хуруфизма",
+                        paragraphs: [
+                            "Конец XIV и начало XV века стали для восточной мысли временем великой поэзии и суровых духовных испытаний. Имадеддин Насими превратил слово из простого украшения в манифест внутренней свободы, достоинства и космического познания.",
+                            "Опираясь на учение хуруфизма, поэт не замыкал его в сухих схемах: человек в его стихах — зеркало мироздания, а азербайджанский язык обрел в его газелях исключительную философскую глубину.",
+                            "Трагедия Насими выросла из его бескомпромиссности. Казнь в Алеппо не заглушила его голос, а сделала символом несгибаемой духовной стойкости.",
+                            "Сегодня наследие Насими остаётся живым источником для литературоведения и философии."
+                        ]
+                    },
+                    en: {
+                        name: "Imadaddin Nasimi",
+                        field: "Poet, thinker, Hurufism philosophy",
+                        paragraphs: [
+                            "The late 14th and early 15th centuries were an era of great poetry and severe spiritual trials. Imadaddin Nasimi elevated poetry into a manifesto of inner freedom, dignity, and cosmic awareness.",
+                            "Rooted in Hurufism yet never confined by dogma, his works present humanity as a reflection of the cosmos while raising Azerbaijani Turkic to remarkable philosophical heights.",
+                            "His execution in Aleppo did not silence his legacy; instead, it turned him into an enduring archetype of intellectual courage.",
+                            "Today Nasimi remains a vital reference point in literary history and philosophy."
+                        ]
+                    }
+                }
             },
             {
                 id: "tusi",
-                name: "Nəsirəddin Tusi",
                 years: "1201–1274",
-                field: "Astronomiya, riyaziyyat, fəlsəfə",
                 image: "https://i.pinimg.com/736x/fd/e9/2e/fde92e096cfc54e5b6b3479c6b442f2e.jpg",
-                paragraphs: [
-                    "Orta əsrlər elm tarixində elə şəxsiyyətlər var ki, bir sahənin çərçivəsinə sığmırlar; Nəsirəddin Tusi məhz belə ensiklopedik zirvədir. Astronomiya, riyaziyyat, məntiq, etika və dövlətçilik düşüncəsi onun əsərlərində vahid intellektual memarlıq kimi birləşir. Tusi üçün elm təcrid olunmuş kabinet məşğuliyyəti deyil, həm təbiətin qanunlarını anlamaq, həm də cəmiyyəti ədalət əsasında tənzimləmək vasitəsi idi.",
-                    "XIII əsrdə onun rəhbərliyi ilə qurulan Marağa rəsədxanası sadəcə müşahidə məntəqəsi deyildi — bu, dövrünün beynəlxalq tədqiqat institutu idi. Müxtəlif ölkələrdən gələn alimlər, dəqiq ölçmə cihazları və zəngin kitabxana kollektiv elmi işin nə qədər uzağa gedə biləcəyini göstərdi. Tusi burada aparılan müşahidələr əsasında “Zici-Elxani” cədvəllərini tərtib etdi.",
-                    "Riyaziyyat və astronomiya tarixində Tusinin adı triqonometriyanın müstəqil elm kimi formalaşması və “Tusi cütü” kimi tanınan həndəsi model ilə qoşa çəkilir. Bu model xətti hərəkətlərin kombinasiyası ilə dairəvi trayektoriyaları izah etməyə imkan verir və sonrakı əsrlərdə nəzəri astronomiyanın inkişafına mühüm təkan vermişdir.",
-                    "“Əxlaqi-Nasiri” isə onun humanitar miqyasını ortaya qoyur: fərdin tərbiyəsi, ailə münasibətləri və dövlət idarəçiliyi burada rasional ardıcıllıqla təhlil edilir. Tusi göstərdi ki, texniki tərəqqi etik məsuliyyətlə tamamlanmayanda natamam qalır."
-                ]
+                i18n: {
+                    az: {
+                        name: "Nəsirəddin Tusi",
+                        field: "Astronomiya, riyaziyyat, fəlsəfə",
+                        paragraphs: [
+                            "Nəsirəddin Tusi orta əsrlər elm tarixində astronomiya, riyaziyyat, məntiq, etika və dövlətçilik düşüncəsini vahid intellektual sistemdə birləşdirən ensiklopedik alimdir.",
+                            "XIII əsrdə onun rəhbərliyi ilə qurulan Marağa rəsədxanası beynəlxalq elmi mərkəzə çevrildi; burada aparılan müşahidələr əsasında “Zici-Elxani” astronomik cədvəlləri tərtib edildi.",
+                            "Triqonometriyanın müstəqil elm kimi formalaşması və “Tusi cütü” modeli sonrakı əsrlərdə nəzəri astronomiyanın inkişafına mühüm təkan verdi.",
+                            "“Əxlaqi-Nasiri” əsəri isə elmi biliklərin etik və ictimai məsuliyyətlə tamamlanmalı olduğunu göstərir."
+                        ]
+                    },
+                    ru: {
+                        name: "Насиреддин Туси",
+                        field: "Астрономия, математика, философия",
+                        paragraphs: [
+                            "Насиреддин Туси — энциклопедический учёный средневековья, объединивший астрономию, математику, логику, этику и государственную мысль.",
+                            "Основанная под его руководством Марагинская обсерватория стала международным научным центром, где были составлены таблицы «Зидж Ильхани».",
+                            "Становление тригонометрии как самостоятельной науки и модель «пары Туси» оказали огромное влияние на развитие теоретической астрономии.",
+                            "Трактат «Насирова этика» подчёркивает неразрывную связь науки и нравственной ответственности."
+                        ]
+                    },
+                    en: {
+                        name: "Nasir al-Din al-Tusi",
+                        field: "Astronomy, mathematics, philosophy",
+                        paragraphs: [
+                            "Al-Tusi was a medieval polymath who united astronomy, mathematics, logic, ethics, and statecraft within a single intellectual framework.",
+                            "The Maragheh Observatory built under his leadership became a major international research hub and produced the Zij-i Ilkhani tables.",
+                            "His work in trigonometry and the Tusi couple geometric model strongly influenced later theoretical astronomy.",
+                            "The Nasirean Ethics remains a landmark treatise connecting knowledge with moral responsibility."
+                        ]
+                    }
+                }
             },
             {
                 id: "bahmanyar",
-                name: "Bəhmənyar əl-Azərbaycani",
                 years: "993–1066",
-                field: "Fəlsəfə, məntiq, peripatetizm",
                 image: "https://avatars.mds.yandex.net/i?id=a87a2c8fee4e0a78240b0e93126b8742_l-5309200-images-thumbs&n=13",
-                paragraphs: [
-                    "XI əsr Azərbaycan fəlsəfi məktəbindən söz düşəndə Bəhmənyar əl-Azərbaycani adı təkcə İbn Sinanın şagirdi kimi deyil, müstəqil sistem qurucusu kimi səslənməlidir. O, müəlliminin irsini mexaniki təkrarlamadı; sualları dərinləşdirdi, anlayışlar arasındakı məntiqi bağları daha sərt və aydın şəkildə yenidən qurdu.",
-                    "Şərq peripatetizminin inkişafında Bəhmənyarın əsas gücü metafizika ilə məntiqin vəhdətindədir. Substansiya, səbəbiyyət, zərurət və mümkünlük kateqoriyaları onun traktatlarında təsadüfi mübahisə mövzusu yox, varlığın quruluşunu açan alətlərdir. O, ağılla təcrübə arasında kəskin uçurum yaratmadan, idrakın mərhələlərini ardıcıl izah etməyə çalışırdı.",
-                    "“Ət-Təhsil” əsəri əsrlər boyu mədrəsə ənənəsində etibarlı bələdçi rolunu oynayıb. Burada mürəkkəb fəlsəfi terminlər sistemsiz yığım kimi deyil, məntiqi iyerarxiya daxilində təqdim olunur; bu da həm tələbələr, həm də sonrakı şərhçilər üçün əsas istinad nöqtəsinə çevrilib.",
-                    "Bəhmənyarın yaradıcılığı orta əsrlər Azərbaycanının dünya fəlsəfə xəritəsindəki yerini aydın göstərir: bu torpaq təkcə sənətkarlar deyil, həm də abstrakt düşüncənin ən incə qatlarını işləyən filosoflar yetişdirib."
-                ]
+                i18n: {
+                    az: {
+                        name: "Bəhmənyar əl-Azərbaycani",
+                        field: "Fəlsəfə, məntiq, peripatetizm",
+                        paragraphs: [
+                            "Bəhmənyar əl-Azərbaycani XI əsr Azərbaycan fəlsəfi məktəbinin görkəmli nümayəndəsi və İbn Sinanın ən istedadlı şagirdlərindən biridir.",
+                            "Şərq peripatetizmini inkişaf etdirərək substansiya, səbəbiyyət, zərurət və mümkünlük kateqoriyalarını dərin məntiqi ardıcıllıqla təhlil etmişdir.",
+                            "“Ət-Təhsil” əsəri əsrlər boyu Şərq mədrəsələrində məntiq və metafizika üzrə əsas mənbələrdən biri olmuşdur.",
+                            "Onun irsi orta əsrlər Azərbaycanının dünya fəlsəfə xəritəsindəki mövqeyini təsdiqləyir."
+                        ]
+                    },
+                    ru: {
+                        name: "Бахманьяр аль-Азербайджани",
+                        field: "Философия, логика, перипатетизм",
+                        paragraphs: [
+                            "Бахманьяр аль-Азербайджани — выдающийся представитель азербайджанской философской школы XI века и один из сильнейших учеников Ибн Сины.",
+                            "Развивая восточный перипатетизм, он выстроил строгий логический анализ категорий субстанции, причинности и необходимости.",
+                            "Его труд «Ат-Тахсил» на протяжении столетий служил авторитетным пособием по логике и метафизике.",
+                            "Наследие Бахманьяра подтверждает высокий статус средневековой философской мысли Азербайджана."
+                        ]
+                    },
+                    en: {
+                        name: "Bahmanyar al-Azarbayjani",
+                        field: "Philosophy, logic, Peripateticism",
+                        paragraphs: [
+                            "Bahmanyar was a leading 11th-century philosopher from Azerbaijan and one of Ibn Sina's most accomplished students.",
+                            "Advancing Eastern Peripateticism, he systematically examined substance, causality, necessity, and possibility.",
+                            "His book Al-Tahsil served for centuries as a core reference in logic and metaphysics.",
+                            "His work highlights Azerbaijan's enduring place in medieval philosophical history."
+                        ]
+                    }
+                }
             },
             {
                 id: "nizami",
-                name: "Nizami Gəncəvi",
                 years: "1141–1209",
-                field: "Şair, mütəfəkkir, humanizm",
                 image: "https://avatars.mds.yandex.net/i?id=b1e10478a24aca118c73c4a8eedd9bd24a450b62-9181720-images-thumbs&n=13",
-                paragraphs: [
-                    "Nizami Gəncəvi poeziyası XII əsr mədəniyyətinin ən zəngin ensiklopediyalarından biridir. O, “Xəmsə”ni təşkil edən beş poemasında — “Sirlər xəzinəsi”, “Xosrov və Şirin”, “Leyli və Məcnun”, “Yeddi gözəl” və “İskəndərnamə”də — insan xarakterinin mürəkkəbliyini, əxlaqi seçimləri və tarixi yaddaşı eyni bədii çərçivədə birləşdirib.",
-                    "Nizaminin humanizmi bəsit idealizmdən uzaqdır. Onun qəhrəmanları səhv edirlər, tərəddüd edirlər, böyüyürlər və nəticələrlə üzləşirlər. İstər hökmdar obrazlarında ədalət axtarışı, istərsə də məhəbbət süjetlərində daxili azadlıq olsun, şair daim gücün mənəvi nəzarət altında saxlanılmasını tələb edir.",
-                    "Mətnlərinin arxasında ciddi elmi və mədəni hazırlıq dayanır: astronomiya metaforaları, tibbi müşahidələr, musiqi estetikası və coğrafi təsəvvürlər süjetin daxili ritminə hopub. Buna görə də Nizami əsərləri təkcə oxunmur, həm də dövrünün dünyagörüşünü oxumağa imkan verir.",
-                    "“Xəmsə” ənənəsi sonrakı əsrlərdə həm Şərq, həm də Qərb ədəbi düşüncəsi üçün dialoq məkanı yaratdı. Nizami göstərdi ki, milli köklərə söykənən əsər yalnız o zaman ölməz olur ki, ümumbəşəri ağrı və ümidləri ifadə etsin."
-                ]
+                i18n: {
+                    az: {
+                        name: "Nizami Gəncəvi",
+                        field: "Şair, mütəfəkkir, humanizm",
+                        paragraphs: [
+                            "Nizami Gəncəvi “Xəmsə”ni təşkil edən beş poemasında insan xarakterinin mürəkkəbliyini, əxlaqi seçimləri və tarixi yaddaşı birləşdirmişdir.",
+                            "Onun humanizmi bəsit idealizmdən uzaqdır; qəhrəmanları yanılır, böyüyür və gücün ədalətə tabe edilməsinin vacibliyini göstərirlər.",
+                            "Əsərlərində astronomiya, təbabət, musiqi və coğrafiyaya dair dərin biliklər poetik toxumaya üzvi daxil edilib.",
+                            "“Xəmsə” ənənəsi Şərq və Qərb ədəbiyyatında dialoq və bədii meyar kimi yaşayır."
+                        ]
+                    },
+                    ru: {
+                        name: "Низами Гянджеви",
+                        field: "Поэт, мыслитель, гуманизм",
+                        paragraphs: [
+                            "В пяти поэмах «Хамсе» Низами Гянджеви соединил психологическую глубину, моральный выбор и историческую память.",
+                            "Его гуманизм лишён примитивной идеализации: герои ошибаются, взрослеют и напоминают, что власть должна служить справедливости.",
+                            "В ткань поэм органично вплетены знания по астрономии, медицине, музыке и географии.",
+                            "Традиция «Хамсе» остаётся важным ориентиром мировой литературы."
+                        ]
+                    },
+                    en: {
+                        name: "Nizami Ganjavi",
+                        field: "Poet, thinker, humanism",
+                        paragraphs: [
+                            "Across the five poems of the Khamsa, Nizami Ganjavi intertwined psychological depth, moral choice, and historical memory.",
+                            "His humanism avoids naive idealism, portraying characters who struggle, grow, and test power against justice.",
+                            "His verses weave together astronomy, medicine, music theory, and geography.",
+                            "The Khamsa tradition continues to resonate across world literature."
+                        ]
+                    }
+                }
             },
             {
                 id: "mammadaliyev",
-                name: "Yusif Məmmədəliyev",
                 years: "1905–1961",
-                field: "Kimya, neft-kimya sənayesi",
                 image: "https://avatars.mds.yandex.net/i?id=92bed705dbc67d8d03da80a9547b0350c9b501f9-4564518-images-thumbs&n=13",
-                paragraphs: [
-                    "XX əsr Azərbaycan elminin modernləşməsində Yusif Məmmədəliyevin rolu həm laboratoriya kəşfləri, həm də institusional quruculuq baxımından ölçülür. Ordubaddan başlanan elmi yol onu neft-kimya elminin ən nüfuzlu simalarından birinə çevirdi.",
-                    "Onun ən tanınmış nailiyyəti neft qazlarının emalı yolu ilə aviasiya üçün yüksək oktanlı yanacağın alınmasının yeni üsuludur. Bu tədqiqat İkinci Dünya müharibəsi dövründə tətbiqi elmin nə qədər həlledici strateji amil olduğunu göstərdi; paralel olaraq katalitik alkilləşmə və polimerləşmə sahələrində fundamental işlər aparıldı.",
-                    "Məmmədəliyev Azərbaycan neftini sadəcə xammal kimi deyil, mürəkkəb kimyəvi sintezin bazası kimi görürdü. Bu yanaşma sonrakı onilliklərdə sənaye, materialşünaslıq və elmi-texniki kadr hazırlığı üçün istiqamətverici oldu.",
-                    "Azərbaycan Elmlər Akademiyasının prezidenti və Bakı Dövlət Universitetinin rektoru kimi fəaliyyəti isə göstərdi ki, böyük alim öz elmini yalnız öz adında saxlamır, onu yeni nəslin institutlarına çevirir."
-                ]
+                i18n: {
+                    az: {
+                        name: "Yusif Məmmədəliyev",
+                        field: "Kimya, neft-kimya sənayesi",
+                        paragraphs: [
+                            "Yusif Məmmədəliyev Azərbaycan elminin modernləşməsində həm laboratoriya kəşfləri, həm də elmi institutların qurulması ilə seçilir.",
+                            "Neft qazlarının emalı əsasında aviasiya üçün yüksək oktanlı yanacağın alınmasının yeni üsulu strateji əhəmiyyət daşımışdır.",
+                            "Katalitik alkilləşmə və polimer kimyası sahəsindəki işləri Azərbaycan neftinin elmi potensialını genişləndirmişdir.",
+                            "Azərbaycan Elmlər Akademiyasının prezidenti və BDU-nun rektoru kimi yeni nəsil alimlərin yetişməsinə töhfə vermişdir."
+                        ]
+                    },
+                    ru: {
+                        name: "Юсиф Мамедалиев",
+                        field: "Химия, нефтехимическая промышленность",
+                        paragraphs: [
+                            "Юсиф Мамедалиев сыграл ключевую роль в модернизации науки Азербайджана как исследователь и организатор.",
+                            "Разработанный им метод получения высокооктанового авиационного топлива из нефтяных газов имел стратегическое значение.",
+                            "Работы по каталитическому алкилированию и химии полимеров раскрыли научный потенциал бакинской нефти.",
+                            "На посту президента АН Азербайджана и ректора БГУ он подготовил целую плеяду учёных."
+                        ]
+                    },
+                    en: {
+                        name: "Yusif Mammadaliyev",
+                        field: "Chemistry, petrochemicals",
+                        paragraphs: [
+                            "Yusif Mammadaliyev shaped modern Azerbaijani science both in the laboratory and as an institution builder.",
+                            "His method for producing high-octane aviation fuel from refinery gases carried major strategic impact.",
+                            "Research in catalytic alkylation and polymer chemistry expanded the scientific scope of petroleum refining.",
+                            "As President of the Academy of Sciences and Rector of BSU, he mentored generations of researchers."
+                        ]
+                    }
+                }
             },
             {
                 id: "zadeh",
-                name: "Lütfi Zadə",
                 years: "1921–2017",
-                field: "Riyaziyyat, kompüter elmləri, süni intellekt",
                 image: "https://avatars.dzeninfra.ru/get-zen_doc/3001030/pub_5ed0d82fe45c590ae627db6e_5ed0d9520716447d3111de36/scale_1200",
-                paragraphs: [
-                    "Müasir hesablama elminin ən böyük dönüş nöqtələrindən biri Lütfi Zadənin 1965-ci ildə irəli sürdüyü “qeyri-səlis məntiq” (Fuzzy Logic) nəzəriyyəsidir. Klassik mühəndislik uzun müddət dünyanı sərt ikiliklə — doğru və ya yalan, sıfır və ya bir — modelləşdirməyə çalışırdı, halbuki real həyatın böyük hissəsi dərəcəli və qeyri-müəyyəndir.",
-                    "Zadə bu qeyri-müəyyənliyi qeyri-elmi boşluq kimi yox, dəqiq riyazi dilin mövzusu kimi qəbul etdi. Qeyri-səlis çoxluqlar və idarəetmə qaydaları sayəsində sistemlər tam dəqiq ölçmə olmadığı hallarda belə sabit və ağıllı qərarlar verə bildi.",
-                    "Bu ideyanın praktik təsiri gözləniləndən də geniş oldu: aviasiya və nəqliyyat sistemlərindən tutmuş tibbi diaqnostikaya, kameralara, kondisionerlərə və müasir süni intellekt arxitekturalarına qədər milyonlarla cihaz bu məntiqdən bəhrələnir.",
-                    "Berkli Universitetində formalaşdırdığı elmi mühitlə Lütfi Zadə sübut etdi ki, texnoloji sıçrayışlar çox vaxt yeni avadanlıqdan yox, köhnə fərziyyəni şübhə altına alan bir anlayışdan başlayır."
-                ]
+                i18n: {
+                    az: {
+                        name: "Lütfi Zadə",
+                        field: "Riyaziyyat, kompüter elmləri, süni intellekt",
+                        paragraphs: [
+                            "Lütfi Zadənin 1965-ci ildə irəli sürdüyü “qeyri-səlis məntiq” (Fuzzy Logic) nəzəriyyəsi hesablama elmində dönüş nöqtəsi oldu.",
+                            "O, qeyri-müəyyənlik və dərəcəlilik anlayışlarını dəqiq riyazi dilə gətirərək ənənəvi ikili məntiqin hüdudlarını genişləndirdi.",
+                            "Bu yanaşma süni intellekt, nəqliyyat idarəetməsi, tibbi diaqnostika və məişət texnikasında geniş tətbiqini tapdı.",
+                            "Berkli Universitetindəki elmi məktəbi müasir texnologiyaların fəlsəfi və riyazi əsaslarını yenilədi."
+                        ]
+                    },
+                    ru: {
+                        name: "Лютфи Заде",
+                        field: "Математика, информатика, искусственный интеллект",
+                        paragraphs: [
+                            "Теория нечёткой логики (Fuzzy Logic), представленная Лютфи Заде в 1965 году, стала поворотным этапом в информатике.",
+                            "Он описал неопределённость и степень истинности строгим математическим языком, расширив рамки бинарной логики.",
+                            "Этот подход нашёл применение в ИИ, транспорте, медицинской диагностике и бытовой электронике.",
+                            "Научная школа Заде в Беркли обновила математические основы современных систем управления."
+                        ]
+                    },
+                    en: {
+                        name: "Lotfi A. Zadeh",
+                        field: "Mathematics, computer science, AI",
+                        paragraphs: [
+                            "Lotfi Zadeh's 1965 fuzzy logic theory marked a major turning point in computing and control systems.",
+                            "He formalized vagueness and degrees of truth mathematically, moving beyond strict binary constraints.",
+                            "Fuzzy logic now underpins applications across AI, transit control, diagnostics, and consumer electronics.",
+                            "His school at UC Berkeley reshaped the mathematical foundations of modern intelligent systems."
+                        ]
+                    }
+                }
             }
         ];
+
+        const SUPPORTED_LANGS = ["az", "ru", "en"];
+        let currentLang = SUPPORTED_LANGS.includes(localStorage.getItem("haqaz_lang"))
+            ? localStorage.getItem("haqaz_lang")
+            : "az";
+        let currentScholarId = null;
 
         const listView = document.getElementById("listView");
         const detailView = document.getElementById("detailView");
@@ -459,12 +675,19 @@
         const suggestions = document.getElementById("suggestions");
         const backBtn = document.getElementById("backBtn");
         const homeLogo = document.getElementById("homeLogo");
+        const heroTitle = document.getElementById("heroTitle");
+        const heroSubtitle = document.getElementById("heroSubtitle");
+        const footerText = document.getElementById("footerText");
 
         const detailName = document.getElementById("detailName");
         const detailMeta = document.getElementById("detailMeta");
         const detailText = document.getElementById("detailText");
         const detailImg = document.getElementById("detailImg");
         const detailCaption = document.getElementById("detailCaption");
+
+        function getScholarContent(scholar, lang = currentLang) {
+            return scholar.i18n[lang] || scholar.i18n.az;
+        }
 
         function bindFallback(imgEl) {
             imgEl.referrerPolicy = "no-referrer";
@@ -477,19 +700,48 @@
         bindFallback(detailImg);
         document.querySelectorAll("header img").forEach(bindFallback);
 
+        function applyLanguage(lang) {
+            currentLang = SUPPORTED_LANGS.includes(lang) ? lang : "az";
+            localStorage.setItem("haqaz_lang", currentLang);
+            document.documentElement.lang = currentLang;
+
+            const t = UI_TEXT[currentLang];
+            document.title = t.pageTitle;
+            heroTitle.textContent = t.heroTitle;
+            heroSubtitle.textContent = t.heroSubtitle;
+            searchInput.placeholder = t.searchPlaceholder;
+            backBtn.textContent = t.backBtn;
+            footerText.textContent = t.footer;
+
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.lang === currentLang);
+            });
+
+            renderCards();
+            if (currentScholarId) {
+                openScholar(currentScholarId, { scroll: false });
+            }
+            if (suggestions.classList.contains("open")) {
+                showSuggestions(searchInput.value);
+            }
+        }
+
         function renderCards() {
-            cardsGrid.innerHTML = scholars.map(s => `
-                <div class="card" data-id="${s.id}">
-                    <div class="card-img-wrap">
-                        <img src="${s.image}" alt="${s.name}" loading="lazy" referrerpolicy="no-referrer">
+            cardsGrid.innerHTML = scholars.map(s => {
+                const c = getScholarContent(s);
+                return `
+                    <div class="card" data-id="${s.id}">
+                        <div class="card-img-wrap">
+                            <img src="${s.image}" alt="${c.name}" loading="lazy" referrerpolicy="no-referrer">
+                        </div>
+                        <div class="card-body">
+                            <span class="card-tag">${c.field.split(",")[0]}</span>
+                            <h3 class="card-title">${c.name}</h3>
+                            <p class="card-years">${s.years}</p>
+                        </div>
                     </div>
-                    <div class="card-body">
-                        <span class="card-tag">${s.field.split(",")[0]}</span>
-                        <h3 class="card-title">${s.name}</h3>
-                        <p class="card-years">${s.years}</p>
-                    </div>
-                </div>
-            `).join("");
+                `;
+            }).join("");
 
             cardsGrid.querySelectorAll(".card").forEach(card => {
                 const img = card.querySelector("img");
@@ -498,31 +750,36 @@
             });
         }
 
-        function openScholar(id) {
+        function openScholar(id, { scroll = true } = {}) {
             const scholar = scholars.find(s => s.id === id);
             if (!scholar) return;
+            const c = getScholarContent(scholar);
 
-            detailName.textContent = scholar.name;
-            detailMeta.textContent = `${scholar.years} · ${scholar.field}`;
-            detailText.innerHTML = scholar.paragraphs.map(p => `<p>${p}</p>`).join("");
+            currentScholarId = id;
+            detailName.textContent = c.name;
+            detailMeta.textContent = `${scholar.years} · ${c.field}`;
+            detailText.innerHTML = c.paragraphs.map(p => `<p>${p}</p>`).join("");
 
             detailImg.referrerPolicy = "no-referrer";
-            detailImg.alt = scholar.name;
+            detailImg.alt = c.name;
             detailImg.onerror = function () {
                 this.onerror = null;
                 this.src = FALLBACK_IMAGE;
             };
             detailImg.src = scholar.image;
-            detailCaption.textContent = scholar.name;
+            detailCaption.textContent = c.name;
 
             listView.style.display = "none";
             detailView.classList.add("open");
             suggestions.classList.remove("open");
-            searchInput.value = "";
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            if (scroll) {
+                searchInput.value = "";
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
         }
 
         function goHome() {
+            currentScholarId = null;
             detailView.classList.remove("open");
             listView.style.display = "block";
             suggestions.classList.remove("open");
@@ -530,26 +787,30 @@
         }
 
         function showSuggestions(query) {
-            const q = query.trim().toLocaleLowerCase("az");
+            const q = query.trim().toLowerCase();
+            const t = UI_TEXT[currentLang];
             const matches = q
-                ? scholars.filter(s =>
-                    s.name.toLocaleLowerCase("az").includes(q) ||
-                    s.field.toLocaleLowerCase("az").includes(q)
-                )
+                ? scholars.filter(s => {
+                    const c = getScholarContent(s);
+                    return c.name.toLowerCase().includes(q) || c.field.toLowerCase().includes(q);
+                })
                 : scholars.slice(0, 6);
 
             if (matches.length === 0) {
-                suggestions.innerHTML = `<div class="suggestion-empty">“${query}” üzrə nəticə tapılmadı</div>`;
+                suggestions.innerHTML = `<div class="suggestion-empty">${t.noResults(query)}</div>`;
             } else {
-                suggestions.innerHTML = matches.map(s => `
-                    <div class="suggestion-item" data-id="${s.id}">
-                        <img src="${s.image}" alt="${s.name}" referrerpolicy="no-referrer">
-                        <div>
-                            <div class="suggestion-name">${s.name}</div>
-                            <div class="suggestion-field">${s.years} · ${s.field}</div>
+                suggestions.innerHTML = matches.map(s => {
+                    const c = getScholarContent(s);
+                    return `
+                        <div class="suggestion-item" data-id="${s.id}">
+                            <img src="${s.image}" alt="${c.name}" referrerpolicy="no-referrer">
+                            <div>
+                                <div class="suggestion-name">${c.name}</div>
+                                <div class="suggestion-field">${s.years} · ${c.field}</div>
+                            </div>
                         </div>
-                    </div>
-                `).join("");
+                    `;
+                }).join("");
 
                 suggestions.querySelectorAll(".suggestion-item").forEach(item => {
                     const img = item.querySelector("img");
@@ -559,6 +820,10 @@
             }
             suggestions.classList.add("open");
         }
+
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+            btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+        });
 
         searchInput.addEventListener("input", () => showSuggestions(searchInput.value));
         searchInput.addEventListener("focus", () => showSuggestions(searchInput.value));
@@ -572,7 +837,7 @@
         backBtn.addEventListener("click", goHome);
         homeLogo.addEventListener("click", goHome);
 
-        renderCards();
+        applyLanguage(currentLang);
     </script>
 </body>
 </html>
