@@ -3,19 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="HaqAz — İmadəddin Nəsimi haqqında məqalə, həyatı və fəlsəfi irsi.">
-    <title>HaqAz — İmadəddin Nəsimi</title>
+    <meta name="description" content="HaqAz — Azərbaycan Tarixi: Azərbaycanlı alimlər, mütəfəkkirlər, onların həyatı, kəşfləri və portretləri.">
+    <title>HaqAz — Azərbaycan Tarixi</title>
     <link rel="icon" type="image/png" href="Gemini_Generated_Image_db0bc294a17f5732.png?v=7">
     <link rel="shortcut icon" type="image/png" href="Gemini_Generated_Image_db0bc294a17f5732.png?v=7">
     <style>
         :root {
-            --bg: #0e1116;
-            --card: #161b22;
-            --text: #e6edf3;
-            --muted: #9da7b3;
+            --bg: #0b0f14;
+            --surface: #131922;
+            --surface-hover: #1a2230;
+            --text: #eef2f6;
+            --muted: #98a4b3;
             --accent: #d4af37;
             --accent-soft: rgba(212, 175, 55, 0.14);
-            --border: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.09);
         }
 
         * {
@@ -24,123 +25,364 @@
 
         body {
             margin: 0;
-            padding: 32px 18px 56px;
             font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
             background:
-                radial-gradient(circle at top right, rgba(212, 175, 55, 0.12), transparent 40%),
-                radial-gradient(circle at bottom left, rgba(56, 139, 253, 0.10), transparent 45%),
+                radial-gradient(circle at top right, rgba(212, 175, 55, 0.11), transparent 38%),
+                radial-gradient(circle at bottom left, rgba(56, 139, 253, 0.09), transparent 42%),
                 var(--bg);
             color: var(--text);
-            line-height: 1.75;
+            line-height: 1.7;
+            min-height: 100vh;
         }
 
-        .container {
-            max-width: 900px;
+        /* Yuxarı sabit axtarış paneli (kontakt.az üslubu) */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 15, 20, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topbar-inner {
+            max-width: 1120px;
             margin: 0 auto;
-        }
-
-        header {
+            padding: 14px 18px;
             display: flex;
             align-items: center;
             gap: 18px;
-            padding: 22px 26px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-            margin-bottom: 24px;
         }
 
-        .logo {
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--accent);
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
             flex-shrink: 0;
         }
 
-        .brand-title {
+        .brand img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+        }
+
+        .brand span {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 0.4px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            max-width: 560px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 11px 16px 11px 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 0.98rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 0.95rem;
+            pointer-events: none;
+        }
+
+        .suggestions {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            display: none;
+            max-height: 360px;
+            overflow-y: auto;
+        }
+
+        .suggestions.open {
+            display: block;
+        }
+
+        .suggestion-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: background 0.15s;
+        }
+
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        .suggestion-item:hover {
+            background: var(--surface-hover);
+        }
+
+        .suggestion-item img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .suggestion-name {
+            font-weight: 600;
+            font-size: 0.96rem;
+        }
+
+        .suggestion-field {
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        .suggestion-empty {
+            padding: 14px;
+            color: var(--muted);
+            font-size: 0.92rem;
+            text-align: center;
+        }
+
+        /* Əsas konteyner */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 36px 18px 60px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 26px 16px 34px;
+        }
+
+        .hero h1 {
             margin: 0;
-            font-size: 1.75rem;
-            letter-spacing: 0.5px;
+            font-size: clamp(2.1rem, 5vw, 3.6rem);
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
             color: var(--accent);
         }
 
-        .brand-sub {
-            margin: 4px 0 0;
+        .hero p {
+            margin: 12px auto 0;
+            max-width: 660px;
             color: var(--muted);
-            font-size: 0.98rem;
+            font-size: 1.05rem;
         }
 
-        .content-grid {
+        /* Kartlar şəbəkəsi */
+        .grid {
             display: grid;
-            grid-template-columns: 1fr 290px;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(212, 175, 55, 0.45);
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35);
+        }
+
+        .card-img-wrap {
+            width: 100%;
+            height: 230px;
+            overflow: hidden;
+            background: #0e131a;
+        }
+
+        .card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            display: block;
+        }
+
+        .card-body {
+            padding: 16px 18px 18px;
+        }
+
+        .card-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            margin: 0 0 4px;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .card-years {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        /* Detal görünüşü */
+        .detail-view {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .detail-view.open {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 0.94rem;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .back-btn:hover {
+            border-color: var(--accent);
+            background: var(--surface-hover);
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
             gap: 24px;
             align-items: start;
         }
 
-        article {
-            background: var(--card);
+        .detail-article,
+        .detail-aside {
+            background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 18px;
-            padding: 28px 30px;
+            padding: 26px 28px;
             box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
         }
 
-        article h1 {
-            margin: 0 0 18px;
-            font-size: 1.45rem;
-            padding-bottom: 12px;
+        .detail-article h2 {
+            margin: 0 0 6px;
+            font-size: 1.7rem;
+            color: var(--accent);
+        }
+
+        .detail-meta {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
             border-bottom: 1px solid var(--border);
         }
 
-        article p {
-            margin: 0 0 16px;
-            font-size: 1.04rem;
-            color: var(--text);
+        .detail-article p {
+            margin: 0 0 15px;
+            font-size: 1.03rem;
         }
 
-        article p:last-child {
+        .detail-article p:last-child {
             margin-bottom: 0;
         }
 
-        aside {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
+        .detail-aside {
             padding: 18px;
             text-align: center;
-            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
         }
 
-        aside img {
+        .detail-aside img {
             width: 100%;
             height: auto;
             border-radius: 12px;
-            display: block;
             border: 1px solid var(--border);
+            display: block;
         }
 
-        .caption {
+        .detail-caption {
             margin-top: 12px;
             padding: 8px 12px;
             border-radius: 10px;
             background: var(--accent-soft);
             color: var(--accent);
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
         }
 
         footer {
-            margin-top: 28px;
+            margin-top: 40px;
             text-align: center;
             color: var(--muted);
             font-size: 0.9rem;
         }
 
-        @media (max-width: 760px) {
-            .content-grid {
+        @media (max-width: 780px) {
+            .topbar-inner {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+            .brand {
+                justify-content: center;
+            }
+            .detail-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -148,31 +390,238 @@
     <meta name="google-site-verification" content="x4STLIJeBF6IVI36AAefm486Lq233vVr9dUyp5m6Q84" />
 </head>
 <body>
-    <div class="container">
-        <header>
-            <img class="logo" src="Gemini_Generated_Image_db0bc294a17f5732.png?v=7" alt="HaqAz loqosu">
-            <div>
-                <h2 class="brand-title">HaqAz</h2>
-                <p class="brand-sub">Söz, fəlsəfə və tarix səhifəsi</p>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand" id="homeLogo">
+                <img src="Gemini_Generated_Image_db0bc294a17f5732.png?v=7" alt="HaqAz loqosu">
+                <span>HaqAz</span>
             </div>
-        </header>
 
-        <div class="content-grid">
-            <article>
-                <h1>İmadəddin Nəsimi</h1>
-                <p>XIV əsrin sonu – XV əsrin əvvəllərində yaşayan İmadəddin Nəsimi Azərbaycan və ümumilikdə Şərq ədəbiyyatının ən parlaq simalarından biridir. O, yalnız mahir qəzəl ustası kimi deyil, həm də insan ləyaqətini, azad düşüncəni və mənəvi kamilliyi uca tutan dərin fəlsəfi dünyagörüşün daşıyıcısı kimi tarixdə iz qoymuşdur.</p>
-                <p>Nəsimi yaradıcılığının əsas özəyi hürufilik fəlsəfəsi ilə sıx bağlıdır. Bu təlimdə insan kainatın kiçik modeli, söz və hərf isə həqiqətin açarı sayılır. Şair öz şeirlərində zahiri ehkamlardan çox, daxili saflığı, sevgini və insanın öz mahiyyətini dərk etməsini önə çəkir. Onun yaradıcılığının tarixi əhəmiyyətini artıran mühüm cəhətlərdən biri də Azərbaycan türkcəsinin bədii ifadə imkanlarını misilsiz səviyyəyə yüksəltməsidir.</p>
-                <p>Nəsiminin şeirlərindəki cəsarət, dogmalara meydan oxuyan pafos dövrünün hakim dairələri ilə kəskin ziddiyyət yaradırdı. O, təqiblərdən və sürgünlərdən çəkinmədən öz amalını müdafiə etdi. Hələb şəhərində faciəli edamı şairin bədənini tarixdən silsə də, onun əqidəsini daha da əfsanələşdirdi: Nəsimi azad sözün simvoluna çevrildi.</p>
-                <p>Bu gün İmadəddin Nəsimi irsi həm ədəbiyyatşünaslıq, həm də fəlsəfi fikir tarixi üçün tükənməz mənbədir. Onun misraları göstərir ki, həqiqi sənət zamanın sərhədlərini aşır və insanın özünüaxtarış yolunda daim bələdçi rolunu oynayır.</p>
-            </article>
-
-            <aside>
-                <img src="https://comunicom.ru/images/Poets/Nasimi.jpg" alt="İmadəddin Nəsimi">
-                <div class="caption">İmadəddin Nəsimi</div>
-            </aside>
+            <div class="search-wrap">
+                <span class="search-icon">🔍</span>
+                <input
+                    type="text"
+                    id="searchInput"
+                    class="search-input"
+                    placeholder="Alim və ya sahə axtar (məs: Nəsimi, Tusi, kimya)..."
+                    autocomplete="off"
+                >
+                <div id="suggestions" class="suggestions"></div>
+            </div>
         </div>
+    </header>
 
-        <footer>HaqAz · GitHub Pages</footer>
-    </div>
+    <main class="container">
+        <!-- Başlanğıc siyahı görünüşü -->
+        <section id="listView">
+            <div class="hero">
+                <h1>Azərbaycan Tarixi</h1>
+                <p>Azərbaycan elminə, fəlsəfəsinə və ədəbiyyatına töhfə vermiş böyük alim və mütəfəkkirlər.</p>
+            </div>
+            <div id="cardsGrid" class="grid"></div>
+        </section>
+
+        <!-- Seçilmiş şəxsiyyət görünüşü -->
+        <section id="detailView" class="detail-view">
+            <button class="back-btn" id="backBtn">← Bütün şəxsiyyətlərə qayıt</button>
+            <div class="detail-grid">
+                <article class="detail-article">
+                    <h2 id="detailName"></h2>
+                    <div id="detailMeta" class="detail-meta"></div>
+                    <div id="detailText"></div>
+                </article>
+                <aside class="detail-aside">
+                    <img id="detailImg" src="" alt="">
+                    <div id="detailCaption" class="detail-caption"></div>
+                </aside>
+            </div>
+        </section>
+
+        <footer>HaqAz · Azərbaycan Tarixi · GitHub Pages</footer>
+    </main>
+
+    <script>
+        const scholars = [
+            {
+                id: "nasimi",
+                name: "İmadəddin Nəsimi",
+                years: "1369–1417",
+                field: "Şair, mütəfəkkir, hürufilik fəlsəfəsi",
+                image: "https://comunicom.ru/images/Poets/Nasimi.jpg",
+                paragraphs: [
+                    "XIV əsrin sonu – XV əsrin əvvəllərində yaşayan İmadəddin Nəsimi Azərbaycan və ümumilikdə Şərq ədəbiyyatının ən parlaq simalarından biridir. O, yalnız mahir qəzəl ustası kimi deyil, həm də insan ləyaqətini, azad düşüncəni və mənəvi kamilliyi uca tutan dərin fəlsəfi dünyagörüşün daşıyıcısı kimi tarixdə iz qoymuşdur.",
+                    "Nəsimi yaradıcılığının əsas özəyi hürufilik fəlsəfəsi ilə sıx bağlıdır. Bu təlimdə insan kainatın kiçik modeli, söz və hərf isə həqiqətin açarı sayılır. Şair öz şeirlərində zahiri ehkamlardan çox, daxili saflığı, sevgini və insanın öz mahiyyətini dərk etməsini önə çəkir. Onun yaradıcılığının tarixi əhəmiyyətini artıran mühüm cəhətlərdən biri də Azərbaycan türkcəsinin bədii ifadə imkanlarını misilsiz səviyyəyə yüksəltməsidir.",
+                    "Nəsiminin şeirlərindəki cəsarət, doqmalara meydan oxuyan pafos dövrünün hakim dairələri ilə kəskin ziddiyyət yaradırdı. O, təqiblərdən və sürgünlərdən çəkinmədən öz amalını müdafiə etdi. Hələb şəhərində faciəli edamı şairin bədənini tarixdən silsə də, onun əqidəsini daha da əfsanələşdirdi: Nəsimi azad sözün simvoluna çevrildi.",
+                    "Bu gün İmadəddin Nəsimi irsi həm ədəbiyyatşünaslıq, həm də fəlsəfi fikir tarixi üçün tükənməz mənbədir."
+                ]
+            },
+            {
+                id: "tusi",
+                name: "Nəsirəddin Tusi",
+                years: "1201–1274",
+                field: "Astronomiya, riyaziyyat, fəlsəfə",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Nasir_al-Din_al-Tusi.jpg/440px-Nasir_al-Din_al-Tusi.jpg",
+                paragraphs: [
+                    "Məhəmməd ibn Məhəmməd Nəsirəddin Tusi orta əsrlərin ən böyük ensiklopedik alimlərindən biri, astronom, riyaziyyatçı, filosof və dövlət xadimidir.",
+                    "Onun rəhbərliyi ilə XIII əsrdə Cənubi Azərbaycanda məşhur Marağa rəsədxanası inşa edilmişdir. Bu rəsədxana dövrünün ən qabaqcıl elmi mərkəzi olmaqla yanaşı, zəngin kitabxanası və bir çox ölkələrdən gəlmiş alimləri ilə məşhur idi.",
+                    "Tusi triqonometriyanın müstəqil elm sahəsi kimi formalaşmasında böyük rol oynamış, planetlərin hərəkəti ilə bağlı mühüm astronomik cədvəllər (“Zici-Elxani”) tərtib etmişdir. Onun “Əxlaqi-Nasiri” əsəri isə Şərq fəlsəfəsi və əxlaq elminin klassik nümunəsi sayılır."
+                ]
+            },
+            {
+                id: "bahmanyar",
+                name: "Bəhmənyar əl-Azərbaycani",
+                years: "993–1066",
+                field: "Fəlsəfə, məntiq, peripatetizm",
+                image: "https://upload.wikimedia.org/wikipedia/az/thumb/8/8b/B%C9%99hm%C9%99nyar.jpg/400px-B%C9%99hm%C9%99nyar.jpg",
+                paragraphs: [
+                    "Əbülhəsən Bəhmənyar ibn Mərzban əl-Azərbaycani XI əsr Azərbaycan fəlsəfə məktəbinin banilərindən biri və məşhur alim İbn Sinanın ən istedadlı şagirdidir.",
+                    "O, Şərq peripatetizmini (Aristotel fəlsəfə ənənəsini) inkişaf etdirərək məntiq, metafizika və təbiətşünaslıq sahəsində dərin əsərlər yazmışdır. Onun “Ət-Təhsil” (“Təhsil kitabı”) adlı əsəri uzun əsrlər boyunca Şərq mədrəsələrində əsas dərsliklərdən biri kimi istifadə olunmuşdur.",
+                    "Bəhmənyar varlığın dərki, səbəb-nəticə əlaqələri və insan idrakı haqqında sistemli fəlsəfi fikirləri ilə dünya fəlsəfə tarixində özünəməxsus yer tutur."
+                ]
+            },
+            {
+                id: "nizami",
+                name: "Nizami Gəncəvi",
+                years: "1141–1209",
+                field: "Şair, mütəfəkkir, humanizm",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Nizami_Ganjavi_by_Ghazanfar_Khalygov.jpg/440px-Nizami_Ganjavi_by_Ghazanfar_Khalygov.jpg",
+                paragraphs: [
+                    "İlyas Yusif oğlu Nizami Gəncəvi Azərbaycan ədəbiyyatının ən böyük nümayəndələrindən biri, dünya poeziyasına beş məşhur poemadan ibarət “Xəmsə”ni bəxş etmiş dahi mütəfəkkirdir.",
+                    "Onun “Sirlər xəzinəsi”, “Xosrov və Şirin”, “Leyli və Məcnun”, “Yeddi gözəl” və “İskəndərnamə” poemalarında ədalətli cəmiyyət, elm və biliyin gücü, insan sevgisi və mənəvi ucalıq əsas yer tutur.",
+                    "Nizami yaradıcılığı təkcə bədii gözəlliyi ilə deyil, həm də astronomiya, fəlsəfə, tibb və tarixə dair dərin elmi bilikləri əks etdirməsi ilə seçilir."
+                ]
+            },
+            {
+                id: "mammadaliyev",
+                name: "Yusif Məmmədəliyev",
+                years: "1905–1961",
+                field: "Kimya, neft-kimya sənayesi",
+                image: "https://upload.wikimedia.org/wikipedia/az/thumb/5/5d/Yusif_M%C9%99mm%C9%99d%C9%99liyev.jpg/400px-Yusif_M%C9%99mm%C9%99d%C9%99liyev.jpg",
+                paragraphs: [
+                    "Yusif Heydər oğlu Məmmədəliyev görkəmli Azərbaycan kimyaçısı, akademik və neft-kimya elminin dünya miqyasında tanınmış yaradıcılarından biridir.",
+                    "O, İkinci Dünya müharibəsi illərində aviasiya üçün yüksək oktanlı yanacağın alınmasının yeni üsulunu kəşf etmiş, bu kəşf mühüm strateji əhəmiyyət daşımışdır. Alim həmçinin neft qazlarının alkilləşməsi və polimerləşməsi sahəsində fundamental işlər aparmışdır.",
+                    "Yusif Məmmədəliyev Azərbaycan Elmlər Akademiyasının prezidenti və Bakı Dövlət Universitetinin rektoru kimi ölkədə elmin və təhsilin inkişafına böyük töhfələr vermişdir."
+                ]
+            },
+            {
+                id: "zadeh",
+                name: "Lütfi Zadə",
+                years: "1921–2017",
+                field: "Riyaziyyat, kompüter elmləri, süni intellekt",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Lotfi_A._Zadeh.jpg/440px-Lotfi_A._Zadeh.jpg",
+                paragraphs: [
+                    "Lütfəli Rəhim oğlu Ələsgərzadə (Lütfi Zadə) dünya şöhrətli azərbaycanlı alim, riyaziyyatçı və müasir kompüter elmlərinin əsasını qoyan şəxsiyyətlərdən biridir.",
+                    "O, 1965-ci ildə təqdim etdiyi “qeyri-səlis məntiq” (Fuzzy Logic) nəzəriyyəsi ilə klassik ikili məntiqin (0 və 1) hüdudlarını genişləndirmişdir. Bu nəzəriyyə bu gün süni intellekt, robototexnika, avtomatik idarəetmə sistemləri, kameralar, kondisionerlər və bir çox müasir texnologiyalarda geniş tətbiq olunur.",
+                    "Kaliforniya Universitetinin (Berkli) professoru olmuş Lütfi Zadə elmi irsi ilə texnologiya tarixində yeni bir mərhələ açmışdır."
+                ]
+            }
+        ];
+
+        const listView = document.getElementById("listView");
+        const detailView = document.getElementById("detailView");
+        const cardsGrid = document.getElementById("cardsGrid");
+        const searchInput = document.getElementById("searchInput");
+        const suggestions = document.getElementById("suggestions");
+        const backBtn = document.getElementById("backBtn");
+        const homeLogo = document.getElementById("homeLogo");
+
+        const detailName = document.getElementById("detailName");
+        const detailMeta = document.getElementById("detailMeta");
+        const detailText = document.getElementById("detailText");
+        const detailImg = document.getElementById("detailImg");
+        const detailCaption = document.getElementById("detailCaption");
+
+        // Başlanğıc kartlarını göstər
+        function renderCards() {
+            cardsGrid.innerHTML = scholars.map(s => `
+                <div class="card" data-id="${s.id}">
+                    <div class="card-img-wrap">
+                        <img src="${s.image}" alt="${s.name}" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">${s.field.split(",")[0]}</span>
+                        <h3 class="card-title">${s.name}</h3>
+                        <p class="card-years">${s.years}</p>
+                    </div>
+                </div>
+            `).join("");
+
+            cardsGrid.querySelectorAll(".card").forEach(card => {
+                card.addEventListener("click", () => openScholar(card.dataset.id));
+            });
+        }
+
+        // Seçilmiş alimin səhifəsini aç
+        function openScholar(id) {
+            const scholar = scholars.find(s => s.id === id);
+            if (!scholar) return;
+
+            detailName.textContent = scholar.name;
+            detailMeta.textContent = `${scholar.years} · ${scholar.field}`;
+            detailText.innerHTML = scholar.paragraphs.map(p => `<p>${p}</p>`).join("");
+            detailImg.src = scholar.image;
+            detailImg.alt = scholar.name;
+            detailCaption.textContent = scholar.name;
+
+            listView.style.display = "none";
+            detailView.classList.add("open");
+            suggestions.classList.remove("open");
+            searchInput.value = "";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // Başlanğıca qayıt
+        function goHome() {
+            detailView.classList.remove("open");
+            listView.style.display = "block";
+            suggestions.classList.remove("open");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // Canlı axtarış və tövsiyələr (kontakt.az üslubu)
+        function showSuggestions(query) {
+            const q = query.trim().toLocaleLowerCase("az");
+            const matches = q
+                ? scholars.filter(s =>
+                    s.name.toLocaleLowerCase("az").includes(q) ||
+                    s.field.toLocaleLowerCase("az").includes(q)
+                )
+                : scholars.slice(0, 5);
+
+            if (matches.length === 0) {
+                suggestions.innerHTML = `<div class="suggestion-empty">“${query}” üzrə nəticə tapılmadı</div>`;
+            } else {
+                suggestions.innerHTML = matches.map(s => `
+                    <div class="suggestion-item" data-id="${s.id}">
+                        <img src="${s.image}" alt="${s.name}">
+                        <div>
+                            <div class="suggestion-name">${s.name}</div>
+                            <div class="suggestion-field">${s.years} · ${s.field}</div>
+                        </div>
+                    </div>
+                `).join("");
+
+                suggestions.querySelectorAll(".suggestion-item").forEach(item => {
+                    item.addEventListener("click", () => openScholar(item.dataset.id));
+                });
+            }
+            suggestions.classList.add("open");
+        }
+
+        searchInput.addEventListener("input", () => showSuggestions(searchInput.value));
+        searchInput.addEventListener("focus", () => showSuggestions(searchInput.value));
+
+        // Kənara klikləyəndə tövsiyələri bağla
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".search-wrap")) {
+                suggestions.classList.remove("open");
+            }
+        });
+
+        backBtn.addEventListener("click", goHome);
+        homeLogo.addEventListener("click", goHome);
+
+        renderCards();
+    </script>
 </body>
 </html>
