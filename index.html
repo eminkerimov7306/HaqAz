@@ -7,7 +7,7 @@
     <meta name="description" content="HaqAz — Azərbaycan Tarixi: Azərbaycanlı alimlər, mütəfəkkirlər, geniş bioqrafik esselər və portretlər.">
     <title>HaqAz — Azərbaycan Tarixi</title>
     <link rel="icon" type="image/png" href="Gemini_Generated_Image_db0bc294a17f5732.png?v=7">
-    <link rel="shortcut" type="image/png" href="Gemini_Generated_Image_db0bc294a17f5732.png?v=7">
+    <link rel="shortcut icon" type="image/png" href="Gemini_Generated_Image_db0bc294a17f5732.png?v=7">
     <style>
         :root {
             --bg: #0b0f14;
@@ -140,5 +140,71 @@
                     <div class="card-body"><span class="card-tag">Astronomiya</span><h3 class="card-title">Nəsirəddin Tusi</h3><p class="card-years">1201–1274</p></div>
                 </div>
                 <div class="card" data-id="bahmanyar" onclick="window.openScholar('bahmanyar')">
-                    <div class="card-img-wrap"><img src="https://avatars.mds.yandex.net/i?id=a87a2c8fee4e0a78240b0e93126b8742_l-5309200-images-thumbs&n=13" alt="Bəhmənyar əl-Azərbaycani" loading="lazy" referrerpolicy="no-referrer"></div>
-                    <div class="card-body"><span class="card-tag">Fəlsəfə</span><h3 class="card-title">Bə
+                    <div class="card-img-wrap"><img src="https://avatars.mds.yandex.net/i?id=a87a2c8fee4e0a78240b0e93126b8742_l-5309200-images-thumbs&n=13" alt="Bəhmənyar" loading="lazy" referrerpolicy="no-referrer"></div>
+                    <div class="card-body"><span class="card-tag">Fəlsəfə</span><h3 class="card-title">Bəhmənyar</h3><p class="card-years">993–1066</p></div>
+                </div>
+                <div class="card" data-id="nizami" onclick="window.openScholar('nizami')">
+                    <div class="card-img-wrap"><img src="https://avatars.mds.yandex.net/i?id=b1e10478a24aca118c73c4a8eedd9bd24a450b62-9181720-images-thumbs&n=13" alt="Nizami Gəncəvi" loading="lazy" referrerpolicy="no-referrer"></div>
+                    <div class="card-body"><span class="card-tag">Şair</span><h3 class="card-title">Nizami Gəncəvi</h3><p class="card-years">1141–1209</p></div>
+                </div>
+                <div class="card" data-id="mammadaliyev" onclick="window.openScholar('mammadaliyev')">
+                    <div class="card-img-wrap"><img src="https://avatars.mds.yandex.net/i?id=92bed705dbc67d8d03da80a9547b0350c9b501f9-4564518-images-thumbs&n=13" alt="Yusif Məmmədəliyev" loading="lazy" referrerpolicy="no-referrer"></div>
+                    <div class="card-body"><span class="card-tag">Kimya</span><h3 class="card-title">Yusif Məmmədəliyev</h3><p class="card-years">1905–1961</p></div>
+                </div>
+                <div class="card" data-id="zadeh" onclick="window.openScholar('zadeh')">
+                    <div class="card-img-wrap"><img src="https://avatars.dzeninfra.ru/get-zen_doc/3001030/pub_5ed0d82fe45c590ae627db6e_5ed0d9520716447d3111de36/scale_1200" alt="Lütfi Zadə" loading="lazy" referrerpolicy="no-referrer"></div>
+                    <div class="card-body"><span class="card-tag">Riyaziyyat</span><h3 class="card-title">Lütfi Zadə</h3><p class="card-years">1921–2017</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="detailView" class="detail-view">
+            <button class="back-btn" id="backBtn" onclick="window.goHome()">← Bütün şəxsiyyətlərə qayıt</button>
+            <div class="detail-grid">
+                <article class="detail-article">
+                    <h2 id="detailName"></h2>
+                    <div id="detailMeta" class="detail-meta"></div>
+                    <div id="detailText"></div>
+                </article>
+                <aside class="detail-aside">
+                    <img id="detailImg" src="Gemini_Generated_Image_db0bc294a17f5732.png?v=7" alt="" referrerpolicy="no-referrer">
+                    <div id="detailCaption" class="detail-caption"></div>
+                </aside>
+            </div>
+        </section>
+
+        <footer id="footerText">HaqAz · Azərbaycan Tarixi · GitHub Pages</footer>
+    </main>
+
+    <script>
+        const FALLBACK_IMAGE = "Gemini_Generated_Image_db0bc294a17f5732.png?v=7";
+        let currentLang = "az";
+        let currentScholarId = null;
+
+        const UI_TEXT = {
+            az: { pageTitle: "HaqAz — Azərbaycan Tarixi", heroTitle: "Azərbaycan Tarixi", heroSubtitle: "Azərbaycan elminə, fəlsəfəsinə, texnologiyasına və ədəbiyyatına dərin iz qoymuş böyük alim və mütəfəkkirlər.", searchPlaceholder: "Alim və ya sahə axtar (məs: Nəsimi, Tusi, kimya)...", backBtn: "← Bütün şəxsiyyətlərə qayıt", footer: "HaqAz · Azərbaycan Tarixi · GitHub Pages" },
+            ru: { pageTitle: "HaqAz — История Азербайджана", heroTitle: "История Азербайджана", heroSubtitle: "Великие учёные и мыслители, оставившие глубокий след в науке, философии, технологиях и литературе Азербайджана.", searchPlaceholder: "Поиск учёного или области (напр.: Насими, Туси, химия)...", backBtn: "← Назад ко всем личностям", footer: "HaqAz · История Азербайджана · GitHub Pages" },
+            en: { pageTitle: "HaqAz — History of Azerbaijan", heroTitle: "History of Azerbaijan", heroSubtitle: "Great scholars and thinkers who shaped Azerbaijani science, philosophy, technology, and literature.", searchPlaceholder: "Search scholar or field (e.g., Nasimi, Tusi, chemistry)...", backBtn: "← Back to all figures", footer: "HaqAz · History of Azerbaijan · GitHub Pages" }
+        };
+
+        const scholars = [
+            {
+                id: "nasimi", years: "1369–1417", image: "https://comunicom.ru/images/Poets/Nasimi.jpg",
+                i18n: {
+                    az: {
+                        name: "İmadəddin Nəsimi",
+                        field: "Şair, mütəfəkkir, hürufilik fəlsəfəsi",
+                        sections: [
+                            {
+                                title: "Sözün Suverenliyi və Hürufi Düşüncə",
+                                paragraphs: [
+                                    "XIV əsrin sonu və XV əsrin əvvəlləri Yaxın və Orta Şərq coğrafiyasında həm siyasi sarsıntıların, həm də dərin mənəvi axtarışların kəsişdiyi dövr idi. İmadəddin Nəsimi məhz bu tarixi qovşaqda ortaya çıxaraq poeziyanı saray estetikası və ya sadəcə emosional bəzək olmaqdan çıxardı; onu insanın daxili suverenliyinin, mənəvi cəsarətinin və varlıqla dialoqunun manifestinə çevirdi.",
+                                    "Nəsimi düşüncəsinin əsas dayaqlarından biri hürufilik fəlsəfəsinin bədii-fəlsəfi yozumudur. O, zahiri ehkamların, formal riyakarlığın və qorxunun yerinə daxili saflığı, məhəbbəti və özünüdərki qoyur. Bu yanaşmada insan təcrid olunmuş zəif varlıq deyil, kainatın mənasını özündə daşıyan mərkəzi nöqtədir.",
+                                    "Dil tarixi baxımından Nəsiminin xidməti misilsizdir. Azərbaycan türkcəsinin qəzəl, tuyuq, müstəzad və tərkibbənd formalarında bu qədər dərin fəlsəfi qat daşıya bilməsi ana dilimizin bədii və nəzəri imkanlarını nümayiş etdirdi. Onun misralarında ritm, metafora və fəlsəfi gərginlik bir-birini tamamlayır.",
+                                    "Hakimiyyət və ortodoksal dairələrlə kəskin ideoloji ziddiyyət şairi sürgünlərə və təqiblərə məruz qoysa da, Hələbdəki faciəli son onun səsini tarixdən silmədi. Əksinə, Nəsimi azad sözün və mənəvi güzəştsizliyin ümumbəşəri rəmzini yaratdı."
+                                ]
+                            }
+                        ]
+                    },
+                    ru: { name: "Имадеддин Насими", field: "Поэт, мыслитель, философия хуруфизма", sections: [
+                        { title: "Исторический рубеж
