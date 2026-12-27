@@ -19,9 +19,7 @@
             --border: rgba(255, 255, 255, 0.09);
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -58,7 +56,6 @@
             align-items: center;
             gap: 10px;
             cursor: pointer;
-            text-decoration: none;
             color: inherit;
             flex-shrink: 0;
         }
@@ -126,9 +123,7 @@
             overflow-y: auto;
         }
 
-        .suggestions.open {
-            display: block;
-        }
+        .suggestions.open { display: block; }
 
         .suggestion-item {
             display: flex;
@@ -140,13 +135,8 @@
             transition: background 0.15s;
         }
 
-        .suggestion-item:last-child {
-            border-bottom: none;
-        }
-
-        .suggestion-item:hover {
-            background: var(--surface-hover);
-        }
+        .suggestion-item:last-child { border-bottom: none; }
+        .suggestion-item:hover { background: var(--surface-hover); }
 
         .suggestion-item img {
             width: 40px;
@@ -158,22 +148,9 @@
             flex-shrink: 0;
         }
 
-        .suggestion-name {
-            font-weight: 600;
-            font-size: 0.96rem;
-        }
-
-        .suggestion-field {
-            font-size: 0.82rem;
-            color: var(--muted);
-        }
-
-        .suggestion-empty {
-            padding: 14px;
-            color: var(--muted);
-            font-size: 0.92rem;
-            text-align: center;
-        }
+        .suggestion-name { font-weight: 600; font-size: 0.96rem; }
+        .suggestion-field { font-size: 0.82rem; color: var(--muted); }
+        .suggestion-empty { padding: 14px; color: var(--muted); font-size: 0.92rem; text-align: center; }
 
         .container {
             max-width: 1120px;
@@ -240,9 +217,7 @@
             display: block;
         }
 
-        .card-body {
-            padding: 16px 18px 18px;
-        }
+        .card-body { padding: 16px 18px 18px; }
 
         .card-tag {
             display: inline-block;
@@ -255,26 +230,11 @@
             margin-bottom: 8px;
         }
 
-        .card-title {
-            margin: 0 0 4px;
-            font-size: 1.15rem;
-            font-weight: 700;
-        }
+        .card-title { margin: 0 0 4px; font-size: 1.15rem; font-weight: 700; }
+        .card-years { margin: 0; color: var(--muted); font-size: 0.88rem; }
 
-        .card-years {
-            margin: 0;
-            color: var(--muted);
-            font-size: 0.88rem;
-        }
-
-        .detail-view {
-            display: none;
-            animation: fadeIn 0.25s ease;
-        }
-
-        .detail-view.open {
-            display: block;
-        }
+        .detail-view { display: none; animation: fadeIn 0.25s ease; }
+        .detail-view.open { display: block; }
 
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(8px); }
@@ -296,10 +256,7 @@
             transition: border-color 0.2s, background 0.2s;
         }
 
-        .back-btn:hover {
-            border-color: var(--accent);
-            background: var(--surface-hover);
-        }
+        .back-btn:hover { border-color: var(--accent); background: var(--surface-hover); }
 
         .detail-grid {
             display: grid;
@@ -308,8 +265,7 @@
             align-items: start;
         }
 
-        .detail-article,
-        .detail-aside {
+        .detail-article, .detail-aside {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 18px;
@@ -317,11 +273,7 @@
             box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
         }
 
-        .detail-article h2 {
-            margin: 0 0 6px;
-            font-size: 1.72rem;
-            color: var(--accent);
-        }
+        .detail-article h2 { margin: 0 0 6px; font-size: 1.72rem; color: var(--accent); }
 
         .detail-meta {
             color: var(--muted);
@@ -331,19 +283,9 @@
             border-bottom: 1px solid var(--border);
         }
 
-        .detail-article p {
-            margin: 0 0 16px;
-            font-size: 1.03rem;
-        }
-
-        .detail-article p:last-child {
-            margin-bottom: 0;
-        }
-
-        .detail-aside {
-            padding: 18px;
-            text-align: center;
-        }
+        .detail-article p { margin: 0 0 16px; font-size: 1.03rem; }
+        .detail-article p:last-child { margin-bottom: 0; }
+        .detail-aside { padding: 18px; text-align: center; }
 
         .detail-aside img {
             width: 100%;
@@ -363,25 +305,12 @@
             font-size: 0.94rem;
         }
 
-        footer {
-            margin-top: 40px;
-            text-align: center;
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
+        footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 0.9rem; }
 
         @media (max-width: 780px) {
-            .topbar-inner {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 10px;
-            }
-            .brand {
-                justify-content: center;
-            }
-            .detail-grid {
-                grid-template-columns: 1fr;
-            }
+            .topbar-inner { flex-direction: column; align-items: stretch; gap: 10px; }
+            .brand { justify-content: center; }
+            .detail-grid { grid-template-columns: 1fr; }
         }
     </style>
     <meta name="google-site-verification" content="x4STLIJeBF6IVI36AAefm486Lq233vVr9dUyp5m6Q84" />
@@ -444,7 +373,7 @@
                 name: "İmadəddin Nəsimi",
                 years: "1369–1417",
                 field: "Şair, mütəfəkkir, hürufilik fəlsəfəsi",
-                image: "https://comunicom.ru/images/Poets/Nasimi.jpg",
+                image: "images/nasimi.jpg",
                 paragraphs: [
                     "XIV əsrin sonu – XV əsrin əvvəllərində yaşayan İmadəddin Nəsimi Azərbaycan və ümumilikdə Şərq ədəbiyyatının ən parlaq simalarından biridir. O, yalnız mahir qəzəl ustası kimi deyil, həm də insan ləyaqətini, azad düşüncəni və mənəvi kamilliyi uca tutan dərin fəlsəfi dünyagörüşün daşıyıcısı kimi tarixdə iz qoymuşdur.",
                     "Nəsimi yaradıcılığının əsas özəyi hürufilik fəlsəfəsi ilə sıx bağlıdır. Bu təlimdə insan kainatın kiçik modeli, söz və hərf isə həqiqətin açarı sayılır. Şair öz şeirlərində zahiri ehkamlardan çox, daxili saflığı, sevgini və insanın öz mahiyyətini dərk etməsini önə çəkir. Onun yaradıcılığının tarixi əhəmiyyətini artıran mühüm cəhətlərdən biri də Azərbaycan türkcəsinin bədii ifadə imkanlarını misilsiz səviyyəyə yüksəltməsidir.",
@@ -457,7 +386,7 @@
                 name: "Nəsirəddin Tusi",
                 years: "1201–1274",
                 field: "Astronomiya, riyaziyyat, fəlsəfə",
-                image: "https://i.pinimg.com/736x/fd/e9/2e/fde92e096cfc54e5b6b3479c6b442f2e.jpg",
+                image: "images/tusi.jpg",
                 paragraphs: [
                     "Məhəmməd ibn Məhəmməd Nəsirəddin Tusi orta əsrlərin ən böyük ensiklopedik alimlərindən biri, astronom, riyaziyyatçı, filosof, məntiqçi və dövlət xadimidir. O, elmi biliklərin yalnız nəzəri deyil, həm də cəmiyyətin idarə olunması və mənəvi tərbiyəsi ilə sıx bağlı olduğuna inanırdı.",
                     "Onun rəhbərliyi ilə XIII əsrdə Cənubi Azərbaycanda inşa edilən Marağa rəsədxanası dövrünün ən qabaqcıl elmi mərkəzi idi. Burada unikal müşahidə alətləri hazırlanmış, 400 mindən artıq kitabı olan zəngin kitabxana yaradılmış və müxtəlif ölkələrdən alimlər bir araya gətirilmişdi.",
@@ -470,4 +399,171 @@
                 name: "Bəhmənyar əl-Azərbaycani",
                 years: "993–1066",
                 field: "Fəlsəfə, məntiq, peripatetizm",
-                image:
+                image: "images/bahmanyar.jpg",
+                paragraphs: [
+                    "Əbülhəsən Bəhmənyar ibn Mərzban əl-Azərbaycani XI əsr Azərbaycan fəlsəfi düşüncəsinin ən görkəmli nümayəndələrindən biri və böyük alim İbn Sinanın ən yaxın, ən istedadlı şagirdidir. O, müəllimi ilə apardığı dərin fəlsəfi dialoqlarla məşhurlaşmışdır.",
+                    "Bəhmənyar Şərq peripatetizmini (Aristotel ənənəsini) yaradıcı şəkildə davam etdirərək məntiq, metafizika, substansiya, zaman və səbəb-nəticə əlaqələri üzrə sistemli təlim formalaşdırmışdır. O, varlığın dərkində həm əqli sübutların, həm də təcrübi müşahidənin rolunu əsaslandırırdı.",
+                    "Onun “Ət-Təhsil” (“Təhsil kitabı”) əsəri uzun əsrlər boyu Şərq mədrəsələrində fəlsəfə və məntiq üzrə əsas mənbələrdən biri kimi istifadə olunmuş, “Məratib əl-mövcudat” və “əl-Bəhcə vəs-səadə” kimi traktatları isə mənəvi və ontoloji problemləri əhatə etmişdir.",
+                    "Bəhmənyarın əsərləri Azərbaycanın orta əsrlərdə dünya fəlsəfə mərkəzlərindən biri olduğunu göstərən ən mötəbər tarixi sübutlardandır."
+                ]
+            },
+            {
+                id: "nizami",
+                name: "Nizami Gəncəvi",
+                years: "1141–1209",
+                field: "Şair, mütəfəkkir, humanizm",
+                image: "images/nizami.jpg",
+                paragraphs: [
+                    "İlyas Yusif oğlu Nizami Gəncəvi XII əsr Azərbaycan və dünya ədəbiyyatının ən böyük söz ustalarından biridir. O, epik poeziyanı fəlsəfi dərinlik, psixoloji incəlik və yüksək humanist ideallarla birləşdirərək yeni bədii məktəb yaratmışdır.",
+                    "Dahi şairin “Xəmsə”sinə daxil olan “Sirlər xəzinəsi”, “Xosrov və Şirin”, “Leyli və Məcnun”, “Yeddi gözəl” və “İskəndərnamə” poemalarında ədalətli hökmdar obrazı, əməyin ucalığı, qadına ehtiram və mənəvi saflıq əsas mövzulardır.",
+                    "Nizami yaradıcılığı təkcə poetik zənginliyi ilə deyil, həm də astronomiya, coğrafiya, təbabət, musiqi nəzəriyyəsi və tarixə dair ensiklopedik biliklərin bədii toxumaya ustalıqla daxil edilməsi ilə seçilir.",
+                    "Onun ideyaları əsrlər boyu Şərq və Qərb ədəbiyyatına təsir göstərmiş, “Xəmsə” ənənəsi sonrakı bir çox şair üçün yaradıcılıq meyarına çevrilmişdir."
+                ]
+            },
+            {
+                id: "mammadaliyev",
+                name: "Yusif Məmmədəliyev",
+                years: "1905–1961",
+                field: "Kimya, neft-kimya sənayesi",
+                image: "images/mammadaliyev.jpg",
+                paragraphs: [
+                    "Yusif Heydər oğlu Məmmədəliyev görkəmli Azərbaycan kimyaçısı, akademik, ictimai xadim və müasir neft-kimya elminin banilərindən biridir. O, Ordubadda doğulmuş, elmi fəaliyyətini əsasən Bakıda və elmi mərkəzlərdə inkişaf etdirmişdir.",
+                    "Alimin ən mühüm kəşflərindən biri neft qazlarının emalı əsasında aviasiya üçün yüksək oktanlı yanacağın alınmasının yeni, səmərəli üsulunun işlənib hazırlanmasıdır. Bu nailiyyət İkinci Dünya müharibəsi illərində strateji əhəmiyyət daşımışdır.",
+                    "Məmmədəliyev həmçinin katalitik alkilləşmə, aromatik karbohidrogenlərin sintezi və polimer kimyası sahələrində fundamental tədqiqatlar aparmış, Azərbaycan neftinin kimyəvi potensialını elmi cəhətdən əsaslandırmışdır.",
+                    "O, Azərbaycan Elmlər Akademiyasının prezidenti və Bakı Dövlət Universitetinin rektoru kimi ölkədə elmi kadrların hazırlanmasına, rəsədxana və institutların inkişafına böyük töhfələr vermişdir."
+                ]
+            },
+            {
+                id: "zadeh",
+                name: "Lütfi Zadə",
+                years: "1921–2017",
+                field: "Riyaziyyat, kompüter elmləri, süni intellekt",
+                image: "images/zadeh.jpg",
+                paragraphs: [
+                    "Lütfəli Rəhim oğlu Ələsgərzadə (Lütfi Zadə) dünya elmində dərin iz qoymuş azərbaycanlı riyaziyyatçı, elektrik mühəndisi və kompüter alimidir. Uşaqlıq illərinin bir hissəsi Bakıda keçən alim sonradan ABŞ-da elmi fəaliyyətini davam etdirmişdir.",
+                    "O, 1965-ci ildə elmə gətirdiyi “qeyri-səlis məntiq” (Fuzzy Logic) nəzəriyyəsi ilə ənənəvi “ya sıfır, ya bir” məntiqinin çərçivəsini aşaraq qeyri-müəyyənlik və dərəcəlilik anlayışlarını riyazi modelə salmışdır.",
+                    "Bu nəzəriyyə bu gün süni intellekt, maşın öyrənməsi, robototexnika, nəqliyyatın idarə olunması, tibbi diaqnostika və məişət texnikasında (kameralar, kondisionerlər, paltaryuyan maşınlar) gündəlik həyatın bir hissəsinə çevrilmişdir.",
+                    "Kaliforniya Universitetinin (Berkli) professoru kimi onlarla elmi məktəb formalaşdıran Lütfi Zadə müasir hesablama texnologiyalarının fəlsəfi və riyazi əsaslarını yeniləmişdir."
+                ]
+            }
+        ];
+
+        const listView = document.getElementById("listView");
+        const detailView = document.getElementById("detailView");
+        const cardsGrid = document.getElementById("cardsGrid");
+        const searchInput = document.getElementById("searchInput");
+        const suggestions = document.getElementById("suggestions");
+        const backBtn = document.getElementById("backBtn");
+        const homeLogo = document.getElementById("homeLogo");
+
+        const detailName = document.getElementById("detailName");
+        const detailMeta = document.getElementById("detailMeta");
+        const detailText = document.getElementById("detailText");
+        const detailImg = document.getElementById("detailImg");
+        const detailCaption = document.getElementById("detailCaption");
+
+        function attachFallback(imgEl) {
+            imgEl.addEventListener("error", () => {
+                if (imgEl.dataset.fallbackApplied) return;
+                imgEl.dataset.fallbackApplied = "1";
+                imgEl.src = FALLBACK_IMAGE;
+            });
+        }
+
+        attachFallback(detailImg);
+        document.querySelectorAll("img").forEach(attachFallback);
+
+        function renderCards() {
+            cardsGrid.innerHTML = scholars.map(s => `
+                <div class="card" data-id="${s.id}">
+                    <div class="card-img-wrap">
+                        <img src="${s.image}" alt="${s.name}" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">${s.field.split(",")[0]}</span>
+                        <h3 class="card-title">${s.name}</h3>
+                        <p class="card-years">${s.years}</p>
+                    </div>
+                </div>
+            `).join("");
+
+            cardsGrid.querySelectorAll(".card").forEach(card => {
+                const img = card.querySelector("img");
+                if (img) attachFallback(img);
+                card.addEventListener("click", () => openScholar(card.dataset.id));
+            });
+        }
+
+        function openScholar(id) {
+            const scholar = scholars.find(s => s.id === id);
+            if (!scholar) return;
+
+            detailName.textContent = scholar.name;
+            detailMeta.textContent = `${scholar.years} · ${scholar.field}`;
+            detailText.innerHTML = scholar.paragraphs.map(p => `<p>${p}</p>`).join("");
+            delete detailImg.dataset.fallbackApplied;
+            detailImg.src = scholar.image;
+            detailImg.alt = scholar.name;
+            detailCaption.textContent = scholar.name;
+
+            listView.style.display = "none";
+            detailView.classList.add("open");
+            suggestions.classList.remove("open");
+            searchInput.value = "";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function goHome() {
+            detailView.classList.remove("open");
+            listView.style.display = "block";
+            suggestions.classList.remove("open");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function showSuggestions(query) {
+            const q = query.trim().toLocaleLowerCase("az");
+            const matches = q
+                ? scholars.filter(s =>
+                    s.name.toLocaleLowerCase("az").includes(q) ||
+                    s.field.toLocaleLowerCase("az").includes(q)
+                )
+                : scholars.slice(0, 5);
+
+            if (matches.length === 0) {
+                suggestions.innerHTML = `<div class="suggestion-empty">“${query}” üzrə nəticə tapılmadı</div>`;
+            } else {
+                suggestions.innerHTML = matches.map(s => `
+                    <div class="suggestion-item" data-id="${s.id}">
+                        <img src="${s.image}" alt="${s.name}">
+                        <div>
+                            <div class="suggestion-name">${s.name}</div>
+                            <div class="suggestion-field">${s.years} · ${s.field}</div>
+                        </div>
+                    </div>
+                `).join("");
+
+                suggestions.querySelectorAll(".suggestion-item").forEach(item => {
+                    const img = item.querySelector("img");
+                    if (img) attachFallback(img);
+                    item.addEventListener("click", () => openScholar(item.dataset.id));
+                });
+            }
+            suggestions.classList.add("open");
+        }
+
+        searchInput.addEventListener("input", () => showSuggestions(searchInput.value));
+        searchInput.addEventListener("focus", () => showSuggestions(searchInput.value));
+
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".search-wrap")) {
+                suggestions.classList.remove("open");
+            }
+        });
+
+        backBtn.addEventListener("click", goHome);
+        homeLogo.addEventListener("click", goHome);
+
+        renderCards();
+    </script>
+</body>
+</html>
