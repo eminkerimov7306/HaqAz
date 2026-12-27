@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="az">
+<html lang="az" translate="no">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
     <meta name="description" content="HaqAz — Azərbaycan Tarixi: Azərbaycanlı alimlər, mütəfəkkirlər, geniş bioqrafik oçerklər və portretlər.">
     <title>HaqAz — Azərbaycan Tarixi</title>
     <link rel="icon" type="image/png" href="Gemini_Generated_Image_db0bc294a17f5732.png?v=7">
@@ -418,52 +419,492 @@
     </main>
 
     <script>
-        const FALLBACK_IMAGE = "Gemini_Generated_Image_db0bc294a17f5732.png?v=7";
+        (function () {
+            const FALLBACK_IMAGE = "Gemini_Generated_Image_db0bc294a17f5732.png?v=7";
 
-        const UI_TEXT = {
-            az: {
-                pageTitle: "HaqAz — Azərbaycan Tarixi",
-                heroTitle: "Azərbaycan Tarixi",
-                heroSubtitle: "Azərbaycan elminə, fəlsəfəsinə, texnologiyasına və ədəbiyyatına dərin iz qoymuş böyük alim və mütəfəkkirlər.",
-                searchPlaceholder: "Alim və ya sahə axtar (məs: Nəsimi, Tusi, kimya)...",
-                backBtn: "← Bütün şəxsiyyətlərə qayıt",
-                noResults: (q) => `“${q}” üzrə nəticə tapılmadı`,
-                footer: "HaqAz · Azərbaycan Tarixi · GitHub Pages"
-            },
-            ru: {
-                pageTitle: "HaqAz — История Азербайджана",
-                heroTitle: "История Азербайджана",
-                heroSubtitle: "Великие учёные и мыслители, оставившие глубокий след в науке, философии, технологиях и литературе Азербайджана.",
-                searchPlaceholder: "Поиск учёного или области (напр.: Насими, Туси, химия)...",
-                backBtn: "← Назад ко всем личностям",
-                noResults: (q) => `По запросу «${q}» ничего не найдено`,
-                footer: "HaqAz · История Азербайджана · GitHub Pages"
-            },
-            en: {
-                pageTitle: "HaqAz — History of Azerbaijan",
-                heroTitle: "History of Azerbaijan",
-                heroSubtitle: "Great scholars and thinkers who shaped Azerbaijani science, philosophy, technology, and literature.",
-                searchPlaceholder: "Search scholar or field (e.g., Nasimi, Tusi, chemistry)...",
-                backBtn: "← Back to all figures",
-                noResults: (q) => `No results found for “${q}”`,
-                footer: "HaqAz · History of Azerbaijan · GitHub Pages"
+            const UI_TEXT = {
+                az: {
+                    pageTitle: "HaqAz — Azərbaycan Tarixi",
+                    heroTitle: "Azərbaycan Tarixi",
+                    heroSubtitle: "Azərbaycan elminə, fəlsəfəsinə, texnologiyasına və ədəbiyyatına dərin iz qoymuş böyük alim və mütəfəkkirlər.",
+                    searchPlaceholder: "Alim və ya sahə axtar (məs: Nəsimi, Tusi, kimya)...",
+                    backBtn: "← Bütün şəxsiyyətlərə qayıt",
+                    noResults: (q) => `“${q}” üzrə nəticə tapılmadı`,
+                    footer: "HaqAz · Azərbaycan Tarixi · GitHub Pages"
+                },
+                ru: {
+                    pageTitle: "HaqAz — История Азербайджана",
+                    heroTitle: "История Азербайджана",
+                    heroSubtitle: "Великие учёные и мыслители, оставившие глубокий след в науке, философии, технологиях и литературе Азербайджана.",
+                    searchPlaceholder: "Поиск учёного или области (напр.: Насими, Туси, химия)...",
+                    backBtn: "← Назад ко всем личностям",
+                    noResults: (q) => `По запросу «${q}» ничего не найдено`,
+                    footer: "HaqAz · История Азербайджана · GitHub Pages"
+                },
+                en: {
+                    pageTitle: "HaqAz — History of Azerbaijan",
+                    heroTitle: "History of Azerbaijan",
+                    heroSubtitle: "Great scholars and thinkers who shaped Azerbaijani science, philosophy, technology, and literature.",
+                    searchPlaceholder: "Search scholar or field (e.g., Nasimi, Tusi, chemistry)...",
+                    backBtn: "← Back to all figures",
+                    noResults: (q) => `No results found for “${q}”`,
+                    footer: "HaqAz · History of Azerbaijan · GitHub Pages"
+                }
+            };
+
+            const scholars = [
+                {
+                    id: "nasimi",
+                    years: "1369–1417",
+                    image: "https://comunicom.ru/images/Poets/Nasimi.jpg",
+                    i18n: {
+                        az: {
+                            name: "İmadəddin Nəsimi",
+                            field: "Şair, mütəfəkkir, hürufilik fəlsəfəsi",
+                            sections: [
+                                {
+                                    title: "Tarixi qovşaq və sözün gücü",
+                                    paragraphs: [
+                                        "XIV əsrin sonu və XV əsrin əvvəlləri Yaxın və Orta Şərqdə həm siyasi çaxnaşmaların, həm də dərin mənəvi axtarışların dövrü idi. İmadəddin Nəsimi məhz bu tarixi qovşaqda ortaya çıxaraq poeziyanı sadəcə saray estetikası və ya emosional bəzək olmaqdan çıxardı; onu insanın daxili suverenliyinin, mənəvi cəsarətinin və varlıqla dialoqunun manifestinə çevirdi."
+                                    ]
+                                },
+                                {
+                                    title: "Hürufilik fəlsəfəsi və dil tarixi",
+                                    paragraphs: [
+                                        "Nəsimi düşüncəsinin mərkəzində hürufilik təliminin bədii-fəlsəfi yozumu dayanır. Şair zahiri ehkamların əvəzinə daxili saflığı, məhəbbəti və özünüdərki önə çəkir.",
+                                        "Azərbaycan türkcəsinin qəzəl və tuyuq janrlarında bu qədər dərin fəlsəfi yük daşıya bilməsi dilimizin tarixi imkanlarını göstərdi."
+                                    ]
+                                }
+                            ]
+                        },
+                        ru: {
+                            name: "Имадеддин Насими",
+                            field: "Поэт, мыслитель, философия хуруфизма",
+                            sections: [
+                                {
+                                    title: "Исторический рубеж",
+                                    paragraphs: [
+                                        "Имадеддин Насими превратил поэзию в манифест внутренней свободы, достоинства и духовной стойкости."
+                                    ]
+                                }
+                            ]
+                        },
+                        en: {
+                            name: "Imadaddin Nasimi",
+                            field: "Poet, thinker, Hurufism philosophy",
+                            sections: [
+                                {
+                                    title: "Poetic legacy",
+                                    paragraphs: [
+                                        "Imadaddin Nasimi elevated Azerbaijani Turkic poetry into a philosophical voice of freedom and human dignity."
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    id: "tusi",
+                    years: "1201–1274",
+                    image: "https://i.pinimg.com/736x/fd/e9/2e/fde92e096cfc54e5b6b3479c6b442f2e.jpg",
+                    i18n: {
+                        az: {
+                            name: "Nəsirəddin Tusi",
+                            field: "Astronomiya, riyaziyyat, fəlsəfə",
+                            sections: [
+                                {
+                                    title: "Marağa rəsədxanası və “Zici-Elxani”",
+                                    paragraphs: [
+                                        "XIII əsrdə onun rəhbərliyi ilə inşa edilən Marağa rəsədxanası beynəlxalq elmi mərkəz idi; burada “Zici-Elxani” cədvəlləri tərtib edildi.",
+                                        "“Əxlaqi-Nasiri” əsəri isə elmi biliklərin etik məsuliyyətlə tamamlanmalı olduğunu göstərir."
+                                    ]
+                                }
+                            ]
+                        },
+                        ru: {
+                            name: "Насиреддин Туси",
+                            field: "Астрономия, математика, философия",
+                            sections: [
+                                {
+                                    title: "Марагинская обсерватория",
+                                    paragraphs: [
+                                        "Под руководством Туси была создана Марагинская обсерватория и составлены таблицы «Зидж Ильхани»."
+                                    ]
+                                }
+                            ]
+                        },
+                        en: {
+                            name: "Nasir al-Din al-Tusi",
+                            field: "Astronomy, mathematics, philosophy",
+                            sections: [
+                                {
+                                    title: "Maragheh Observatory",
+                                    paragraphs: [
+                                        "Al-Tusi led the Maragheh Observatory and produced the Zij-i Ilkhani tables alongside the Nasirean Ethics."
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    id: "bahmanyar",
+                    years: "993–1066",
+                    image: "https://avatars.mds.yandex.net/i?id=a87a2c8fee4e0a78240b0e93126b8742_l-5309200-images-thumbs&n=13",
+                    i18n: {
+                        az: {
+                            name: "Bəhmənyar əl-Azərbaycani",
+                            field: "Fəlsəfə, məntiq, peripatetizm",
+                            sections: [
+                                {
+                                    title: "Şərq peripatetizmi",
+                                    paragraphs: [
+                                        "XI əsr Azərbaycan fəlsəfə məktəbinin görkəmli nümayəndəsi olan Bəhmənyar “Ət-Təhsil” əsəri ilə məntiq və metafizikanı sistemləşdirmişdir."
+                                    ]
+                                }
+                            ]
+                        },
+                        ru: {
+                            name: "Бахманьяр аль-Азербайджани",
+                            field: "Философия, логика, перипатетизм",
+                            sections: [
+                                {
+                                    title: "Восточный перипатетизм",
+                                    paragraphs: [
+                                        "Выдающийся философ XI века, автор трактата «Ат-Тахсил»."
+                                    ]
+                                }
+                            ]
+                        },
+                        en: {
+                            name: "Bahmanyar al-Azarbayjani",
+                            field: "Philosophy, logic, Peripateticism",
+                            sections: [
+                                {
+                                    title: "Eastern Peripateticism",
+                                    paragraphs: [
+                                        "An 11th-century Azerbaijani philosopher best known for his systematic treatise Al-Tahsil."
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    id: "nizami",
+                    years: "1141–1209",
+                    image: "https://avatars.mds.yandex.net/i?id=b1e10478a24aca118c73c4a8eedd9bd24a450b62-9181720-images-thumbs&n=13",
+                    i18n: {
+                        az: {
+                            name: "Nizami Gəncəvi",
+                            field: "Şair, mütəfəkkir, humanizm",
+                            sections: [
+                                {
+                                    title: "“Xəmsə” irsi",
+                                    paragraphs: [
+                                        "“Sirlər xəzinəsi”, “Xosrov və Şirin”, “Leyli və Məcnun”, “Yeddi gözəl” və “İskəndərnamə” poemaları ilə dünya ədəbiyyatında dərin iz qoymuşdur."
+                                    ]
+                                }
+                            ]
+                        },
+                        ru: {
+                            name: "Низами Гянджеви",
+                            field: "Поэт, мыслитель, гуманизм",
+                            sections: [
+                                {
+                                    title: "Наследие «Хамсе»",
+                                    paragraphs: [
+                                        "Автор пяти поэм «Хамсе», оказавших огромное влияние на мировую литературу."
+                                    ]
+                                }
+                            ]
+                        },
+                        en: {
+                            name: "Nizami Ganjavi",
+                            field: "Poet, thinker, humanism",
+                            sections: [
+                                {
+                                    title: "The Khamsa",
+                                    paragraphs: [
+                                        "Author of the five poems of the Khamsa, uniting ethical depth with narrative craft."
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    id: "mammadaliyev",
+                    years: "1905–1961",
+                    image: "https://avatars.mds.yandex.net/i?id=92bed705dbc67d8d03da80a9547b0350c9b501f9-4564518-images-thumbs&n=13",
+                    i18n: {
+                        az: {
+                            name: "Yusif Məmmədəliyev",
+                            field: "Kimya, neft-kimya sənayesi",
+                            sections: [
+                                {
+                                    title: "Neft-kimya elmi",
+                                    paragraphs: [
+                                        "Aviasiya üçün yüksək oktanlı yanacağın alınmasının yeni üsulunu işləyib hazırlamış, Azərbaycan Elmlər Akademiyasının prezidenti olmuşdur."
+                                    ]
+                                }
+                            ]
+                        },
+                        ru: {
+                            name: "Юсиф Мамедалиев",
+                            field: "Химия, нефтехимическая промышленность",
+                            sections: [
+                                {
+                                    title: "Нефтехимия",
+                                    paragraphs: [
+                                        "Разработал методы получения высокооктанового авиационного топлива, возглавлял АН Азербайджана."
+                                    ]
+                                }
+                            ]
+                        },
+                        en: {
+                            name: "Yusif Mammadaliyev",
+                            field: "Chemistry, petrochemicals",
+                            sections: [
+                                {
+                                    title: "Petrochemical science",
+                                    paragraphs: [
+                                        "Pioneered high-octane aviation fuel methods and served as President of the Academy of Sciences."
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    id: "zadeh",
+                    years: "1921–2017",
+                    image: "https://avatars.dzeninfra.ru/get-zen_doc/3001030/pub_5ed0d82fe45c590ae627db6e_5ed0d9520716447d3111de36/scale_1200",
+                    i18n: {
+                        az: {
+                            name: "Lütfi Zadə",
+                            field: "Riyaziyyat, kompüter elmləri, süni intellekt",
+                            sections: [
+                                {
+                                    title: "Qeyri-səlis məntiq (Fuzzy Logic)",
+                                    paragraphs: [
+                                        "1965-ci ildə təqdim etdiyi qeyri-səlis məntiq nəzəriyyəsi süni intellekt və idarəetmə sistemlərində geniş tətbiq olunur."
+                                    ]
+                                }
+                            ]
+                        },
+                        ru: {
+                            name: "Лютфи Заде",
+                            field: "Математика, информатика, искусственный интеллект",
+                            sections: [
+                                {
+                                    title: "Нечёткая логика",
+                                    paragraphs: [
+                                        "Основоположник теории нечёткой логики (Fuzzy Logic), широко применяемой в ИИ и автоматике."
+                                    ]
+                                }
+                            ]
+                        },
+                        en: {
+                            name: "Lotfi A. Zadeh",
+                            field: "Mathematics, computer science, AI",
+                            sections: [
+                                {
+                                    title: "Fuzzy logic",
+                                    paragraphs: [
+                                        "Creator of fuzzy logic (1965), foundational to modern AI and control systems."
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            ];
+
+            const SUPPORTED_LANGS = ["az", "ru", "en"];
+            let currentLang = "az";
+            try {
+                const saved = localStorage.getItem("haqaz_lang");
+                if (SUPPORTED_LANGS.includes(saved)) currentLang = saved;
+            } catch (_) {}
+
+            let currentScholarId = null;
+
+            const listView = document.getElementById("listView");
+            const detailView = document.getElementById("detailView");
+            const cardsGrid = document.getElementById("cardsGrid");
+            const searchInput = document.getElementById("searchInput");
+            const suggestions = document.getElementById("suggestions");
+            const backBtn = document.getElementById("backBtn");
+            const homeLogo = document.getElementById("homeLogo");
+            const heroTitle = document.getElementById("heroTitle");
+            const heroSubtitle = document.getElementById("heroSubtitle");
+            const footerText = document.getElementById("footerText");
+
+            const detailName = document.getElementById("detailName");
+            const detailMeta = document.getElementById("detailMeta");
+            const detailText = document.getElementById("detailText");
+            const detailImg = document.getElementById("detailImg");
+            const detailCaption = document.getElementById("detailCaption");
+
+            function getScholarContent(scholar, lang = currentLang) {
+                return (scholar.i18n && (scholar.i18n[lang] || scholar.i18n.az)) || { name: scholar.id, field: "", sections: [] };
             }
-        };
 
-        const scholars = [
-            {
-                id: "nasimi",
-                years: "1369–1417",
-                image: "https://comunicom.ru/images/Poets/Nasimi.jpg",
-                i18n: {
-                    az: {
-                        name: "İmadəddin Nəsimi",
-                        field: "Şair, mütəfəkkir, hürufilik fəlsəfəsi",
-                        sections: [
-                            {
-                                title: "Tarixi qovşaq və sözün gücü",
-                                paragraphs: [
-                                    "XIV əsrin sonu və XV əsrin əvvəlləri Yaxın və Orta Şərqdə həm siyasi çaxnaşmaların, həm də dərin mənəvi axtarışların dövrü idi. İmadəddin Nəsimi məhz bu tarixi qovşaqda ortaya çıxaraq poeziyanı sadəcə saray estetikası və ya emosional bəzək olmaqdan çıxardı; onu insanın daxili suverenliyinin, mənəvi cəsarətinin və varlıqla dialoqunun manifestinə çevirdi."
-                                ]
-                            },
-                            {
+            function bindFallback(imgEl) {
+                imgEl.referrerPolicy = "no-referrer";
+                imgEl.onerror = function () {
+                    this.onerror = null;
+                    this.src = FALLBACK_IMAGE;
+                };
+            }
+
+            bindFallback(detailImg);
+            document.querySelectorAll("header img").forEach(bindFallback);
+
+            function renderCards() {
+                cardsGrid.innerHTML = scholars.map(s => {
+                    const c = getScholarContent(s);
+                    return `
+                        <div class="card" data-id="${s.id}">
+                            <div class="card-img-wrap">
+                                <img src="${s.image}" alt="${c.name}" loading="lazy" referrerpolicy="no-referrer">
+                            </div>
+                            <div class="card-body">
+                                <span class="card-tag">${c.field.split(",")[0]}</span>
+                                <h3 class="card-title">${c.name}</h3>
+                                <p class="card-years">${s.years}</p>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+
+                cardsGrid.querySelectorAll(".card").forEach(card => {
+                    const img = card.querySelector("img");
+                    if (img) bindFallback(img);
+                    card.addEventListener("click", () => openScholar(card.dataset.id));
+                });
+            }
+
+            function openScholar(id, options = {}) {
+                const scroll = options.scroll !== false;
+                const scholar = scholars.find(s => s.id === id);
+                if (!scholar) return;
+                const c = getScholarContent(scholar);
+
+                currentScholarId = id;
+                detailName.textContent = c.name;
+                detailMeta.textContent = `${scholar.years} · ${c.field}`;
+                detailText.innerHTML = c.sections.map(sec => `
+                    <h3>${sec.title}</h3>
+                    ${sec.paragraphs.map(p => `<p>${p}</p>`).join("")}
+                `).join("");
+
+                detailImg.referrerPolicy = "no-referrer";
+                detailImg.alt = c.name;
+                detailImg.onerror = function () {
+                    this.onerror = null;
+                    this.src = FALLBACK_IMAGE;
+                };
+                detailImg.src = scholar.image;
+                detailCaption.textContent = c.name;
+
+                listView.style.display = "none";
+                detailView.classList.add("open");
+                suggestions.classList.remove("open");
+                if (scroll) {
+                    searchInput.value = "";
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+            }
+
+            function goHome() {
+                currentScholarId = null;
+                detailView.classList.remove("open");
+                listView.style.display = "block";
+                suggestions.classList.remove("open");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            function showSuggestions(query) {
+                const q = query.trim().toLowerCase();
+                const t = UI_TEXT[currentLang];
+                const matches = q
+                    ? scholars.filter(s => {
+                        const c = getScholarContent(s);
+                        return c.name.toLowerCase().includes(q) || c.field.toLowerCase().includes(q);
+                    })
+                    : scholars.slice(0, 6);
+
+                if (matches.length === 0) {
+                    suggestions.innerHTML = `<div class="suggestion-empty">${t.noResults(query)}</div>`;
+                } else {
+                    suggestions.innerHTML = matches.map(s => {
+                        const c = getScholarContent(s);
+                        return `
+                            <div class="suggestion-item" data-id="${s.id}">
+                                <img src="${s.image}" alt="${c.name}" referrerpolicy="no-referrer">
+                                <div>
+                                    <div class="suggestion-name">${c.name}</div>
+                                    <div class="suggestion-field">${s.years} · ${c.field}</div>
+                                </div>
+                            </div>
+                        `;
+                    }).join("");
+
+                    suggestions.querySelectorAll(".suggestion-item").forEach(item => {
+                        const img = item.querySelector("img");
+                        if (img) bindFallback(img);
+                        item.addEventListener("click", () => openScholar(item.dataset.id));
+                    });
+                }
+                suggestions.classList.add("open");
+            }
+
+            function applyLanguage(lang) {
+                currentLang = SUPPORTED_LANGS.includes(lang) ? lang : "az";
+                try { localStorage.setItem("haqaz_lang", currentLang); } catch (_) {}
+                document.documentElement.lang = currentLang;
+
+                const t = UI_TEXT[currentLang];
+                document.title = t.pageTitle;
+                heroTitle.textContent = t.heroTitle;
+                heroSubtitle.textContent = t.heroSubtitle;
+                searchInput.placeholder = t.searchPlaceholder;
+                backBtn.textContent = t.backBtn;
+                footerText.textContent = t.footer;
+
+                document.querySelectorAll(".lang-btn").forEach(btn => {
+                    btn.classList.toggle("active", btn.dataset.lang === currentLang);
+                });
+
+                renderCards();
+                if (currentScholarId) {
+                    openScholar(currentScholarId, { scroll: false });
+                }
+                if (suggestions.classList.contains("open")) {
+                    showSuggestions(searchInput.value);
+                }
+            }
+
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+            });
+
+            searchInput.addEventListener("input", () => showSuggestions(searchInput.value));
+            searchInput.addEventListener("focus", () => showSuggestions(searchInput.value));
+
+            document.addEventListener("click", (e) => {
+                if (!e.target.closest(".search-wrap")) {
+                    suggestions.classList.remove("open");
+                }
+            });
+
+            backBtn.addEventListener("click", goHome);
+            homeLogo.addEventListener("click", goHome);
+
+            applyLanguage(currentLang);
+        })();
+    </script>
+</body>
+</html>
