@@ -35,7 +35,6 @@
             min-height: 100vh;
         }
 
-        /* Yuxarı sabit axtarış paneli (kontakt.az üslubu) */
         .topbar {
             position: sticky;
             top: 0;
@@ -154,6 +153,7 @@
             height: 40px;
             border-radius: 8px;
             object-fit: cover;
+            object-position: top;
             border: 1px solid var(--border);
             flex-shrink: 0;
         }
@@ -175,7 +175,6 @@
             text-align: center;
         }
 
-        /* Əsas konteyner */
         .container {
             max-width: 1120px;
             margin: 0 auto;
@@ -203,7 +202,6 @@
             font-size: 1.05rem;
         }
 
-        /* Kartlar şəbəkəsi */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -269,7 +267,6 @@
             font-size: 0.88rem;
         }
 
-        /* Detal görünüşü */
         .detail-view {
             display: none;
             animation: fadeIn 0.25s ease;
@@ -412,7 +409,6 @@
     </header>
 
     <main class="container">
-        <!-- Başlanğıc siyahı görünüşü -->
         <section id="listView">
             <div class="hero">
                 <h1>Azərbaycan Tarixi</h1>
@@ -421,7 +417,6 @@
             <div id="cardsGrid" class="grid"></div>
         </section>
 
-        <!-- Seçilmiş şəxsiyyət görünüşü -->
         <section id="detailView" class="detail-view">
             <button class="back-btn" id="backBtn">← Bütün şəxsiyyətlərə qayıt</button>
             <div class="detail-grid">
@@ -441,6 +436,8 @@
     </main>
 
     <script>
+        const FALLBACK_IMAGE = "Gemini_Generated_Image_db0bc294a17f5732.png?v=7";
+
         const scholars = [
             {
                 id: "nasimi",
@@ -531,7 +528,17 @@
         const detailImg = document.getElementById("detailImg");
         const detailCaption = document.getElementById("detailCaption");
 
-        // Başlanğıc kartlarını göstər
+        function attachFallback(imgEl) {
+            imgEl.addEventListener("error", () => {
+                if (imgEl.dataset.fallbackApplied) return;
+                imgEl.dataset.fallbackApplied = "1";
+                imgEl.src = FALLBACK_IMAGE;
+            });
+        }
+
+        attachFallback(detailImg);
+        document.querySelectorAll("img").forEach(attachFallback);
+
         function renderCards() {
             cardsGrid.innerHTML = scholars.map(s => `
                 <div class="card" data-id="${s.id}">
@@ -547,11 +554,12 @@
             `).join("");
 
             cardsGrid.querySelectorAll(".card").forEach(card => {
+                const img = card.querySelector("img");
+                if (img) attachFallback(img);
                 card.addEventListener("click", () => openScholar(card.dataset.id));
             });
         }
 
-        // Seçilmiş alimin səhifəsini aç
         function openScholar(id) {
             const scholar = scholars.find(s => s.id === id);
             if (!scholar) return;
@@ -559,6 +567,7 @@
             detailName.textContent = scholar.name;
             detailMeta.textContent = `${scholar.years} · ${scholar.field}`;
             detailText.innerHTML = scholar.paragraphs.map(p => `<p>${p}</p>`).join("");
+            delete detailImg.dataset.fallbackApplied;
             detailImg.src = scholar.image;
             detailImg.alt = scholar.name;
             detailCaption.textContent = scholar.name;
@@ -570,7 +579,6 @@
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
-        // Başlanğıca qayıt
         function goHome() {
             detailView.classList.remove("open");
             listView.style.display = "block";
@@ -578,7 +586,6 @@
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
-        // Canlı axtarış və tövsiyələr (kontakt.az üslubu)
         function showSuggestions(query) {
             const q = query.trim().toLocaleLowerCase("az");
             const matches = q
@@ -602,6 +609,8 @@
                 `).join("");
 
                 suggestions.querySelectorAll(".suggestion-item").forEach(item => {
+                    const img = item.querySelector("img");
+                    if (img) attachFallback(img);
                     item.addEventListener("click", () => openScholar(item.dataset.id));
                 });
             }
@@ -611,7 +620,6 @@
         searchInput.addEventListener("input", () => showSuggestions(searchInput.value));
         searchInput.addEventListener("focus", () => showSuggestions(searchInput.value));
 
-        // Kənara klikləyəndə tövsiyələri bağla
         document.addEventListener("click", (e) => {
             if (!e.target.closest(".search-wrap")) {
                 suggestions.classList.remove("open");
