@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google" content="notranslate">
-    <meta name="description" content="HaqAz — Azərbaycan Tarixi: Azərbaycanlı alimlər, mütəfəkkirlər, geniş bioqrafik oçerklər və portretlər.">
+    <meta name="description" content="HaqAz — Azərbaycan Tarixi: Azərbaycanlı alimlər, mütəfəkkirlər, geniş bioqrafik esselər və portretlər.">
     <title>HaqAz — Azərbaycan Tarixi</title>
     <link rel="icon" type="image/png" href="Gemini_Generated_Image_db0bc294a17f5732.png?v=7">
-    <link rel="shortcut icon" type="image/png" href="Gemini_Generated_Image_db0bc294a17f5732.png?v=7">
+    <link rel="shortcut" type="image/png" href="Gemini_Generated_Image_db0bc294a17f5732.png?v=7">
     <style>
         :root {
             --bg: #0b0f14;
@@ -28,7 +28,7 @@
                 radial-gradient(circle at bottom left, rgba(56, 139, 253, 0.09), transparent 42%),
                 var(--bg);
             color: var(--text);
-            line-height: 1.85;
+            line-height: 1.88;
             min-height: 100vh;
         }
         .topbar {
@@ -88,8 +88,8 @@
         .detail-article, .detail-aside { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px 30px; }
         .detail-article h2 { margin: 0 0 6px; font-size: 1.75rem; color: var(--accent); }
         .detail-meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
-        .detail-article h3 { margin: 22px 0 8px; font-size: 1.15rem; color: var(--accent); }
-        .detail-article p { margin: 0 0 16px; font-size: 1.04rem; }
+        .detail-article h3 { margin: 24px 0 10px; font-size: 1.18rem; color: var(--accent); }
+        .detail-article p { margin: 0 0 16px; font-size: 1.05rem; }
         .detail-aside { position: sticky; top: 88px; padding: 18px; text-align: center; }
         .detail-aside img { width: 100%; min-height: 260px; max-height: 440px; object-fit: cover; object-position: top; border-radius: 12px; background: #0e131a; display: block; }
         .detail-caption { margin-top: 12px; padding: 8px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
@@ -141,231 +141,4 @@
                 </div>
                 <div class="card" data-id="bahmanyar" onclick="window.openScholar('bahmanyar')">
                     <div class="card-img-wrap"><img src="https://avatars.mds.yandex.net/i?id=a87a2c8fee4e0a78240b0e93126b8742_l-5309200-images-thumbs&n=13" alt="Bəhmənyar əl-Azərbaycani" loading="lazy" referrerpolicy="no-referrer"></div>
-                    <div class="card-body"><span class="card-tag">Fəlsəfə</span><h3 class="card-title">Bəhmənyar əl-Azərbaycani</h3><p class="card-years">993–1066</p></div>
-                </div>
-                <div class="card" data-id="nizami" onclick="window.openScholar('nizami')">
-                    <div class="card-img-wrap"><img src="https://avatars.mds.yandex.net/i?id=b1e10478a24aca118c73c4a8eedd9bd24a450b62-9181720-images-thumbs&n=13" alt="Nizami Gəncəvi" loading="lazy" referrerpolicy="no-referrer"></div>
-                    <div class="card-body"><span class="card-tag">Şair</span><h3 class="card-title">Nizami Gəncəvi</h3><p class="card-years">1141–1209</p></div>
-                </div>
-                <div class="card" data-id="mammadaliyev" onclick="window.openScholar('mammadaliyev')">
-                    <div class="card-img-wrap"><img src="https://avatars.mds.yandex.net/i?id=92bed705dbc67d8d03da80a9547b0350c9b501f9-4564518-images-thumbs&n=13" alt="Yusif Məmmədəliyev" loading="lazy" referrerpolicy="no-referrer"></div>
-                    <div class="card-body"><span class="card-tag">Kimya</span><h3 class="card-title">Yusif Məmmədəliyev</h3><p class="card-years">1905–1961</p></div>
-                </div>
-                <div class="card" data-id="zadeh" onclick="window.openScholar('zadeh')">
-                    <div class="card-img-wrap"><img src="https://avatars.dzeninfra.ru/get-zen_doc/3001030/pub_5ed0d82fe45c590ae627db6e_5ed0d9520716447d3111de36/scale_1200" alt="Lütfi Zadə" loading="lazy" referrerpolicy="no-referrer"></div>
-                    <div class="card-body"><span class="card-tag">Riyaziyyat</span><h3 class="card-title">Lütfi Zadə</h3><p class="card-years">1921–2017</p></div>
-                </div>
-            </div>
-        </section>
-
-        <section id="detailView" class="detail-view">
-            <button class="back-btn" id="backBtn" onclick="window.goHome()">← Bütün şəxsiyyətlərə qayıt</button>
-            <div class="detail-grid">
-                <article class="detail-article">
-                    <h2 id="detailName"></h2>
-                    <div id="detailMeta" class="detail-meta"></div>
-                    <div id="detailText"></div>
-                </article>
-                <aside class="detail-aside">
-                    <img id="detailImg" src="Gemini_Generated_Image_db0bc294a17f5732.png?v=7" alt="" referrerpolicy="no-referrer">
-                    <div id="detailCaption" class="detail-caption"></div>
-                </aside>
-            </div>
-        </section>
-
-        <footer id="footerText">HaqAz · Azərbaycan Tarixi · GitHub Pages</footer>
-    </main>
-
-    <script>
-        const FALLBACK_IMAGE = "Gemini_Generated_Image_db0bc294a17f5732.png?v=7";
-        let currentLang = "az";
-        let currentScholarId = null;
-
-        const UI_TEXT = {
-            az: { pageTitle: "HaqAz — Azərbaycan Tarixi", heroTitle: "Azərbaycan Tarixi", heroSubtitle: "Azərbaycan elminə, fəlsəfəsinə, texnologiyasına və ədəbiyyatına dərin iz qoymuş böyük alim və mütəfəkkirlər.", searchPlaceholder: "Alim və ya sahə axtar (məs: Nəsimi, Tusi, kimya)...", backBtn: "← Bütün şəxsiyyətlərə qayıt", footer: "HaqAz · Azərbaycan Tarixi · GitHub Pages" },
-            ru: { pageTitle: "HaqAz — История Азербайджана", heroTitle: "История Азербайджана", heroSubtitle: "Великие учёные и мыслители, оставившие глубокий след в науке, философии, технологиях и литературе Азербайджана.", searchPlaceholder: "Поиск учёного или области (напр.: Насими, Туси, химия)...", backBtn: "← Назад ко всем личностям", footer: "HaqAz · История Азербайджана · GitHub Pages" },
-            en: { pageTitle: "HaqAz — History of Azerbaijan", heroTitle: "History of Azerbaijan", heroSubtitle: "Great scholars and thinkers who shaped Azerbaijani science, philosophy, technology, and literature.", searchPlaceholder: "Search scholar or field (e.g., Nasimi, Tusi, chemistry)...", backBtn: "← Back to all figures", footer: "HaqAz · History of Azerbaijan · GitHub Pages" }
-        };
-
-        const scholars = [
-            {
-                id: "nasimi", years: "1369–1417", image: "https://comunicom.ru/images/Poets/Nasimi.jpg",
-                i18n: {
-                    az: { name: "İmadəddin Nəsimi", field: "Şair, mütəfəkkir, hürufilik fəlsəfəsi", sections: [
-                        { title: "Tarixi qovşaq və mənəvi mühit", paragraphs: ["XIV əsrin sonu və XV əsrin əvvəlləri Yaxın və Orta Şərqdə həm siyasi çaxnaşmaların, həm də dərin mənəvi axtarışların dövrü idi. İmadəddin Nəsimi poeziyanı insanın daxili suverenliyinin və azad düşüncəsinin manifestinə çevirdi."] },
-                        { title: "Hürufilik və dil tarixi", paragraphs: ["Hürufilik təliminin bədii-fəlsəfi yozumunda insan kainatın kiçik modeli, söz isə həqiqətin açarıdır. Azərbaycan türkcəsinin qəzəl və tuyuq janrlarında dərin fəlsəfi yük daşıması dilimizin gücünü göstərdi."] },
-                        { title: "Faciə və irs", paragraphs: ["Hələbdəki edamı onun səsini silmədi; Nəsimi azad sözün ümumbəşəri simvoluna çevrildi."] }
-                    ]},
-                    ru: { name: "Имадеддин Насими", field: "Поэт, мыслитель, философия хуруфизма", sections: [
-                        { title: "Исторический рубеж", paragraphs: ["Имадеддин Насими превратил поэзию в манифест внутренней свободы, достоинства и духовной стойкости."] }
-                    ]},
-                    en: { name: "Imadaddin Nasimi", field: "Poet, thinker, Hurufism philosophy", sections: [
-                        { title: "Historical crossroads", paragraphs: ["Elevated poetry into a manifesto of inner sovereignty and moral courage."] }
-                    ]}
-                }
-            },
-            {
-                id: "tusi", years: "1201–1274", image: "https://i.pinimg.com/736x/fd/e9/2e/fde92e096cfc54e5b6b3479c6b442f2e.jpg",
-                i18n: {
-                    az: { name: "Nəsirəddin Tusi", field: "Astronomiya, riyaziyyat, fəlsəfə", sections: [
-                        { title: "Marağa rəsədxanası və Zici-Elxani", paragraphs: ["XIII əsrdə rəhbərliyi ilə inşa edilən Marağa rəsədxanası beynəlxalq elmi mərkəz idi; burada Zici-Elxani cədvəlləri tərtib edildi."] },
-                        { title: "Riyaziyyat və etika", paragraphs: ["Triqonometriyanın inkişafı, Tusi cütü modeli və Əxlaqi-Nasiri əsəri elmi və etik məsuliyyətin vəhdətini göstərir."] }
-                    ]},
-                    ru: { name: "Насиреддин Туси", field: "Астрономия, математика, философия", sections: [
-                        { title: "Марагинская обсерватория", paragraphs: ["Создал таблицы Зидж Ильхани, развивал тригонометрию и написал Насирову этику."] }
-                    ]},
-                    en: { name: "Nasir al-Din al-Tusi", field: "Astronomy, mathematics, philosophy", sections: [
-                        { title: "Maragheh Observatory", paragraphs: ["Led the observatory, produced the Zij-i Ilkhani tables, and authored the Nasirean Ethics."] }
-                    ]}
-                }
-            },
-            {
-                id: "bahmanyar", years: "993–1066", image: "https://avatars.mds.yandex.net/i?id=a87a2c8fee4e0a78240b0e93126b8742_l-5309200-images-thumbs&n=13",
-                i18n: {
-                    az: { name: "Bəhmənyar əl-Azərbaycani", field: "Fəlsəfə, məntiq, peripatetizm", sections: [
-                        { title: "Şərq peripatetizmi", paragraphs: ["XI əsr Azərbaycan fəlsəfə məktəbinin görkəmli nümayəndəsi olan Bəhmənyar Ət-Təhsil əsəri ilə məntiq və metafizikanı sistemləşdirmişdir."] }
-                    ]},
-                    ru: { name: "Бахманьяр аль-Азербайджани", field: "Философия, логика, перипатетизм", sections: [
-                        { title: "Восточный перипатетизм", paragraphs: ["Выдающийся философ XI века, автор трактата Ат-Тахсил."] }
-                    ]},
-                    en: { name: "Bahmanyar al-Azarbayjani", field: "Philosophy, logic, Peripateticism", sections: [
-                        { title: "Eastern Peripateticism", paragraphs: ["11th-century philosopher best known for his systematic treatise Al-Tahsil."] }
-                    ]}
-                }
-            },
-            {
-                id: "nizami", years: "1141–1209", image: "https://avatars.mds.yandex.net/i?id=b1e10478a24aca118c73c4a8eedd9bd24a450b62-9181720-images-thumbs&n=13",
-                i18n: {
-                    az: { name: "Nizami Gəncəvi", field: "Şair, mütəfəkkir, humanizm", sections: [
-                        { title: "Xəmsə irsi", paragraphs: ["Sirlər xəzinəsi, Xosrov və Şirin, Leyli və Məcnun, Yeddi gözəl və İskəndərnamə poemaları ilə dünya ədəbiyyatında dərin iz qoymuşdur."] }
-                    ]},
-                    ru: { name: "Низами Гянджеви", field: "Поэт, мыслитель, гуманизм", sections: [
-                        { title: "Наследие Хамсе", paragraphs: ["Автор пяти поэм Хамсе, оказавших огромное влияние на мировую литературу."] }
-                    ]},
-                    en: { name: "Nizami Ganjavi", field: "Poet, thinker, humanism", sections: [
-                        { title: "The Khamsa", paragraphs: ["Author of the five poems of the Khamsa, uniting ethical depth with narrative craft."] }
-                    ]}
-                }
-            },
-            {
-                id: "mammadaliyev", years: "1905–1961", image: "https://avatars.mds.yandex.net/i?id=92bed705dbc67d8d03da80a9547b0350c9b501f9-4564518-images-thumbs&n=13",
-                i18n: {
-                    az: { name: "Yusif Məmmədəliyev", field: "Kimya, neft-kimya sənayesi", sections: [
-                        { title: "Neft-kimya elmi", paragraphs: ["Aviasiya üçün yüksək oktanlı yanacağın alınmasının yeni üsulunu işləyib hazırlamış, Azərbaycan Elmlər Akademiyasının prezidenti olmuşdur."] }
-                    ]},
-                    ru: { name: "Юсиф Мамедалиев", field: "Химия, нефтехимическая промышленность", sections: [
-                        { title: "Нефтехимия", paragraphs: ["Разработал методы получения высокооктанового авиационного топлива и возглавлял АН Азербайджана."] }
-                    ]},
-                    en: { name: "Yusif Mammadaliyev", field: "Chemistry, petrochemicals", sections: [
-                        { title: "Petrochemical science", paragraphs: ["Pioneered high-octane aviation fuel methods and served as President of the Academy of Sciences."] }
-                    ]}
-                }
-            },
-            {
-                id: "zadeh", years: "1921–2017", image: "https://avatars.dzeninfra.ru/get-zen_doc/3001030/pub_5ed0d82fe45c590ae627db6e_5ed0d9520716447d3111de36/scale_1200",
-                i18n: {
-                    az: { name: "Lütfi Zadə", field: "Riyaziyyat, kompüter elmləri, süni intellekt", sections: [
-                        { title: "Qeyri-səlis məntiq (Fuzzy Logic)", paragraphs: ["1965-ci ildə təqdim etdiyi qeyri-səlis məntiq nəzəriyyəsi süni intellekt və idarəetmə sistemlərində geniş tətbiq olunur."] }
-                    ]},
-                    ru: { name: "Лютфи Заде", field: "Математика, информатика, искусственный интеллект", sections: [
-                        { title: "Нечёткая логика", paragraphs: ["Основоположник теории нечёткой логики (Fuzzy Logic), широко применяемой в ИИ и автоматике."] }
-                    ]},
-                    en: { name: "Lotfi A. Zadeh", field: "Mathematics, computer science, AI", sections: [
-                        { title: "Fuzzy logic", paragraphs: ["Creator of fuzzy logic (1965), foundational to modern AI and control systems."] }
-                    ]}
-                }
-            }
-        ];
-
-        function bindFallback(imgEl) {
-            if (!imgEl) return;
-            imgEl.referrerPolicy = "no-referrer";
-            imgEl.onerror = function () { this.onerror = null; this.src = FALLBACK_IMAGE; };
-        }
-
-        window.openScholar = function (id, scroll = true) {
-            const s = scholars.find(x => x.id === id);
-            if (!s) return;
-            const c = s.i18n[currentLang] || s.i18n.az;
-            currentScholarId = id;
-
-            document.getElementById("detailName").textContent = c.name;
-            document.getElementById("detailMeta").textContent = `${s.years} · ${c.field}`;
-            document.getElementById("detailText").innerHTML = c.sections.map(sec => `<h3>${sec.title}</h3>${sec.paragraphs.map(p => `<p>${p}</p>`).join("")}`).join("");
-
-            const detailImg = document.getElementById("detailImg");
-            bindFallback(detailImg);
-            detailImg.src = s.image;
-            detailImg.alt = c.name;
-            document.getElementById("detailCaption").textContent = c.name;
-
-            document.getElementById("listView").style.display = "none";
-            const dv = document.getElementById("detailView");
-            dv.style.display = "block";
-            dv.classList.add("open");
-            document.getElementById("suggestions").classList.remove("open");
-            if (scroll) {
-                document.getElementById("searchInput").value = "";
-                window.scrollTo({ top: 0, behavior: "smooth" });
-            }
-        };
-
-        window.goHome = function () {
-            currentScholarId = null;
-            const dv = document.getElementById("detailView");
-            dv.classList.remove("open");
-            dv.style.display = "none";
-            document.getElementById("listView").style.display = "block";
-            document.getElementById("suggestions").classList.remove("open");
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        };
-
-        function syncCardsLanguage() {
-            document.querySelectorAll("#cardsGrid .card").forEach(card => {
-                const s = scholars.find(x => x.id === card.dataset.id);
-                if (!s) return;
-                const c = s.i18n[currentLang] || s.i18n.az;
-                card.querySelector(".card-tag").textContent = c.field.split(",")[0];
-                card.querySelector(".card-title").textContent = c.name;
-            });
-        }
-
-        window.applyLanguage = function (lang) {
-            currentLang = ["az", "ru", "en"].includes(lang) ? lang : "az";
-            document.documentElement.lang = currentLang;
-            const t = UI_TEXT[currentLang];
-            document.title = t.pageTitle;
-            document.getElementById("heroTitle").textContent = t.heroTitle;
-            document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
-            document.getElementById("searchInput").placeholder = t.searchPlaceholder;
-            document.getElementById("backBtn").textContent = t.backBtn;
-            document.getElementById("footerText").textContent = t.footer;
-            document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === currentLang));
-            syncCardsLanguage();
-            if (currentScholarId) window.openScholar(currentScholarId, false);
-        };
-
-        document.querySelectorAll("img").forEach(bindFallback);
-        document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => window.applyLanguage(b.dataset.lang)));
-        document.getElementById("homeLogo").addEventListener("click", window.goHome);
-
-        const searchInput = document.getElementById("searchInput");
-        const suggestions = document.getElementById("suggestions");
-        searchInput.addEventListener("input", () => {
-            const q = searchInput.value.trim().toLowerCase();
-            const matches = scholars.filter(s => {
-                const c = s.i18n[currentLang] || s.i18n.az;
-                return !q || c.name.toLowerCase().includes(q) || c.field.toLowerCase().includes(q);
-            });
-            suggestions.innerHTML = matches.map(s => {
-                const c = s.i18n[currentLang] || s.i18n.az;
-                return `<div class="suggestion-item" onclick="window.openScholar('${s.id}')"><img src="${s.image}" alt="${c.name}" referrerpolicy="no-referrer"><div><div class="suggestion-name">${c.name}</div><div class="suggestion-field">${s.years} · ${c.field}</div></div></div>`;
-            }).join("");
-            suggestions.querySelectorAll("img").forEach(bindFallback);
-            suggestions.classList.add("open");
-        });
-        document.addEventListener("click", (e) => { if (!e.target.closest(".search-wrap")) suggestions.classList.remove("open"); });
-        syncCardsLanguage();
-    </script>
-</body>
-</html>
+                    <div class="card-body"><span class="card-tag">Fəlsəfə</span><h3 class="card-title">Bə
