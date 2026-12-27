@@ -4,10 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google" content="notranslate">
-    <meta name="description" content="HaqAz — Azərbaycan Tarixi: Azərbaycanlı alimlər, mütəfəkkirlər, geniş bioqrafik esselər və portretlər.">
     <title>HaqAz — Azərbaycan Tarixi</title>
     <link rel="icon" type="image/png" href="Gemini_Generated_Image_db0bc294a17f5732.png?v=7">
-    <link rel="shortcut icon" type="image/png" href="Gemini_Generated_Image_db0bc294a17f5732.png?v=7">
     <style>
         :root {
             --bg: #0b0f14;
@@ -22,84 +20,68 @@
         * { box-sizing: border-box; }
         body {
             margin: 0;
-            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-            background:
-                radial-gradient(circle at top right, rgba(212, 175, 55, 0.11), transparent 38%),
-                radial-gradient(circle at bottom left, rgba(56, 139, 253, 0.09), transparent 42%),
-                var(--bg);
+            font-family: "Segoe UI", system-ui, sans-serif;
+            background: var(--bg);
             color: var(--text);
-            line-height: 1.88;
+            line-height: 1.85;
             min-height: 100vh;
         }
         .topbar {
             position: sticky; top: 0; z-index: 100;
-            background: rgba(11, 15, 20, 0.92); backdrop-filter: blur(12px);
+            background: rgba(11, 15, 20, 0.94);
             border-bottom: 1px solid var(--border);
         }
         .topbar-inner {
             max-width: 1160px; margin: 0 auto; padding: 14px 18px;
-            display: flex; align-items: center; gap: 16px;
+            display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
         }
-        .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; color: inherit; flex-shrink: 0; }
-        .brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
-        .brand span { font-size: 1.25rem; font-weight: 700; color: var(--accent); letter-spacing: 0.4px; }
-        .search-wrap { position: relative; flex: 1; max-width: 540px; }
+        .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .brand img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
+        .brand span { font-size: 1.2rem; font-weight: 700; color: var(--accent); }
+        .search-wrap { position: relative; flex: 1; min-width: 220px; }
         .search-input {
-            width: 100%; padding: 11px 16px 11px 40px; border-radius: 12px;
-            border: 1px solid var(--border); background: var(--surface); color: var(--text);
-            font-size: 0.98rem; outline: none;
+            width: 100%; padding: 10px 14px; border-radius: 10px;
+            border: 1px solid var(--border); background: var(--surface); color: var(--text); outline: none;
         }
-        .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-        .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
-        .lang-switch { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-        .lang-btn {
-            padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border);
-            background: var(--surface); color: var(--muted); font-size: 0.85rem; font-weight: 700; cursor: pointer;
-        }
-        .lang-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
         .suggestions {
-            position: absolute; top: calc(100% + 8px); left: 0; right: 0;
-            background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); overflow: hidden; display: none; max-height: 360px; overflow-y: auto;
+            position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+            background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+            display: none; z-index: 200; max-height: 300px; overflow-y: auto;
         }
         .suggestions.open { display: block; }
-        .suggestion-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .suggestion-item { padding: 10px 14px; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,0.05); }
         .suggestion-item:hover { background: var(--surface-hover); }
-        .suggestion-item img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; object-position: top; flex-shrink: 0; }
-        .suggestion-name { font-weight: 600; font-size: 0.96rem; }
-        .suggestion-field { font-size: 0.82rem; color: var(--muted); }
-        .container { max-width: 1160px; margin: 0 auto; padding: 36px 18px 60px; }
-        .hero { text-align: center; padding: 26px 16px 34px; }
-        .hero h1 { margin: 0; font-size: clamp(2.1rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); }
-        .hero p { margin: 12px auto 0; max-width: 740px; color: var(--muted); font-size: 1.05rem; }
+        .lang-switch { display: flex; gap: 6px; }
+        .lang-btn {
+            padding: 7px 11px; border-radius: 8px; border: 1px solid var(--border);
+            background: var(--surface); color: var(--muted); font-weight: 700; cursor: pointer;
+        }
+        .lang-btn.active { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+        .container { max-width: 1160px; margin: 0 auto; padding: 32px 18px 60px; }
+        .hero { text-align: center; margin-bottom: 28px; }
+        .hero h1 { margin: 0; color: var(--accent); font-size: clamp(2rem, 5vw, 3.3rem); text-transform: uppercase; }
+        .hero p { color: var(--muted); max-width: 720px; margin: 10px auto 0; }
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; cursor: pointer; transition: transform 0.2s, border-color 0.2s; display: flex; flex-direction: column; user-select: none; }
-        .card:hover { transform: translateY(-4px); border-color: rgba(212,175,55,0.45); }
-        .card-img-wrap { width: 100%; height: 235px; overflow: hidden; background: #0e131a; }
-        .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-        .card-body { padding: 16px 18px 18px; }
-        .card-tag { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.78rem; font-weight: 600; margin-bottom: 8px; }
-        .card-title { margin: 0 0 4px; font-size: 1.15rem; font-weight: 700; }
-        .card-years { margin: 0; color: var(--muted); font-size: 0.88rem; }
+        .card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+            overflow: hidden; cursor: pointer; transition: transform 0.18s, border-color 0.18s;
+        }
+        .card:hover { transform: translateY(-3px); border-color: rgba(212,175,55,0.5); }
+        .card img { width: 100%; height: 230px; object-fit: cover; object-position: top; display: block; background: #0e131a; }
+        .card-body { padding: 16px; }
+        .card-tag { display: inline-block; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.78rem; font-weight: 600; }
+        .card-title { margin: 8px 0 4px; font-size: 1.15rem; }
+        .card-years { margin: 0; color: var(--muted); font-size: 0.9rem; }
         #detailView { display: none; }
-        #detailView.open { display: block; }
         .back-btn { padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; margin-bottom: 20px; }
         .detail-grid { display: grid; grid-template-columns: 1fr 320px; gap: 24px; align-items: start; }
-        .detail-article, .detail-aside { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px 30px; }
-        .detail-article h2 { margin: 0 0 6px; font-size: 1.75rem; color: var(--accent); }
-        .detail-meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
-        .detail-article h3 { margin: 24px 0 10px; font-size: 1.18rem; color: var(--accent); }
-        .detail-article p { margin: 0 0 16px; font-size: 1.05rem; }
-        .detail-aside { position: sticky; top: 88px; padding: 18px; text-align: center; }
-        .detail-aside img { width: 100%; min-height: 260px; max-height: 440px; object-fit: cover; object-position: top; border-radius: 12px; background: #0e131a; display: block; }
-        .detail-caption { margin-top: 12px; padding: 8px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-        footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 0.9rem; }
-        @media (max-width: 860px) {
-            .topbar-inner { flex-wrap: wrap; }
-            .search-wrap { order: 3; max-width: 100%; flex-basis: 100%; }
-            .detail-grid { grid-template-columns: 1fr; }
-            .detail-aside { position: static; }
-        }
+        .detail-article, .detail-aside { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 26px; }
+        .detail-article h2 { margin: 0 0 6px; color: var(--accent); font-size: 1.7rem; }
+        .detail-meta { color: var(--muted); padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+        .detail-article h3 { color: var(--accent); margin: 22px 0 8px; }
+        .detail-aside img { width: 100%; max-height: 420px; object-fit: cover; object-position: top; border-radius: 12px; display: block; }
+        .detail-caption { margin-top: 12px; padding: 8px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); text-align: center; font-weight: 600; }
+        @media (max-width: 860px) { .detail-grid { grid-template-columns: 1fr; } }
     </style>
     <meta name="google-site-verification" content="x4STLIJeBF6IVI36AAefm486Lq233vVr9dUyp5m6Q84" />
 </head>
@@ -107,12 +89,11 @@
     <header class="topbar">
         <div class="topbar-inner">
             <div class="brand" id="homeLogo">
-                <img src="Gemini_Generated_Image_db0bc294a17f5732.png?v=7" alt="HaqAz loqosu" referrerpolicy="no-referrer">
+                <img src="Gemini_Generated_Image_db0bc294a17f5732.png?v=7" alt="HaqAz" referrerpolicy="no-referrer">
                 <span>HaqAz</span>
             </div>
             <div class="search-wrap">
-                <span class="search-icon">🔍</span>
-                <input type="text" id="searchInput" class="search-input" placeholder="Alim və ya sahə axtar (məs: Nəsimi, Tusi, kimya)..." autocomplete="off">
+                <input type="text" id="searchInput" class="search-input" placeholder="Alim və ya sahə axtar..." autocomplete="off">
                 <div id="suggestions" class="suggestions"></div>
             </div>
             <div class="lang-switch">
@@ -129,33 +110,7 @@
                 <h1 id="heroTitle">Azərbaycan Tarixi</h1>
                 <p id="heroSubtitle">Azərbaycan elminə, fəlsəfəsinə, texnologiyasına və ədəbiyyatına dərin iz qoymuş böyük alim və mütəfəkkirlər.</p>
             </div>
-
-            <div id="cardsGrid" class="grid">
-                <div class="card" data-id="nasimi" role="button" tabindex="0">
-                    <div class="card-img-wrap"><img src="https://comunicom.ru/images/Poets/Nasimi.jpg" alt="İmadəddin Nəsimi" loading="eager" referrerpolicy="no-referrer"></div>
-                    <div class="card-body"><span class="card-tag">Şair</span><h3 class="card-title">İmadəddin Nəsimi</h3><p class="card-years">1369–1417</p></div>
-                </div>
-                <div class="card" data-id="tusi" role="button" tabindex="0">
-                    <div class="card-img-wrap"><img src="https://i.pinimg.com/736x/fd/e9/2e/fde92e096cfc54e5b6b3479c6b442f2e.jpg" alt="Nəsirəddin Tusi" loading="eager" referrerpolicy="no-referrer"></div>
-                    <div class="card-body"><span class="card-tag">Astronomiya</span><h3 class="card-title">Nəsirəddin Tusi</h3><p class="card-years">1201–1274</p></div>
-                </div>
-                <div class="card" data-id="bahmanyar" role="button" tabindex="0">
-                    <div class="card-img-wrap"><img src="https://avatars.mds.yandex.net/i?id=a87a2c8fee4e0a78240b0e93126b8742_l-5309200-images-thumbs&n=13" alt="Bəhmənyar" loading="eager" referrerpolicy="no-referrer"></div>
-                    <div class="card-body"><span class="card-tag">Fəlsəfə</span><h3 class="card-title">Bəhmənyar</h3><p class="card-years">993–1066</p></div>
-                </div>
-                <div class="card" data-id="nizami" role="button" tabindex="0">
-                    <div class="card-img-wrap"><img src="https://avatars.mds.yandex.net/i?id=b1e10478a24aca118c73c4a8eedd9bd24a450b62-9181720-images-thumbs&n=13" alt="Nizami Gəncəvi" loading="eager" referrerpolicy="no-referrer"></div>
-                    <div class="card-body"><span class="card-tag">Şair</span><h3 class="card-title">Nizami Gəncəvi</h3><p class="card-years">1141–1209</p></div>
-                </div>
-                <div class="card" data-id="mammadaliyev" role="button" tabindex="0">
-                    <div class="card-img-wrap"><img src="https://avatars.mds.yandex.net/i?id=92bed705dbc67d8d03da80a9547b0350c9b501f9-4564518-images-thumbs&n=13" alt="Yusif Məmmədəliyev" loading="eager" referrerpolicy="no-referrer"></div>
-                    <div class="card-body"><span class="card-tag">Kimya</span><h3 class="card-title">Yusif Məmmədəliyev</h3><p class="card-years">1905–1961</p></div>
-                </div>
-                <div class="card" data-id="zadeh" role="button" tabindex="0">
-                    <div class="card-img-wrap"><img src="https://avatars.dzeninfra.ru/get-zen_doc/3001030/pub_5ed0d82fe45c590ae627db6e_5ed0d9520716447d3111de36/scale_1200" alt="Lütfi Zadə" loading="eager" referrerpolicy="no-referrer"></div>
-                    <div class="card-body"><span class="card-tag">Riyaziyyat</span><h3 class="card-title">Lütfi Zadə</h3><p class="card-years">1921–2017</p></div>
-                </div>
-            </div>
+            <div id="cardsGrid" class="grid"></div>
         </section>
 
         <section id="detailView">
@@ -172,46 +127,175 @@
                 </aside>
             </div>
         </section>
-
-        <footer id="footerText">HaqAz · Azərbaycan Tarixi · GitHub Pages</footer>
     </main>
 
     <script>
-        window.onerror = function () { return false; };
-
-        const FALLBACK_IMAGE = "Gemini_Generated_Image_db0bc294a17f5732.png?v=7";
+        const FALLBACK = "Gemini_Generated_Image_db0bc294a17f5732.png?v=7";
         let currentLang = "az";
-        let currentScholarId = null;
-
-        const UI_TEXT = {
-            az: { pageTitle: "HaqAz — Azərbaycan Tarixi", heroTitle: "Azərbaycan Tarixi", heroSubtitle: "Azərbaycan elminə, fəlsəfəsinə, texnologiyasına və ədəbiyyatına dərin iz qoymuş böyük alim və mütəfəkkirlər.", searchPlaceholder: "Alim və ya sahə axtar (məs: Nəsimi, Tusi, kimya)...", backBtn: "← Bütün şəxsiyyətlərə qayıt", footer: "HaqAz · Azərbaycan Tarixi · GitHub Pages" },
-            ru: { pageTitle: "HaqAz — История Азербайджана", heroTitle: "История Азербайджана", heroSubtitle: "Великие учёные и мыслители, оставившие глубокий след в науке, философии, технологиях и литературе Азербайджана.", searchPlaceholder: "Поиск учёного или области (напр.: Насими, Туси, химия)...", backBtn: "← Назад ко всем личностям", footer: "HaqAz · История Азербайджана · GitHub Pages" },
-            en: { pageTitle: "HaqAz — History of Azerbaijan", heroTitle: "History of Azerbaijan", heroSubtitle: "Great scholars and thinkers who shaped Azerbaijani science, philosophy, technology, and literature.", searchPlaceholder: "Search scholar or field (e.g., Nasimi, Tusi, chemistry)...", backBtn: "← Back to all figures", footer: "HaqAz · History of Azerbaijan · GitHub Pages" }
-        };
+        let currentId = null;
 
         const scholars = [
             {
                 id: "nasimi", years: "1369–1417", image: "https://comunicom.ru/images/Poets/Nasimi.jpg",
                 i18n: {
-                    az: {
-                        name: "İmadəddin Nəsimi", field: "Şair, mütəfəkkir, hürufilik fəlsəfəsi",
-                        sections: [{ title: "Sözün Suverenliyi və Hürufi Düşüncə", paragraphs: [
-                            "XIV əsrin sonu və XV əsrin əvvəlləri Yaxın və Orta Şərq coğrafiyasında həm siyasi sarsıntıların, həm də dərin mənəvi axtarışların kəsişdiyi dövr idi. İmadəddin Nəsimi məhz bu tarixi qovşaqda ortaya çıxaraq poeziyanı saray estetikası və ya sadəcə emosional bəzək olmaqdan çıxardı; onu insanın daxili suverenliyinin, mənəvi cəsarətinin və varlıqla dialoqunun manifestinə çevirdi.",
-                            "Nəsimi düşüncəsinin əsas dayaqlarından biri hürufilik fəlsəfəsinin bədii-fəlsəfi yozumudur. O, zahiri ehkamların, formal riyakarlığın və qorxunun yerinə daxili saflığı, məhəbbəti və özünüdərki qoyur. Bu yanaşmada insan təcrid olunmuş zəif varlıq deyil, kainatın mənasını özündə daşıyan mərkəzi nöqtədir.",
-                            "Dil tarixi baxımından Nəsiminin xidməti misilsizdir. Azərbaycan türkcəsinin qəzəl, tuyuq, müstəzad və tərkibbənd formalarında bu qədər dərin fəlsəfi qat daşıya bilməsi ana dilimizin bədii və nəzəri imkanlarını nümayiş etdirdi. Onun misralarında ritm, metafora və fəlsəfi gərginlik bir-birini tamamlayır.",
-                            "Hakimiyyət və ortodoksal dairələrlə kəskin ideoloji ziddiyyət şairi sürgünlərə və təqiblərə məruz qoysa da, Hələbdəki faciəli son onun səsini tarixdən silmədi. Əksinə, Nəsimi azad sözün və mənəvi güzəştsizliyin ümumbəşəri rəmzini yaratdı."
-                        ]}]
-                    },
-                    ru: { name: "Имадеддин Насими", field: "Поэт, мыслитель, философия хуруфизма", sections: [{ title: "Исторический рубеж", paragraphs: ["Имадеддин Насими превратил поэзию в манифест внутренней свободы, достоинства и духовной стойкости."] }]},
-                    en: { name: "Imadaddin Nasimi", field: "Poet, thinker, Hurufism philosophy", sections: [{ title: "Historical crossroads", paragraphs: ["Elevated poetry into a manifesto of inner sovereignty and moral courage."] }]}
+                    az: { name: "İmadəddin Nəsimi", field: "Şair, mütəfəkkir", sections: [{ title: "Sözün Suverenliyi", paragraphs: [
+                        "XIV əsrin sonu və XV əsrin əvvəlləri Yaxın və Orta Şərq coğrafiyasında həm siyasi sarsıntıların, həm də dərin mənəvi axtarışların kəsişdiyi dövr idi. Nəsimi poeziyanı insanın daxili suverenliyinin və mənəvi cəsarətinin manifestinə çevirdi.",
+                        "Azərbaycan türkcəsinin qəzəl, tuyuq və tərkibbənd formalarında fəlsəfi düşüncəni bu qədər dərin ifadə etməsi ana dilimizin gücünü göstərdi."
+                    ]}]},
+                    ru: { name: "Имадеддин Насими", field: "Поэт, мыслитель", sections: [{ title: "Свобода слова", paragraphs: ["Великий поэт и мыслитель, поднявший поэзию на уровень философского манифеста."] }]},
+                    en: { name: "Imadaddin Nasimi", field: "Poet, thinker", sections: [{ title: "Sovereignty of the Word", paragraphs: ["Elevated poetry into a manifesto of inner freedom and courage."] }]}
                 }
             },
             {
                 id: "tusi", years: "1201–1274", image: "https://i.pinimg.com/736x/fd/e9/2e/fde92e096cfc54e5b6b3479c6b442f2e.jpg",
                 i18n: {
-                    az: {
-                        name: "Nəsirəddin Tusi", field: "Astronomiya, riyaziyyat, fəlsəfə",
-                        sections: [{ title: "Elm Memarlığı və Etik Məsuliyyət", paragraphs: [
-                            "Məhəmməd ibn Məhəmməd Nəsirəddin Tusi orta əsrlərin ən böyük sistem qurucularından biridir. Astronomiya, riyaziyyat, həndəsə, məntiq, etika, iqtisadiyyat və dövlət idarəçiliyi onun yaradıcılığında bir-birindən qopuq sahələr deyil, vahid elmi-fəlsəfi memarlığın hissələridir.",
-                            "XIII əsrdə onun rəhbərliyi ilə qurulan Marağa rəsədxanası dövrünün beynəlxalq tədqiqat mərkəzinə çevrildi. Yeni müşahidə alətləri, zəngin kitabxana və müxtəlif ölkələrdən gələn alimlərin əməkdaşlığı nəticəsində ortaya çıxan «Zici-Elxani» cədvəlləri uzun əsrlər boyu astronomiyada etalon mənbə kimi istifadə olundu.",
-                            "Tusi riyaziyyatda da dərin iz qoyub: triqonometriyanın müstəqil elmi istiqamət kimi formalaşmasında və düz xətt hərəkətlərinin birləşməsi ilə dairəvi trayektoriyanı izah edən «Tusi cütü» modelində onun imzası var. «Əxlaqi-Nas
+                    az: { name: "Nəsirəddin Tusi", field: "Astronomiya, riyaziyyat", sections: [{ title: "Elm Memarlığı", paragraphs: [
+                        "Marağa rəsədxanasının qurucusu və «Zici-Elxani» cədvəllərinin müəllifi olan Tusi astronomiya, riyaziyyat və etikanı vahid sistemdə birləşdirdi.",
+                        "«Əxlaqi-Nasiri» əsəri elmi gücün ədalət və etik məsuliyyətlə tamamlanmalı olduğunu göstərir."
+                    ]}]},
+                    ru: { name: "Насиреддин Туси", field: "Астрономия, математика", sections: [{ title: "Марагинская обсерватория", paragraphs: ["Создатель таблиц Зидж Ильхани и автор «Насировой этики»."] }]},
+                    en: { name: "Nasir al-Din al-Tusi", field: "Astronomy, mathematics", sections: [{ title: "Maragheh Observatory", paragraphs: ["Led the Maragheh Observatory and authored the Nasirean Ethics."] }]}
+                }
+            },
+            {
+                id: "bahmanyar", years: "993–1066", image: "https://avatars.mds.yandex.net/i?id=a87a2c8fee4e0a78240b0e93126b8742_l-5309200-images-thumbs&n=13",
+                i18n: {
+                    az: { name: "Bəhmənyar", field: "Fəlsəfə, məntiq", sections: [{ title: "Şərq Peripatetizmi, Məntiq və Varlıq Fəlsəfəsi", paragraphs: [
+                        "XI əsr Azərbaycan fəlsəfi düşüncəsinin ən parlaq simalarından biri olan Bəhmənyar Şərq peripatetizmində müstəqil nəzəriyyəçi kimi seçilir. O, məntiq ilə metafizikanın vəhdətini dərin arqumentasiya ilə əsaslandırdı.",
+                        "«Ət-Təhsil» traktatı məntiq və metafizikanı sistemləşdirir; «Məratib əl-mövcudat» və «əl-Bəhcə vəs-səadə» varlıq pillələri ilə mənəvi kamillik arasında bağ qurur."
+                    ]}]},
+                    ru: { name: "Бахманьяр", field: "Философия, логика", sections: [{ title: "Восточный перипатетизм", paragraphs: ["Философ XI века, автор трактата «Ат-Тахсил»."] }]},
+                    en: { name: "Bahmanyar", field: "Philosophy, logic", sections: [{ title: "Eastern Peripateticism", paragraphs: ["11th-century philosopher, author of Al-Tahsil."] }]}
+                }
+            },
+            {
+                id: "nizami", years: "1141–1209", image: "https://avatars.mds.yandex.net/i?id=b1e10478a24aca118c73c4a8eedd9bd24a450b62-9181720-images-thumbs&n=13",
+                i18n: {
+                    az: { name: "Nizami Gəncəvi", field: "Şair, humanizm", sections: [{ title: "«Xəmsə» və Humanist İdeal", paragraphs: [
+                        "«Sirlər xəzinəsi», «Xosrov və Şirin», «Leyli və Məcnun», «Yeddi gözəl» və «İskəndərnamə» poemalarından ibarət «Xəmsə» ədalət, mənəvi kamillik və dərin psixologiyanı birləşdirir."
+                    ]}]},
+                    ru: { name: "Низами Гянджеви", field: "Поэт, гуманизм", sections: [{ title: "Хамсе", paragraphs: ["Автор пяти поэм «Хамсе», оказавших огромное влияние на литературу."] }]},
+                    en: { name: "Nizami Ganjavi", field: "Poet, humanism", sections: [{ title: "The Khamsa", paragraphs: ["Author of the five poems of the Khamsa."] }]}
+                }
+            },
+            {
+                id: "mammadaliyev", years: "1905–1961", image: "https://avatars.mds.yandex.net/i?id=92bed705dbc67d8d03da80a9547b0350c9b501f9-4564518-images-thumbs&n=13",
+                i18n: {
+                    az: { name: "Yusif Məmmədəliyev", field: "Kimya, neft-kimya", sections: [{ title: "Neft-Kimya Elmi və Akademik Məktəb", paragraphs: [
+                        "Neft qazlarının emalı əsasında yüksək oktanlı yanacağın alınması sahəsindəki işləri və Azərbaycan Elmlər Akademiyasındakı rəhbərliyi ilə elmi məktəbləri möhkəmləndirdi."
+                    ]}]},
+                    ru: { name: "Юсиф Мамедалиев", field: "Химия, нефтехимия", sections: [{ title: "Нефтехимия", paragraphs: ["Разработал методы получения высокооктанового топлива."] }]},
+                    en: { name: "Yusif Mammadaliyev", field: "Chemistry, petrochemicals", sections: [{ title: "Petrochemical science", paragraphs: ["Pioneered high-octane fuel methods and led the Academy of Sciences."] }]}
+                }
+            },
+            {
+                id: "zadeh", years: "1921–2017", image: "https://avatars.dzeninfra.ru/get-zen_doc/3001030/pub_5ed0d82fe45c590ae627db6e_5ed0d9520716447d3111de36/scale_1200",
+                i18n: {
+                    az: { name: "Lütfi Zadə", field: "Riyaziyyat, süni intellekt", sections: [{ title: "Qeyri-Səlis Məntiq", paragraphs: [
+                        "1965-ci ildə yaratdığı qeyri-səlis məntiq (Fuzzy Logic) nəzəriyyəsi süni intellekt, avtomatlaşdırma və idarəetmə sistemlərinin əsasını təşkil edir."
+                    ]}]},
+                    ru: { name: "Лютфи Заде", field: "Математика, ИИ", sections: [{ title: "Нечёткая логика", paragraphs: ["Основоположник теории нечёткой логики (Fuzzy Logic)."] }]},
+                    en: { name: "Lotfi A. Zadeh", field: "Mathematics, AI", sections: [{ title: "Fuzzy logic", paragraphs: ["Creator of fuzzy logic (1965)."] }]}
+                }
+            }
+        ];
+
+        const grid = document.getElementById("cardsGrid");
+        const listView = document.getElementById("listView");
+        const detailView = document.getElementById("detailView");
+        const searchInput = document.getElementById("searchInput");
+        const suggestions = document.getElementById("suggestions");
+
+        function renderCards() {
+            grid.innerHTML = scholars.map(s => {
+                const c = s.i18n[currentLang] || s.i18n.az;
+                return `
+                    <div class="card" data-id="${s.id}">
+                        <img src="${s.image}" alt="${c.name}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${FALLBACK}'">
+                        <div class="card-body">
+                            <span class="card-tag">${c.field.split(",")[0]}</span>
+                            <h3 class="card-title">${c.name}</h3>
+                            <p class="card-years">${s.years}</p>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function openScholar(id) {
+            const s = scholars.find(x => x.id === id);
+            if (!s) return;
+            const c = s.i18n[currentLang] || s.i18n.az;
+            currentId = id;
+
+            document.getElementById("detailName").textContent = c.name;
+            document.getElementById("detailMeta").textContent = `${s.years} · ${c.field}`;
+            document.getElementById("detailText").innerHTML = c.sections
+                .map(sec => `<h3>${sec.title}</h3>${sec.paragraphs.map(p => `<p>${p}</p>`).join("")}`)
+                .join("");
+
+            const img = document.getElementById("detailImg");
+            img.onerror = () => { img.onerror = null; img.src = FALLBACK; };
+            img.src = s.image;
+            img.alt = c.name;
+            document.getElementById("detailCaption").textContent = c.name;
+
+            listView.style.display = "none";
+            detailView.style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function goHome() {
+            currentId = null;
+            detailView.style.display = "none";
+            listView.style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        grid.addEventListener("click", (e) => {
+            const card = e.target.closest(".card[data-id]");
+            if (card) openScholar(card.dataset.id);
+        });
+
+        document.getElementById("backBtn").addEventListener("click", goHome);
+        document.getElementById("homeLogo").addEventListener("click", goHome);
+
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                currentLang = btn.dataset.lang;
+                document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b === btn));
+                renderCards();
+                if (currentId) openScholar(currentId);
+            });
+        });
+
+        searchInput.addEventListener("input", () => {
+            const q = searchInput.value.trim().toLowerCase();
+            if (!q) { suggestions.classList.remove("open"); return; }
+            const hits = scholars.filter(s => {
+                const c = s.i18n[currentLang] || s.i18n.az;
+                return c.name.toLowerCase().includes(q) || c.field.toLowerCase().includes(q);
+            });
+            suggestions.innerHTML = hits.map(s => {
+                const c = s.i18n[currentLang] || s.i18n.az;
+                return `<div class="suggestion-item" data-id="${s.id}">${c.name} · ${c.field}</div>`;
+            }).join("");
+            suggestions.classList.add("open");
+        });
+
+        suggestions.addEventListener("click", (e) => {
+            const item = e.target.closest(".suggestion-item[data-id]");
+            if (!item) return;
+            suggestions.classList.remove("open");
+            searchInput.value = "";
+            openScholar(item.dataset.id);
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".search-wrap")) suggestions.classList.remove("open");
+        });
+
+        renderCards();
+    </script>
+</body>
+</html>
