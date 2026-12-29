@@ -1,252 +1,63 @@
-<!DOCTYPE html>
-<html lang="az" translate="no">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google" content="notranslate">
-    <meta name="description" content="HaqAz — Azərbaycan Tarixi: Azərbaycanlı alimlər, mütəfəkkirlər, geniş bioqrafik esselər və portretlər.">
-    <title>HaqAz — Azərbaycan Tarixi</title>
-    <link rel="icon" type="image/png" href="Gemini_Generated_Image_db0bc294a17f5732.png?v=7">
-    <style>
-        :root {
-            --bg: #0b0f14;
-            --surface: #131922;
-            --surface-hover: #1a2230;
-            --text: #eef2f6;
-            --muted: #98a4b3;
-            --accent: #d4af37;
-            --accent-soft: rgba(212, 175, 55, 0.14);
-            --border: rgba(255, 255, 255, 0.09);
-        }
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-            background:
-                radial-gradient(circle at top right, rgba(212, 175, 55, 0.11), transparent 38%),
-                radial-gradient(circle at bottom left, rgba(56, 139, 253, 0.09), transparent 42%),
-                var(--bg);
-            color: var(--text);
-            line-height: 1.9;
-            min-height: 100vh;
-        }
-        .topbar {
-            position: sticky; top: 0; z-index: 100;
-            background: rgba(11, 15, 20, 0.94);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-        }
-        .topbar-inner {
-            max-width: 1180px; margin: 0 auto; padding: 14px 18px;
-            display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-        }
-        .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-        .brand img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
-        .brand span { font-size: 1.2rem; font-weight: 700; color: var(--accent); }
-        .search-wrap { position: relative; flex: 1; min-width: 220px; }
-        .search-input {
-            width: 100%; padding: 10px 14px; border-radius: 10px;
-            border: 1px solid var(--border); background: var(--surface); color: var(--text); outline: none;
-        }
-        .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-        .suggestions {
-            position: absolute; top: calc(100% + 6px); left: 0; right: 0;
-            background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-            display: none; z-index: 200; max-height: 300px; overflow-y: auto;
-        }
-        .suggestions.open { display: block; }
-        .suggestion-item { padding: 10px 14px; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .suggestion-item:hover { background: var(--surface-hover); }
-        .lang-switch { display: flex; gap: 6px; }
-        .lang-btn {
-            padding: 7px 11px; border-radius: 8px; border: 1px solid var(--border);
-            background: var(--surface); color: var(--muted); font-weight: 700; cursor: pointer;
-        }
-        .lang-btn.active { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
-        .container { max-width: 1180px; margin: 0 auto; padding: 32px 18px 60px; }
-        .hero { text-align: center; margin-bottom: 28px; }
-        .hero h1 { margin: 0; color: var(--accent); font-size: clamp(2rem, 5vw, 3.3rem); text-transform: uppercase; letter-spacing: 1.5px; }
-        .hero p { color: var(--muted); max-width: 720px; margin: 10px auto 0; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-        .card {
-            background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-            overflow: hidden; cursor: pointer; transition: transform 0.18s, border-color 0.18s;
-        }
-        .card:hover { transform: translateY(-3px); border-color: rgba(212,175,55,0.5); }
-        .card img { width: 100%; height: 230px; object-fit: cover; object-position: top; display: block; background: #0e131a; }
-        .card-body { padding: 16px; }
-        .card-tag { display: inline-block; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.78rem; font-weight: 600; }
-        .card-title { margin: 8px 0 4px; font-size: 1.15rem; }
-        .card-years { margin: 0; color: var(--muted); font-size: 0.9rem; }
-        #detailView { display: none; }
-        .back-btn { padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; margin-bottom: 20px; }
-        .detail-grid { display: grid; grid-template-columns: 1fr 320px; gap: 24px; align-items: start; }
-        .detail-article, .detail-aside { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px 30px; }
-        .detail-article h2 { margin: 0 0 6px; color: var(--accent); font-size: 1.75rem; }
-        .detail-meta { color: var(--muted); padding-bottom: 14px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
-        .detail-article h3 { color: var(--accent); margin: 26px 0 10px; font-size: 1.2rem; }
-        .detail-article p { margin: 0 0 16px; font-size: 1.05rem; }
-        .detail-aside { position: sticky; top: 86px; padding: 18px; }
-        .detail-aside img { width: 100%; max-height: 420px; object-fit: cover; object-position: top; border-radius: 12px; display: block; background: #0e131a; }
-        .detail-caption { margin-top: 12px; padding: 8px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); text-align: center; font-weight: 600; }
-        footer { margin-top: 44px; text-align: center; color: var(--muted); font-size: 0.9rem; }
-        @media (max-width: 860px) {
-            .detail-grid { grid-template-columns: 1fr; }
-            .detail-aside { position: static; }
-        }
-    </style>
-    <meta name="google-site-verification" content="x4STLIJeBF6IVI36AAefm486Lq233vVr9dUyp5m6Q84" />
-</head>
-<body>
-    <header class="topbar">
-        <div class="topbar-inner">
-            <div class="brand" id="homeLogo">
-                <img src="Gemini_Generated_Image_db0bc294a17f5732.png?v=7" alt="HaqAz" referrerpolicy="no-referrer">
-                <span>HaqAz</span>
-            </div>
-            <div class="search-wrap">
-                <input type="text" id="searchInput" class="search-input" placeholder="Alim və ya sahə axtar..." autocomplete="off">
-                <div id="suggestions" class="suggestions"></div>
-            </div>
-            <div class="lang-switch">
-                <button type="button" class="lang-btn active" data-lang="az">AZ</button>
-                <button type="button" class="lang-btn" data-lang="ru">RU</button>
-                <button type="button" class="lang-btn" data-lang="en">EN</button>
-            </div>
-        </div>
-    </header>
-
-    <main class="container">
-        <section id="listView">
-            <div class="hero">
-                <h1 id="heroTitle">Azərbaycan Tarixi</h1>
-                <p id="heroSubtitle">Azərbaycan elminə, fəlsəfəsinə, texnologiyasına, memarlığına və ədəbiyyatına dərin iz qoymuş böyük alim və mütəfəkkirlər.</p>
-            </div>
-            <div id="cardsGrid" class="grid"></div>
-        </section>
-
-        <section id="detailView">
-            <button type="button" class="back-btn" id="backBtn">← Bütün şəxsiyyətlərə qayıt</button>
-            <div class="detail-grid">
-                <article class="detail-article">
-                    <h2 id="detailName"></h2>
-                    <div id="detailMeta" class="detail-meta"></div>
-                    <div id="detailText"></div>
-                </article>
-                <aside class="detail-aside">
-                    <img id="detailImg" src="Gemini_Generated_Image_db0bc294a17f5732.png?v=7" alt="" referrerpolicy="no-referrer">
-                    <div id="detailCaption" class="detail-caption"></div>
-                </aside>
-            </div>
-        </section>
-
-        <footer id="footerText">HaqAz · Azərbaycan Tarixi · GitHub Pages</footer>
-    </main>
-
-    <script>
-        (function () {
-            const FALLBACK = "Gemini_Generated_Image_db0bc294a17f5732.png?v=7";
-            let savedLang = "az";
-            try {
-                const raw = localStorage.getItem("haqaz_lang");
-                if (raw && ["az", "ru", "en"].includes(raw)) savedLang = raw;
-            } catch (_) {}
-            let currentLang = savedLang;
-            let currentId = null;
-
-            const UI_TEXT = {
-                az: {
-                    title: "HaqAz — Azərbaycan Tarixi",
-                    heroTitle: "Azərbaycan Tarixi",
-                    heroSubtitle: "Azərbaycan elminə, fəlsəfəsinə, texnologiyasına, memarlığına və ədəbiyyatına dərin iz qoymuş böyük alim və mütəfəkkirlər.",
-                    searchPlaceholder: "Alim və ya sahə axtar...",
-                    backBtn: "← Bütün şəxsiyyətlərə qayıt",
-                    footer: "HaqAz · Azərbaycan Tarixi · GitHub Pages"
-                },
-                ru: {
-                    title: "HaqAz — История Азербайджана",
-                    heroTitle: "История Азербайджана",
-                    heroSubtitle: "Великие учёные, архитекторы и мыслители, оставившие глубокий след в науке, философии, технологиях и литературе Азербайджана.",
-                    searchPlaceholder: "Поиск учёного или области...",
-                    backBtn: "← Назад ко всем личностям",
-                    footer: "HaqAz · История Азербайджана · GitHub Pages"
-                },
-                en: {
-                    title: "HaqAz — History of Azerbaijan",
-                    heroTitle: "History of Azerbaijan",
-                    heroSubtitle: "Great scholars, architects, and thinkers who shaped Azerbaijani science, philosophy, technology, and literature.",
-                    searchPlaceholder: "Search scholar or field...",
-                    backBtn: "← Back to all figures",
-                    footer: "HaqAz · History of Azerbaijan · GitHub Pages"
-                }
-            };
-
-            const scholars = [
+,
                 {
-                    id: "nasimi", years: "1369–1417", image: "https://comunicom.ru/images/Poets/Nasimi.jpg",
+                    id: "khatai", years: "1487–1524", image: "Gemini_Generated_Image_db0bc294a17f5732.png?v=7",
                     i18n: {
                         az: {
-                            name: "İmadəddin Nəsimi",
-                            field: "Şair, mütəfəkkir, hürufilik fəlsəfəsi",
+                            name: "Şah İsmayıl Xətai",
+                            field: "Dövlət xadimi, şair, Səfəvilər dövləti",
                             sections: [
                                 {
-                                    title: "Sözün Suverenliyi və Hürufi Düşüncə",
+                                    title: "Səfəvilər Dövlətinin Qurulması və Siyasi İrs",
                                     paragraphs: [
-                                        "XIV əsrin sonu və XV əsrin əvvəlləri Yaxın və Orta Şərq coğrafiyasında həm siyasi sarsıntıların, həm də dərin mənəvi axtarışların kəsişdiyi dövr idi. İmadəddin Nəsimi məhz bu tarixi qovşaqda ortaya çıxaraq poeziyanı saray estetikası və ya sadəcə emosional bəzək olmaqdan çıxardı; onu insanın daxili suverenliyinin, mənəvi cəsarətinin və varlıqla dialoqunun manifestinə çevirdi.",
-                                        "Nəsimi düşüncəsinin əsas dayaqlarından biri hürufilik fəlsəfəsinin bədii-fəlsəfi yozumudur. O, zahiri ehkamların, formal riyakarlığın və qorxunun yerinə daxili saflığı, məhəbbəti və özünüdərki qoyur. Bu yanaşmada insan təcrid olunmuş zəif varlıq deyil, kainatın mənasını özündə daşıyan mərkəzi nöqtədir.",
-                                        "Dil tarixi baxımından Nəsiminin xidməti misilsizdir. Azərbaycan türkcəsinin qəzəl, tuyuq, müstəzad və tərkibbənd formalarında bu qədər dərin fəlsəfi qat daşıya bilməsi ana dilimizin bədii və nəzəri imkanlarını nümayiş etdirdi. Onun misralarında ritm, metafora və fəlsəfi gərginlik bir-birini tamamlayır.",
-                                        "Hakimiyyət və ortodoksal dairələrlə kəskin ideoloji ziddiyyət şairi sürgünlərə və təqiblərə məruz qoysa da, Hələbdəki faciəli son onun səsini tarixdən silmədi. Əksinə, Nəsimi azad sözün və mənəvi güzəştsizliyin ümumbəşəri rəmzini yaratdı."
+                                        "Şah İsmayıl Xətai Azərbaycan tarixində həm böyük dövlət xadimi və sərkərdə, həm də ana dilində yazan görkəmli şair kimi müstəsna yer tutur. 1501-ci ildə Təbrizdə taxta çıxaraq Səfəvilər dövlətinin əsasını qoyan İsmayıl, pərakəndə halda olan Azərbaycan torpaqlarını vahid mərkəzi hakimiyyət altında birləşdirdi və regionda güclü siyasi-inzibati sistem formalaşdırdı.",
+                                        "Onun dövründə Azərbaycan türkcəsi təkcə sarayın və ordunun danışıq dili deyil, həm də dövlət idarəçiliyinin, diplomatik yazışmaların və yüksək ədəbiyyatın rəsmi dilinə çevrildi. Bu qərar milli dilimizin və mədəni kimliyimizin sonrakı əsrlərdə qorunub inkişaf etməsində həlledici rol oynadı."
                                     ]
                                 },
                                 {
-                                    title: "Bədii Forma və Daxili Azadlıq",
+                                    title: "Xətai Poeziyası və «Dəhnamə»",
                                     paragraphs: [
-                                        "Nəsimi poeziyasının təsiri təkcə məzmunla məhdudlaşmır; o, klassik Şərq şeirinin ifadə imkanlarını yenidən test edir və onu canlı insan təcrübəsinə yaxınlaşdırır. Hər bir rədif və qafiyə mənəvi vəziyyətin daxili təsdiqinə çevrilir, oxucunu passiv müşahidəçidən fəal düşüncə iştirakçısına döndərir.",
-                                        "Bu gün də Nəsimi irsi göstərir ki, dil və ədəbiyyat yalnız keçmişin xatirəsi deyil, insanın öz ləyaqətini qorumaq üçün istifadə etdiyi ən güclü mədəni silahlardan biridir."
+                                        "Xətai təxəllüsü ilə yaratdığı zəngin poeziya irsi Azərbaycan ədəbiyyatında lirik və ictimai-fəlsəfi şeirin parlaq nümunəsidir. Onun qoşmaları, gəraylıları və qəzəlləri xalq şeirinin sadəliyi ilə klassik divan ədəbiyyatının incəliyini özündə birləşdirir.",
+                                        "«Dəhnamə» poeması və «Nəsihətnamə» məsnəvisi insan sevgisini, mənəvi saflığı, ədaləti və vətənə bağlılığı tərənnüm edir. Xətainin yaradıcılığı sübut edir ki, siyasi hakimiyyət və incə söz sənəti bir şəxsiyyətin irsində bir-birini tamamlaya bilər."
                                     ]
                                 }
                             ]
                         },
                         ru: {
-                            name: "Имадеддин Насими",
-                            field: "Поэт, мыслитель, философия хуруфизма",
+                            name: "Шах Исмаил Хатаи",
+                            field: "Государственный деятель, поэт, государство Сефевидов",
                             sections: [
                                 {
-                                    title: "Суверенитет слова и мысль хуруфизма",
+                                    title: "Основание государства Сефевидов и политическое наследие",
                                     paragraphs: [
-                                        "Конец XIV и начало XV века стали для Ближнего и Среднего Востока эпохой, где политические потрясения пересекались с глубокими духовными поисками. Имадеддин Насими выступил именно на этом историческом рубеже и вывел поэзию за рамки придворной эстетики или простого эмоционального украшения, превратив её в манифест внутренней свободы, нравственного мужества и диалога человека с бытием.",
-                                        "Одна из главных опор мировоззрения Насими — художественно-философское осмысление хуруфизма. Вместо внешних догм, формального лицемерия и страха он ставит внутреннюю чистоту, любовь и самопознание. В таком подходе человек — не изолированное слабое существо, а центральный узел, несущий в себе смысл мироздания.",
-                                        "С точки зрения истории языка заслуга Насими исключительна. То, что азербайджанский тюркский в формах газели, туюга, мустазада и таркиббанда способен нести столь глубокий философский пласт, раскрыло художественные и теоретические возможности родного языка. В его строках ритм, метафора и философское напряжение взаимно усиливают друг друга.",
-                                        "Острый идеологический конфликт с властью и ортодоксальными кругами принёс поэту изгнания и преследования, но трагический финал в Алеппо не стёр его голос из истории. Напротив, Насими создал универсальный символ свободного слова и духовной бескомпромиссности."
+                                        "Шах Исмаил Хатаи занимает особое место в истории Азербайджана как выдающийся государственный деятель, полководец и поэт, писавший на родном языке. Взойдя на престол в Тебризе в 1501 году, он объединил разрозненные земли в рамках сильного централизованного государства Сефевидов.",
+                                        "В период его правления азербайджанский тюркский стал языком двора, армии, дипломатической переписки и высокой литературы, что сыграло решающую роль в сохранении и развитии национальной культуры."
                                     ]
                                 },
                                 {
-                                    title: "Художественная форма и внутренняя свобода",
+                                    title: "Поэзия Хатаи и «Дехнаме»",
                                     paragraphs: [
-                                        "Влияние поэзии Насими не сводится к содержанию: оно заново испытывает выразительные пределы классического восточного стиха и приближает его к живому человеческому опыту. Каждый редиф и рифма становятся внутренним подтверждением душевного состояния, превращая читателя из пассивного наблюдателя в активного участника размышления.",
-                                        "Наследие Насими и сегодня показывает, что язык и литература — не только память о прошлом, но и одно из самых сильных культурных средств защиты человеческого достоинства."
+                                        "Творчество под псевдонимом Хатаи соединяет простоту народного стиха с изяществом классической диванной поэзии. Его гошма, герайлы и газели отличаются ясностью и эмоциональной силой.",
+                                        "Поэма «Дехнаме» и месневи «Насихатнаме» воспевают искреннюю любовь, нравственную чистоту, справедливость и верность родине."
                                     ]
                                 }
                             ]
                         },
                         en: {
-                            name: "Imadaddin Nasimi",
-                            field: "Poet, thinker, Hurufism philosophy",
+                            name: "Shah Ismail Khatai",
+                            field: "Statesman, poet, Safavid state",
                             sections: [
                                 {
-                                    title: "Sovereignty of the Word and Hurufi Thought",
+                                    title: "Founding the Safavid State and Political Legacy",
                                     paragraphs: [
-                                        "The late fourteenth and early fifteenth centuries across the Near and Middle East were a crossroads of political upheaval and intense spiritual inquiry. Imadaddin Nasimi emerged at this exact juncture to lift poetry beyond courtly aesthetics or mere emotional ornament, turning it into a manifesto of inner sovereignty, moral courage, and dialogue with existence.",
-                                        "A core pillar of Nasimi's vision is his poetic-philosophical interpretation of Hurufism. In place of outward dogma, formal hypocrisy, and fear, he elevates inner purity, love, and self-knowledge. In this perspective, the human being is not an isolated frail creature, but a focal point carrying the meaning of the cosmos.",
-                                        "In linguistic history, Nasimi's achievement is unmatched. Showing that Azerbaijani Turkic could sustain such philosophical depth in ghazals, tuyughs, mustazads, and tarkibbands revealed the artistic and theoretical range of the mother tongue. Rhythm, metaphor, and philosophical tension reinforce one another in every line.",
-                                        "Sharp ideological conflict with authorities and orthodox circles brought exile and persecution, yet his tragic end in Aleppo did not silence his voice. Instead, Nasimi forged a universal emblem of free speech and uncompromising integrity."
+                                        "Shah Ismail Khatai holds a unique place in Azerbaijani history as both a statesman and military leader who founded the Safavid state in Tabriz in 1501, unifying fragmented lands under a strong central administration.",
+                                        "Under his rule, Azerbaijani Turkic rose to prominence across the court, military, diplomacy, and high literature, securing the language's long-term cultural vitality."
                                     ]
                                 },
                                 {
-                                    title: "Poetic Form and Inner Freedom",
+                                    title: "Khatai's Poetry and Dehnameh",
                                     paragraphs: [
-                                        "The impact of Nasimi's poetry goes beyond themes: it tests the expressive limits of classical Eastern verse and brings it closer to lived human experience. Every refrain and rhyme acts as an inward affirmation, turning the reader from a passive spectator into an active thinker.",
-                                        "Even today, his legacy reminds us that language and literature are more than memories of the past—they are among the strongest cultural instruments for safeguarding human dignity."
+                                        "Writing under the pen name Khatai, he blended the directness of folk verse with the refinement of classical divan poetry.",
+                                        "Works such as Dehnameh and Nasihatnameh celebrate sincere devotion, moral integrity, justice, and loyalty."
                                     ]
                                 }
                             ]
@@ -254,67 +65,64 @@
                     }
                 },
                 {
-                    id: "tusi", years: "1201–1274", image: "https://i.pinimg.com/736x/fd/e9/2e/fde92e096cfc54e5b6b3479c6b442f2e.jpg",
+                    id: "fuzuli", years: "1494–1556", image: "Gemini_Generated_Image_db0bc294a17f5732.png?v=7",
                     i18n: {
                         az: {
-                            name: "Nəsirəddin Tusi",
-                            field: "Astronomiya, riyaziyyat, fəlsəfə",
+                            name: "Məhəmməd Füzuli",
+                            field: "Dahi şair, mütəfəkkir, klassik ədəbiyyat",
                             sections: [
                                 {
-                                    title: "Elm Memarlığı və Etik Məsuliyyət",
+                                    title: "Azərbaycan Ədəbi Dilinin Zirvəsi və Fəlsəfi Lirika",
                                     paragraphs: [
-                                        "Məhəmməd ibn Məhəmməd Nəsirəddin Tusi orta əsrlərin ən böyük sistem qurucularından biridir. Astronomiya, riyaziyyat, həndəsə, məntiq, etika, iqtisadiyyat və dövlət idarəçiliyi onun yaradıcılığında bir-birindən qopuq sahələr deyil, vahid elmi-fəlsəfi memarlığın hissələridir.",
-                                        "XIII əsrdə onun rəhbərliyi ilə qurulan Marağa rəsədxanası dövrünün beynəlxalq tədqiqat mərkəzinə çevrildi. Yeni müşahidə alətləri, zəngin kitabxana və müxtəlif ölkələrdən gələn alimlərin əməkdaşlığı nəticəsində ortaya çıxan «Zici-Elxani» cədvəlləri uzun əsrlər boyu astronomiyada etalon mənbə kimi istifadə olundu.",
-                                        "Tusi riyaziyyatda da dərin iz qoyub: triqonometriyanın müstəqil elmi istiqamət kimi formalaşmasında və düz xətt hərəkətlərinin birləşməsi ilə dairəvi trayektoriyanı izah edən «Tusi cütü» modelində onun imzası var. «Əxlaqi-Nasiri» əsəri isə göstərir ki, elmi güc yalnız etik məsuliyyət və ədalət prinsipi ilə tamamlandıqda cəmiyyətə xidmət edir."
+                                        "Məhəmməd Füzuli orta əsr Azərbaycan və ümumşərq ədəbiyyatının ən böyük söz ustalarından biridir. Kərbəla və Bağdad mühitində yaşayıb-yaradan şair üç dildə — Azərbaycan türkcəsi, ərəb və fars dillərində mükəmməl əsərlər qələmə alıb. Lakin onun bədii dühasının ən uca ifadəsi məhz ana dilində yazdığı qəzəllər və poemalardır.",
+                                        "Füzuli lirikasında eşq yalnız fərdi hiss deyil; o, insanı mənəvi kamilliyə aparan, eqonu əridən və varlığın mənasını açan fəlsəfi qüvvədir. Onun «Məndə sığar iki cahan» ənənəsindən gələn dərinliklə canlı insan ağrısını birləşdirən misraları əsrlərdir oxucunun qəlbinə birbaşa təsir edir."
                                     ]
                                 },
                                 {
-                                    title: "İnstitusional Elm və İntellektual Miras",
+                                    title: "«Leyli və Məcnun» və Məsnəvi İrsi",
                                     paragraphs: [
-                                        "Marağa rəsədxanasının əhəmiyyəti təkcə hesablamalarda deyil, elmi əməkdaşlıq mədəniyyətinin qurulmasındadır. Fərqli məktəblərdən olan alimlərin bir araya gətirilməsi uzunmüddətli müşahidə seriyalarının və metodoloji tənqidin əsasını qoydu.",
-                                        "Tusi nümunəsi sübut edir ki, böyük elmi dönüşlər təkbaşına möcüzədən çox, ardıcıl təşkilatlanma, riyazi intizam və ictimai etikadan doğur."
+                                        "Füzulinin ən məşhur əsəri olan «Leyli və Məcnun» poeması klassik Şərq süjetini yeni psixoloji və fəlsəfi məzmunla zənginləşdirdi. Burada Məcnun sadəcə aşiq deyil, cəmiyyətin səthi normalarını aşaraq mütləq həqiqət və sədaqət axtaran faciəvi qəhrəmandır.",
+                                        "«Bəngü Badə», «Söhbətül-əsmar», «Şikayətnamə» və «Hədiqətüs-süəda» kimi əsərləri Füzulinin satirik, ictimai-tənqidi və nəsri sənətkarlığını da parlaq şəkildə nümayiş etdirir."
                                     ]
                                 }
                             ]
                         },
                         ru: {
-                            name: "Насиреддин Туси",
-                            field: "Астрономия, математика, философия",
+                            name: "Мухаммед Физули",
+                            field: "Великий поэт, мыслитель, классическая литература",
                             sections: [
                                 {
-                                    title: "Архитектура науки и этическая ответственность",
+                                    title: "Вершина азербайджанского литературного языка",
                                     paragraphs: [
-                                        "Мухаммад ибн Мухаммад Насиреддин Туси — один из крупнейших систематизаторов Средневековья. Астрономия, математика, геометрия, логика, этика, экономика и государственное управление в его трудах выступают не разрозненными дисциплинами, а частями единой научно-философской архитектуры.",
-                                        "Марагинская обсерватория, созданная под его руководством в XIII веке, стала международным исследовательским центром. Новые наблюдательные приборы, богатая библиотека и сотрудничество учёных из разных стран дали миру таблицы «Зидж Ильхани», веками служившие эталоном в астрономии.",
-                                        "Туси оставил глубокий след и в математике: ему принадлежит важная роль в становлении тригонометрии как самостоятельной дисциплины и модель «пары Туси», объясняющая прямолинейное движение через комбинацию круговых. «Насирова этика» же утверждает, что научная мощь служит обществу лишь тогда, когда дополняется этической ответственностью и справедливостью."
+                                        "Мухаммед Физули — один из величайших мастеров слова средневековой азербайджанской и восточной литературы. Создавая произведения на азербайджанском тюркском, арабском и персидском языках, наивысшего художественного совершенства он достиг именно в лирике на родном языке.",
+                                        "В газелях Физули любовь выступает не только личным чувством, но и философской силой, очищающей душу и открывающей смысл бытия."
                                     ]
                                 },
                                 {
-                                    title: "Институциональная наука и интеллектуальное наследие",
+                                    title: "«Лейли и Меджнун» и многогранное наследие",
                                     paragraphs: [
-                                        "Значение Марагинской обсерватории — не только в расчётах, но и в формировании культуры научной кооперации. Объединение исследователей из разных школ заложило основу долгих рядов наблюдений и методологической критики.",
-                                        "Пример Туси доказывает, что крупные научные сдвиги рождаются не из одиночного чуда, а из системной организации, математической дисциплины и общественной этики."
+                                        "Поэма «Лейли и Меджнун» наполнила классический восточный сюжет глубокой психологической и трагической силой.",
+                                        "Произведения «Бенг и Баде», «Шикаятнаме» и «Хадикат ас-суада» раскрывают также сатирический и прозаический талант Физули."
                                     ]
                                 }
                             ]
                         },
                         en: {
-                            name: "Nasir al-Din al-Tusi",
-                            field: "Astronomy, mathematics, philosophy",
+                            name: "Muhammad Fuzuli",
+                            field: "Poet, thinker, classical literature",
                             sections: [
                                 {
-                                    title: "Architecture of Science and Ethical Responsibility",
+                                    title: "A Summit of Azerbaijani Literary Language",
                                     paragraphs: [
-                                        "Muhammad ibn Muhammad Nasir al-Din al-Tusi stands among the great system-builders of the medieval world. In his work, astronomy, mathematics, geometry, logic, ethics, economics, and governance are not isolated silos, but interlocking components of a single scientific-philosophical architecture.",
-                                        "Founded under his leadership in the thirteenth century, the Maragheh Observatory became an international research hub. New instruments, a rich library, and scholars from across regions produced the Zij-i Ilkhani tables, used as a benchmark in astronomy for centuries.",
-                                        "Tusi also left a lasting mark on mathematics, helping shape trigonometry as an independent discipline and formulating the Tusi couple to model linear motion from circular components. His Nasirean Ethics shows that scientific power serves society only when paired with ethical accountability and justice."
+                                        "Muhammad Fuzuli stands among the greatest poets of medieval Azerbaijani and Eastern literature. Though fluent in Azerbaijani Turkic, Arabic, and Persian, his finest lyric achievement remains his mother-tongue ghazals.",
+                                        "In Fuzuli's verse, love transcends private emotion to become a philosophical force that refines the soul and probes existence."
                                     ]
                                 },
                                 {
-                                    title: "Institutional Science and Intellectual Legacy",
+                                    title: "Layla and Majnun and Literary Breadth",
                                     paragraphs: [
-                                        "Maragheh's importance lies not only in calculations, but in building a culture of collaborative inquiry. Bringing together traditions laid the groundwork for sustained observation series and methodological scrutiny.",
-                                        "Tusi's example proves that major scientific breakthroughs arise less from isolated miracles than from disciplined organization, mathematical rigor, and civic ethics."
+                                        "His Layla and Majnun infused a classic Eastern narrative with rare psychological depth and tragic intensity.",
+                                        "Works like Bangu Bade and Shikayatnameh also showcase his sharp satire and mastery of prose."
                                     ]
                                 }
                             ]
@@ -322,49 +130,64 @@
                     }
                 },
                 {
-                    id: "bahmanyar", years: "993–1066", image: "https://avatars.mds.yandex.net/i?id=a87a2c8fee4e0a78240b0e93126b8742_l-5309200-images-thumbs&n=13",
+                    id: "akhundzade", years: "1812–1878", image: "Gemini_Generated_Image_db0bc294a17f5732.png?v=7",
                     i18n: {
                         az: {
-                            name: "Bəhmənyar",
-                            field: "Fəlsəfə, məntiq, peripatetizm",
+                            name: "Mirzə Fətəli Axundzadə",
+                            field: "Maarifçi, dramaturq, filosof",
                             sections: [
                                 {
-                                    title: "Şərq Peripatetizmi, Məntiq və Varlıq Fəlsəfəsi",
+                                    title: "Azərbaycan Dramaturgiyasının Banisi",
                                     paragraphs: [
-                                        "XI əsr Azərbaycan fəlsəfi düşüncəsinin ən parlaq simalarından biri olan Əbülhəsən Bəhmənyar ibn Mərzban orta əsrlər Yaxın və Orta Şərq intellektual tarixində həm böyük ənənənin davamçısı, həm də müstəqil nəzəriyyəçi kimi seçilir. Onun həyatı və yaradıcılığı elmin təkcə fakt yığımı deyil, anlayışlar arasında sərt məntiqi nizam yaratmaq sənəti olduğunu göstərir. İbn Sinanın ən yaxın və ən dərin şagirdlərindən biri kimi formalaşsa da, Bəhmənyar müəlliminin fikirlərini mexaniki təkrarlamadı; sualları yenidən qurdu, onları daha aydın arqumentasiya xəttinə saldı və öz fəlsəfi mövqeyini ortaya qoydu.",
-                                        "Bəhmənyarın düşüncə sisteminin mərkəzində məntiq ilə metafizikanın ayrılmaz vəhdəti dayanır. Onun üçün məntiq boş sxolastik oyun deyil, insan ağlını yanılmalardan qoruyan və doğru ilə yanlışı ayırmağa imkan verən dəqiq alətdir. Metafizikada isə o, varlığın strukturunu, substansiya və aksidens anlayışlarını, səbəb-nəticə zəncirini, zərurət, mümkünlük və vacib varlıq kateqoriyalarını ardıcıl şəkildə araşdırır. Xüsusilə səbəbiyyət məsələsində göstərdiyi məntiqi dəqiqlik Şərq fəlsəfəsində sonrakı polemikalara və şərhlərə birbaşa təsir etmişdir.",
-                                        "«Ət-Təhsil» («Təhsil kitabı») traktatı Bəhmənyarın irsində xüsusi yer tutur. Bu əsər məntiq, metafizika və təbiət fəlsəfəsinin əsas problemlərini sistemli ardıcıllıqla təqdim etdiyinə görə əsrlər boyu mədrəsə və elmi mühitlərdə etibarlı bələdçi rolunu oynayıb. «Məratib əl-mövcudat» varlığın pillələrini və iyerarxiyasını izah edir, «əl-Bəhcə vəs-səadə» isə nəzəri idrakla mənəvi kamillik arasında bağ qurur.",
-                                        "Bəhmənyarın tarixi əhəmiyyəti ondan ibarətdir ki, orta əsrlər Azərbaycanı təkcə sənətkarlıq, memarlıq və ticarət mərkəzi deyil, həm də abstrakt fəlsəfi analizin ən yüksək məktəblərindən biri idi. Onun əsərləri bu gün də fəlsəfə tarixində rasional ardıcıllığın və intellektual intizamın nümunəsi kimi dəyərləndirilir."
+                                        "Mirzə Fətəli Axundzadə Azərbaycan ədəbiyyatında milli dramaturgiyanın və müasir realist nəsrin banisi, XIX əsr Şərq maarifçiliyinin ən cəsarətli mütəfəkkirlərindən biridir. 1850–1855-ci illərdə qələmə aldığı altı komediya («Hekayəti-Molla İbrahimxəlil kimyagər», «Hekayəti-Müsyö Jordan həkimi-nəbatat və dərviş Məstəli şah», «Sərgüzəşti-vəziri-xani-Lənkəran», «Hekayəti-xırs quldurbasan», «Sərgüzəşti-mərdi-xəsis» və «Mürafiə vəkillərinin hekayəti») Azərbaycan teatrının təməlini qoydu.",
+                                        "O, komediyalarında cəhaləti, xurafatı, rüşvətxorluğu və köhnəlik qalıqlarını kəskin satira ilə ifşa edərək cəmiyyəti özünütənqidə və yenilənməyə səsləyirdi."
+                                    ]
+                                },
+                                {
+                                    title: "Fəlsəfi Görüşləri və Əlifba İslahatı",
+                                    paragraphs: [
+                                        "«Aldanmış kəvakib» povesti Azərbaycan ədəbiyyatında realist tarixi nəsrin ilk nümunəsidir. «Kəmalüddövlə məktubları» fəlsəfi traktatında isə Axundzadə despotizmə, mövhumata və elmsizliyə qarşı rasional düşüncəni müdafiə edir.",
+                                        "O, savadsızlığın aradan qaldırılması və təhsilin asanlaşdırılması üçün ərəb əlifbasının islahatı uğrunda ömrü boyu mübarizə aparıb, bu sahədə layihələr hazırlayıb."
                                     ]
                                 }
                             ]
                         },
                         ru: {
-                            name: "Бахманьяр",
-                            field: "Философия, логика, перипатетизм",
+                            name: "Мирза Фатали Ахундзаде",
+                            field: "Просветитель, драматург, философ",
                             sections: [
                                 {
-                                    title: "Восточный перипатетизм, логика и философия бытия",
+                                    title: "Основоположник азербайджанской драматургии",
                                     paragraphs: [
-                                        "Абульхасан Бахманьяр ибн Марзбан — один из самых ярких представителей азербайджанской философской мысли XI века, выступающий в интеллектуальной истории Ближнего и Среднего Востока одновременно как продолжатель великой традиции и как самостоятельный теоретик. Его жизнь и труды показывают, что наука — это не просто накопление фактов, а искусство выстраивать строгий логический порядок между понятиями. Будучи одним из ближайших и глубочайших учеников Ибн Сины, Бахманьяр не повторял идеи учителя механически: он переформулировал вопросы, выстраивал более ясную аргументацию и отстаивал собственную позицию.",
-                                        "В центре его системы лежит неразрывное единство логики и метафизики. Для него логика — не пустая схоластическая игра, а точный инструмент, защищающий разум от заблуждений и позволяющий отличать истину от ложного. В метафизике он последовательно разбирает структуру бытия, субстанцию и акциденцию, причинную цепь, а также категории необходимости, возможности и необходимосущего. Логическая строгость, проявленная им в вопросе причинности, напрямую повлияла на последующие споры и комментарии в восточной философии.",
-                                        "Особое место в наследии Бахманьяра занимает трактат «Ат-Тахсил» («Книга образования»). Системно излагая ключевые проблемы логики, метафизики и натурфилософии, он веками служил надёжным руководством в медресе и научных кругах. «Маратиб аль-мауджудат» раскрывает ступени и иерархию бытия, а «Аль-Бахджа ва-с-саада» связывает теоретическое познание с духовным совершенством.",
-                                        "Историческое значение Бахманьяра состоит и в том, что средневековый Азербайджан был не только центром ремёсел, архитектуры и торговли, но и одной из высших школ абстрактного философского анализа. Его сочинения и сегодня ценятся как образец рациональной последовательности и интеллектуальной дисциплины."
+                                        "Мирза Фатали Ахундзаде — основоположник национальной драматургии и реалистической прозы, один из самых смелых мыслителей Востока XIX века. Шесть его комедий (1850–1855) заложили фундамент азербайджанского театра.",
+                                        "Острой сатирой он обличал невежество, суеверия и произвол, призывая общество к обновлению и просвещению."
+                                    ]
+                                },
+                                {
+                                    title: "Философия и реформа алфавита",
+                                    paragraphs: [
+                                        "Повесть «Обманутые звёзды» открыла путь реалистической прозе, а «Письма Кемаль-уд-Довле» стали ярким памятником философского рационализма.",
+                                        "Всю жизнь он боролся за реформу алфавита, стремясь сделать грамотность и науку доступными для каждого."
                                     ]
                                 }
                             ]
                         },
                         en: {
-                            name: "Bahmanyar",
-                            field: "Philosophy, logic, Peripateticism",
+                            name: "Mirza Fatali Akhundzade",
+                            field: "Enlightenment thinker, playwright, philosopher",
                             sections: [
                                 {
-                                    title: "Eastern Peripateticism, Logic, and the Philosophy of Being",
+                                    title: "Founder of Azerbaijani Drama",
                                     paragraphs: [
-                                        "Abulhasan Bahmanyar ibn Marzban, a leading figure of eleventh-century Azerbaijani philosophy, stands out in Near and Middle Eastern intellectual history both as an heir to a great tradition and as an independent theorist. His work shows that inquiry is not merely collecting facts, but imposing rigorous logical order upon concepts. Although shaped as one of Ibn Sina's closest disciples, he did not mechanically echo his master; he reframed questions, tightened argumentation, and articulated his own philosophical stance.",
-                                        "At the core of Bahmanyar's system is the inseparable unity of logic and metaphysics. To him, logic is no empty scholastic exercise, but a precise instrument that guards intellect from error and separates truth from falsehood. In metaphysics, he systematically examines the structure of being, substance and accident, causal chains, and the modalities of necessity, possibility, and necessary existence—with his treatment of causality leaving a direct mark on later Eastern debates.",
-                                        "His treatise Al-Tahsil (The Book of Education) holds a central place in his legacy, serving for centuries as a structured guide to logic, metaphysics, and natural philosophy. Maratib al-Mawjudat maps the hierarchy of existence, while Al-Bahja wa-l-Sa'ada links theoretical knowledge with spiritual refinement.",
-                                        "Bahmanyar's historical weight reminds us that medieval Azerbaijan was not only a hub of craft, architecture, and trade, but also one of the highest schools of abstract philosophical analysis—a model of rational coherence and intellectual discipline."
+                                        "Mirza Fatali Akhundzade founded Azerbaijani drama and modern realist prose, standing among the boldest Enlightenment thinkers of the nineteenth century. His six comedies (1850–1855) laid the cornerstone of national theater.",
+                                        "Through sharp satire, he exposed superstition, corruption, and social stagnation, urging society toward reform."
+                                    ]
+                                },
+                                {
+                                    title: "Philosophy and Alphabet Reform",
+                                    paragraphs: [
+                                        "His novella The Deceived Stars pioneered realist prose, while Letters of Kamal-ud-Dowla championed rationalism against despotism.",
+                                        "He spent decades campaigning for alphabet reform to accelerate literacy and public education."
                                     ]
                                 }
                             ]
@@ -372,527 +195,67 @@
                     }
                 },
                 {
-                    id: "nizami", years: "1141–1209", image: "https://avatars.mds.yandex.net/i?id=b1e10478a24aca118c73c4a8eedd9bd24a450b62-9181720-images-thumbs&n=13",
+                    id: "hajibeyli", years: "1885–1948", image: "Gemini_Generated_Image_db0bc294a17f5732.png?v=7",
                     i18n: {
                         az: {
-                            name: "Nizami Gəncəvi",
-                            field: "Şair, mütəfəkkir, humanizm",
+                            name: "Üzeyir Hacıbəyli",
+                            field: "Bəstəkar, musiqi nəzəriyyəçisi, publisist",
                             sections: [
                                 {
-                                    title: "«Xəmsə», Psixoloji Dərinlik və Humanist İdeal",
+                                    title: "Şərqdə İlk Opera və Milli Musiqi Sintezi",
                                     paragraphs: [
-                                        "XII əsr Azərbaycan və dünya ədəbiyyatının ən böyük söz ustalarından biri olan Nizami Gəncəvi poeziyanı həm bədii mükəmməllik, həm də ensiklopedik məzmun baxımından yeni mərhələyə qaldırdı. Onun yaradıcılığı Gəncənin zəngin mədəni mühitində yetişmiş, lakin əhatə dairəsi etibarilə bütün bəşəriyyətin mənəvi təcrübəsinə çevrilmiş nəhəng bir bədii dünyadır.",
-                                        "Nizaminin əsas abidəsi olan «Xəmsə» beş poemadan — «Sirlər xəzinəsi», «Xosrov və Şirin», «Leyli və Məcnun», «Yeddi gözəl» və «İskəndərnamə»dən ibarətdir. Bu silsilədə hər poema özünəməxsus janr və intonasiya daşısa da, hamısını birləşdirən ortaq ox var: insanın mənəvi kamilləşməsi və gücün ədalətə tabe edilməsi. «Sirlər xəzinəsi» didaktik-fəlsəfi prizmadan cəmiyyətin ağrılarını açır; «Xosrov və Şirin» ehtirasın, sədaqətin və dövlət məsuliyyətinin toqquşmasını göstərir; «Leyli və Məcnun» daxili azadlıqla ictimai buxovların faciəsini dərin lirizmlə işləyir.",
-                                        "«Yeddi gözəl» rəmz, hekayəçilik və idarəetmə hikmətini ustalıqla birləşdirir, «İskəndərnamə» isə fateh obrazını tədricən müdrik və axtarışda olan mütəfəkkirə çevirir. Nizaminin qəhrəmanları sxematik «yaxşı-pis» bölgüsünə sığmır; onlar yanılır, tərəddüd edir, əzab çəkir və seçimlərinin nəticələri ilə üzləşirlər.",
-                                        "Mətnlərinin arxasında ciddi elmi hazırlıq dayanır: astronomiya obrazları, tibbi müşahidələr, coğrafi təsəvvürlər və musiqi nəzəriyyəsi süjetin daxili ritminə hopub. Buna görə də «Xəmsə» ənənəsi sonrakı əsrlərdə həm Şərq, həm də Qərb ədəbi düşüncəsində dialoq, nəzirə və bədii meyar kimi yaşamağa davam edir."
+                                        "Üzeyir bəy Hacıbəyli müasir Azərbaycan peşəkar musiqi mədəniyyətinin banisi, görkəmli bəstəkar, musiqi nəzəriyyəçisi və publisistidir. 1908-ci ildə Bakıda səhnələşdirilən «Leyli və Məcnun» operası təkcə Azərbaycanda deyil, bütün müsəlman Şərqində ilk opera kimi tarixə düşdü.",
+                                        "O, milli muğam sənəti ilə klassik Avropa simfonik və opera formalarını ustalıqla birləşdirərək yeni bir musiqi dili yaratdı. «Koroğlu» operası, eləcə də «O olmasın, bu olsun» və «Arşın mal alan» operettaları dünya səhnələrində bu gün də böyük uğurla oynanılır."
+                                    ]
+                                },
+                                {
+                                    title: "«Azərbaycan Xalq Musiqisinin Əsasları» və Dövlət Himni",
+                                    paragraphs: [
+                                        "Üzeyir Hacıbəyli Azərbaycan Respublikasının Dövlət Himninin musiqisinin müəllifidir. Onun 1945-ci ildə nəşr olunan «Azərbaycan xalq musiqisinin əsasları» adlı fundamental elmi əsəri muğam və xalq musiqisinin nəzəri qanunlarını ilk dəfə sistemli şəkildə izah etdi.",
+                                        "Azərbaycan Dövlət Konservatoriyasının və simfonik orkestrin qurulmasında, peşəkar musiqiçi nəsillərinin yetişdirilməsində onun misilsiz xidmətləri var."
                                     ]
                                 }
                             ]
                         },
                         ru: {
-                            name: "Низами Гянджеви",
-                            field: "Поэт, мыслитель, гуманизм",
+                            name: "Узеир Гаджибейли",
+                            field: "Композитор, музыковед, публицист",
                             sections: [
                                 {
-                                    title: "«Хамсе», психологическая глубина и гуманистический идеал",
+                                    title: "Первая опера на Востоке и синтез культур",
                                     paragraphs: [
-                                        "Низами Гянджеви — один из величайших мастеров слова XII века в азербайджанской и мировой литературе — поднял поэзию на новый уровень как по художественному совершенству, так и по энциклопедической насыщенности. Выросшее в богатой культурной среде Гянджи, его творчество стало огромным художественным миром, вошедшим в духовный опыт всего человечества.",
-                                        "Главный памятник Низами — «Хамсе» («Пятерица»), состоящая из поэм «Сокровищница тайн», «Хосров и Ширин», «Лейли и Меджнун», «Семь красавиц» и «Искендер-наме». При всей разнице жанров и интонаций их объединяет единый стержень: нравственное взросление человека и подчинение власти справедливости. «Сокровищница тайн» вскрывает боли общества через дидактико-философскую призму; «Хосров и Ширин» исследует столкновение страсти, верности и долга правителя; «Лейли и Меджнун» с глубоким лиризмом раскрывает трагедию внутренней свободы и социальных оков.",
-                                        "«Семь красавиц» мастерски соединяет символ, повествование и мудрость правления, а «Искендер-наме» постепенно превращает образ завоевателя в ищущего мудреца. Герои Низами не сводятся к плоскому делению на «хороших» и «плохих»: они ошибаются, сомневаются, страдают и отвечают за свой выбор.",
-                                        "За этими текстами стоит серьёзная научная культура: астрономические образы, медицинские наблюдения, географические представления и теория музыки вплетены во внутренний ритм сюжета. Поэтому традиция «Хамсе» веками живёт в восточной и западной литературе как пространство диалога, откликов и художественной меры."
+                                        "Узеир Гаджибейли — основоположник современного профессионального музыкального искусства Азербайджана, композитор, учёный-музыковед и публицист. Поставленная в Баку в 1908 году опера «Лейли и Меджнун» стала первой оперой на всём мусульманском Востоке.",
+                                        "Соединив мугам с классическими европейскими формами, он создал оперу «Кёроглу» и оперетты «Не та, так эта» и «Аршин мал алан», получившие мировое признание."
+                                    ]
+                                },
+                                {
+                                    title: "Наука о музыке и Государственный гимн",
+                                    paragraphs: [
+                                        "Гаджибейли — автор музыки Государственного гимна Азербайджанской Республики. Его труд «Основы азербайджанской народной музыки» (1945) впервые научно систематизировал законы мугама.",
+                                        "Он сыграл решающую роль в создании консерватории, симфонического оркестра и воспитании целых поколений музыкантов."
                                     ]
                                 }
                             ]
                         },
                         en: {
-                            name: "Nizami Ganjavi",
-                            field: "Poet, thinker, humanism",
+                            name: "Uzeyir Hajibeyli",
+                            field: "Composer, musicologist, publicist",
                             sections: [
                                 {
-                                    title: "The Khamsa, Psychological Depth, and Humanist Ideal",
+                                    title: "First Opera in the East and Musical Synthesis",
                                     paragraphs: [
-                                        "Nizami Ganjavi, one of the defining verbal artists of the twelfth century in Azerbaijani and world literature, elevated poetry to a new threshold of craft and encyclopedic range. Rooted in Ganja's rich cultural life, his oeuvre expanded into a vast artistic world shared across human memory.",
-                                        "His centerpiece, the Khamsa (Quintet), unites five poems: Treasury of Mysteries, Khosrow and Shirin, Layla and Majnun, Seven Beauties, and Eskandar-nameh. Despite shifting genres and tones, they share a moral spine: human maturation and the subordination of power to justice. Treasury of Mysteries diagnoses social ills philosophically; Khosrow and Shirin probes the friction of passion, fidelity, and statecraft; Layla and Majnun renders with poignant lyricism the clash between inner freedom and social constraint.",
-                                        "Seven Beauties weaves symbol, storytelling, and political wisdom, while Eskandar-nameh gradually transforms a conqueror into a seeker of wisdom. Nizami's characters resist flat morality: they err, hesitate, suffer, and reckon with their choices.",
-                                        "Beneath the verse lies serious learning—astronomical imagery, medical awareness, geography, and music theory—keeping the Khamsa alive across centuries as a benchmark for dialogue and emulation."
-                                    ]
-                                }
-                            ]
-                        }
-                    }
-                },
-                {
-                    id: "khaqani", years: "1126–1199", image: "https://1k-cdn.com/resimler/yazarlar/343512_b8be2_1624942747.jpg",
-                    i18n: {
-                        az: {
-                            name: "Xaqani Şirvani",
-                            field: "Şair, mütəfəkkir, klassik poeziya",
-                            sections: [
-                                {
-                                    title: "Şirvan Mühiti, Fəlsəfi Qəsidə və Mənəvi Sərtlik",
-                                    paragraphs: [
-                                        "XII əsr Azərbaycan və Şərq ədəbiyyatının ən qüdrətli simalarından olan Əfzələddin Xaqani Şirvani klassik qəsidəni təkcə saray mədhiyyəsi çərçivəsindən çıxarıb onu dərin fəlsəfi, etik və hətta üsyankar düşüncə tribunasına çevirdi. Şamaxı və Şirvanşahlar sarayının mürəkkəb intellektual mühitində yetişən şair erkən yaşlarından elmlərə, astronomiyaya, təbabətə və fəlsəfəyə dərindən yiyələndi; onun misralarındakı sıxlıq və sərtlik məhz bu geniş erudisiyadan qaynaqlanır.",
-                                        "Xaqaninin yaradıcılığında saray həyatının parıltısı ilə mənəvi tənhalıq arasında kəskin gərginlik var. O, hakimiyyət dairələrinin riyakarlığını və maddi asılılığı tənqid etməkdən çəkinmədi; həbsdə keçirdiyi illər isə poeziyasını daha da sərtləşdirdi, onu daxili azadlıq və ləyaqət manifestinə çevirdi. Bu baxımdan Xaqani şeiri bəzən öz dövrünün poetik sərhədlərini aşan emosional və intellektual partlayış təsiri bağışlayır."
+                                        "Uzeyir Hajibeyli founded modern professional music in Azerbaijan as a composer, theorist, and publicist. Premiered in Baku in 1908, Layla and Majnun made history as the first opera in the Muslim East.",
+                                        "Fusing mugham with classical European forms, he authored Koroglu as well as the globally celebrated operettas If Not That One, Then This One and Arshin Mal Alan."
                                     ]
                                 },
                                 {
-                                    title: "«Töhfətül-İraqeyn», Mərsiyələr və Bədii Miras",
+                                    title: "Music Theory and the National Anthem",
                                     paragraphs: [
-                                        "«Töhfətül-İraqeyn» poeması Xaqaninin səyahət təcrübəsini, tarixi-coğrafi müşahidələrini və mənəvi bioqrafiyasını birləşdirən nadir əsərdir. Burada yol təkcə məkan dəyişikliyi deyil, insanın özünü sınadığı daxili məktəbdir; məscidlər, şəhərlər, səhralar və qarşılaşmalar şairin dünyagörüşünü dərinləşdirir.",
-                                        "Xaqaninin mərsiyələri — xüsusilə əmisi Kavafəddin, oğlu Rəşidəddin və həyat yoldaşı üçün yazdığı elegiyalar — klassik poeziyada ən təsirli psixoloji nümunələrdəndir. Sözün semantik sıxlığını maksimuma çatdıran metaforaları, elmi terminologiyanı bədii obrazla birləşdirən üslubu sonralar Nizami Gəncəvi başda olmaqla bir çox sənətkar üçün mühüm bədii-intellektual mühit yaratdı."
-                                    ]
-                                }
-                            ]
-                        },
-                        ru: {
-                            name: "Хагани Ширвани",
-                            field: "Поэт, мыслитель, классическая поэзия",
-                            sections: [
-                                {
-                                    title: "Среда Ширвана, философская касыда и нравственная строгость",
-                                    paragraphs: [
-                                        "Афзаладдин Хагани Ширвани — один из самых мощных голосов азербайджанской и восточной литературы XII века — вывел классическую касыду за пределы придворной лести, превратив её в трибуну философской, этической и нередко мятежной мысли. Сформировавшись в сложной интеллектуальной среде Шемахи и двора Ширваншахов, он рано овладел науками, астрономией, медициной и философией, откуда и рождается плотность его стиха.",
-                                        "В творчестве Хагани ощущается резкое напряжение между внешним блеском двора и внутренним одиночеством. Он не боялся обличать лицемерие власти и материальную зависимость, а годы тюремного заключения закалили его поэзию, сделав её манифестом достоинства и духовной свободы."
-                                    ]
-                                },
-                                {
-                                    title: "«Тухфат ал-Иракайн», элегии и художественное наследие",
-                                    paragraphs: [
-                                        "Поэма «Тухфат ал-Иракайн» соединяет путевой опыт, историко-географические наблюдения и духовную биографию поэта. Путь здесь — не просто смена мест, а внутреннее испытание, где города, дороги и встречи углубляют самопознание.",
-                                        "Его элегии — прежде всего оплакивание дяди Кавафаддина, сына Рашидаддина и супруги — принадлежат к сильнейшим образцам психологической лирики. Сложная метафорика и сплав научной лексики с поэтическим образом оказали заметное влияние на последующую традицию, включая эпоху Низами Гянджеви."
-                                    ]
-                                }
-                            ]
-                        },
-                        en: {
-                            name: "Khaqani Shirvani",
-                            field: "Poet, thinker, classical poetry",
-                            sections: [
-                                {
-                                    title: "Shirvan's Milieu, Philosophical Qasida, and Moral Rigor",
-                                    paragraphs: [
-                                        "Afzaladdin Khaqani Shirvani, a commanding figure of twelfth-century Azerbaijani and Eastern letters, lifted the qasida beyond courtly flattery into an arena of philosophical, ethical, and often defiant inquiry. Shaped by Shamakhi and the Shirvanshah court, he absorbed astronomy, medicine, and philosophy early, giving his verse its signature density and force.",
-                                        "A sharp tension runs through his work between courtly spectacle and inner solitude. He confronted hypocrisy and patronage pressures directly, and his imprisonment sharpened his poetry into an uncompromising testament of dignity."
-                                    ]
-                                },
-                                {
-                                    title: "Tuhfat al-Iraqayn, Elegies, and Poetic Legacy",
-                                    paragraphs: [
-                                        "Tuhfat al-Iraqayn fuses travel observation, historical geography, and spiritual autobiography, treating the journey as a crucible of self-knowledge.",
-                                        "His elegies—above all for his uncle Kavafaddin, his son Rashidaddin, and his wife—rank among the most poignant psychological verse of the era. By packing scientific imagery into dense metaphors, Khaqani helped shape the broader intellectual climate in which Nizami Ganjavi also wrote."
-                                    ]
-                                }
-                            ]
-                        }
-                    }
-                },
-                {
-                    id: "ajami", years: "c. 1126–1186", image: "https://sia.az/storage/2024/06/04/img-20240604-wa0002.jpg",
-                    i18n: {
-                        az: {
-                            name: "Əcəmi Naxçıvani",
-                            field: "Memarlıq, Azərbaycan memarlıq məktəbi",
-                            sections: [
-                                {
-                                    title: "Həndəsi Harmoniya və Monumental Konstruksiya",
-                                    paragraphs: [
-                                        "XII əsr Azərbaycan memarlığının ən böyük siması olan Əcəmi Əbubəkr oğlu Naxçıvani daş, bişmiş kərpic və firuzəyi kaşı ilə həndəsə arasında nadir tarazlıq yaratmış ustaddır. Onun adı ilə bağlı olan Yusif ibn Küseyir türbəsi və Möminə Xatun türbəsi Orta Şərq memarlıq tarixində konstruktiv dəqiqliyin, statik hesablamaların və estetik proporsiyanın zirvələrindən sayılır.",
-                                        "Əcəminin abidələrində həndəsi ornament səthi dolduran təsadüfi bəzək deyil; o, işıq-kölgə oyununu idarə edən, kərpicin fakturasını vurğulayan və binanın şaquli ucalığını gözdə canlandıran riyazi sistemdir. Xüsusilə Möminə Xatun türbəsinin onbucaqlı həcmi və kaşı-kərpic harmoniyası dövrünün mühəndis düşüncəsini açıq göstərir."
-                                    ]
-                                },
-                                {
-                                    title: "Epiqrafika və Naxçıvan Memarlıq Məktəbi",
-                                    paragraphs: [
-                                        "Əcəminin yaradıcılığında epiqrafika kompozisiyanın struktur elementidir. Kufi və nəsx xəttinin ritmi fasadın üfüqi və şaquli bölünməsi ilə birləşərək abidəyə həm sərt intizam, həm də sakit monumentallıq verir.",
-                                        "Onun qurduğu memarlıq məktəbi sonrakı əsrlərdə Azərbaycan şəhərsalma, qülləvari türbə memarlığı və dekorativ sənət ənənəsinin əsas istinad nöqtələrindən biri olaraq qaldı."
-                                    ]
-                                }
-                            ]
-                        },
-                        ru: {
-                            name: "Аджеми Нахчывани",
-                            field: "Архитектура, нахчыванская архитектурная школа",
-                            sections: [
-                                {
-                                    title: "Геометрическая гармония и монументальная конструкция",
-                                    paragraphs: [
-                                        "Аджеми Абубакр оглы Нахчывани — крупнейший зодчий Азербайджана XII века, создавший редкий баланс между камнем, обожжённым кирпичом, бирюзовыми изразцами и геометрией. Мавзолеи Юсифа ибн Кусейра и Момине-хатун относятся к вершинам конструктивной точности, инженерного расчёта и пропорций.",
-                                        "В его постройках геометрия выступает не случайным декором, а математической системой, управляющей светом и тенью и усиливающей вертикальный ритм объёма."
-                                    ]
-                                },
-                                {
-                                    title: "Эпиграфика и нахчыванская архитектурная школа",
-                                    paragraphs: [
-                                        "Эпиграфика у Аджеми является структурным элементом композиции: ритм надписей связывает членения фасада и придаёт памятнику спокойную монументальность.",
-                                        "Созданная им архитектурная школа надолго определила развитие башенных мавзолеев, градостроительства и декоративного искусства региона."
-                                    ]
-                                }
-                            ]
-                        },
-                        en: {
-                            name: "Ajami Nakhchivani",
-                            field: "Architecture, Nakhchivan architectural school",
-                            sections: [
-                                {
-                                    title: "Geometric Harmony and Monumental Structure",
-                                    paragraphs: [
-                                        "Ajami Abubakr oghlu Nakhchivani, the defining architect of twelfth-century Azerbaijan, achieved a rare balance of brick, glazed tile, and geometry. The Yusif ibn Kuseyir and Momine Khatun mausoleums stand among enduring benchmarks of structural clarity, load-bearing craft, and proportion.",
-                                        "Rather than filling space at random, his geometric patterns act as a mathematical armature governing light, shadow, and vertical ascent."
-                                    ]
-                                },
-                                {
-                                    title: "Epigraphy and the Nakhchivan School",
-                                    paragraphs: [
-                                        "In Ajami's facades, epigraphy works as a structural rhythm that anchors the elevation and lends quiet monumentality.",
-                                        "The school he anchored shaped tower-tomb architecture, urban building, and decorative craft across the region for centuries."
-                                    ]
-                                }
-                            ]
-                        }
-                    }
-                },
-                {
-                    id: "bakikhanov", years: "1794–1847", image: "https://turkistan.today/uploads/resized-images/2025/02/174047271820223084.webp",
-                    i18n: {
-                        az: {
-                            name: "Abbasqulu ağa Bakıxanov",
-                            field: "Tarix, coğrafiya, maarifçilik",
-                            sections: [
-                                {
-                                    title: "«Gülüstani-İrəm» və Elmi Tarixşünaslıq",
-                                    paragraphs: [
-                                        "XIX əsr Azərbaycan maarifçiliyinin banilərindən olan Abbasqulu ağa Bakıxanov tarix, coğrafiya, astronomiya, dilçilik və ədəbiyyatı elmi metodologiya ilə birləşdirən ensiklopedik alimdir. Onun «Gülüstani-İrəm» əsəri Şirvan, Bakı, Quba və Dağıstanın tarixini yazılı mənbələr, sikkələr, epiqrafik abidələr və səlnamələr əsasında sistemləşdirən ilk fundamental araşdırmalardan biridir.",
-                                        "Bakıxanov keçmişi yalnız hadisələr xronikası kimi deyil, səbəb-nəticə əlaqələri, mədəni təmaslar və coğrafi amillər prizmasından oxumağa çalışırdı; bu yanaşma onu ənənəvi salnaməçilikdən müasir tarixşünaslığa yaxınlaşdırır."
-                                    ]
-                                },
-                                {
-                                    title: "Pedaqogika, Təbiət Elmləri və Maarifçi İdeal",
-                                    paragraphs: [
-                                        "Bakıxanov həm də elmi populyarlaşdırma və pedaqoji düşüncəyə böyük önəm verirdi. «Kitabi-əsgəriyyə», «Kəşfül-qəraib» və «Təhzibül-əxlaq» kimi əsərlərində o, coğrafi-astronomik biliklərin yayılmasını, xarici dillərin öyrənilməsini və əxlaqi tərbiyəni cəmiyyətin tərəqqisi üçün vacib sayırdı.",
-                                        "Onun Qubadakı «Gülüstan» ədəbi-elmi məclisi bölgədə maarifçi mühitin formalaşmasında mühüm rol oynadı və sonrakı nəsil ziyalılar üçün intellektual körpü oldu."
-                                    ]
-                                }
-                            ]
-                        },
-                        ru: {
-                            name: "Аббаскулу ага Бакиханов",
-                            field: "История, география, просветительство",
-                            sections: [
-                                {
-                                    title: "«Гюлистани-Ирам» и научная историография",
-                                    paragraphs: [
-                                        "Аббаскулу ага Бакиханов — один из основоположников азербайджанского просветительства XIX века, соединивший историю, географию, астрономию, языкознание и литературу. Его труд «Гюлистани-Ирам» систематизировал историю Ширвана, Баку, Кубы и Дагестана на основе источников, монет, эпиграфики и хроник.",
-                                        "Он стремился видеть в прошлом не просто перечень событий, а узел причинно-следственных связей и географических факторов, приближая историографию к новым научным стандартам."
-                                    ]
-                                },
-                                {
-                                    title: "Педагогика, естественные науки и просветительский идеал",
-                                    paragraphs: [
-                                        "В сочинениях «Китаби-аскериййа», «Кашф ул-гараиб» и «Тахзиб ул-ахлак» Бакиханов связывал распространение научных знаний, языковое образование и нравственное воспитание с прогрессом общества.",
-                                        "Литературно-научный кружок «Гюлистан» в Кубе укрепил просветительскую среду и стал мостом для следующих поколений."
-                                    ]
-                                }
-                            ]
-                        },
-                        en: {
-                            name: "Abbasgulu aga Bakikhanov",
-                            field: "History, geography, Enlightenment",
-                            sections: [
-                                {
-                                    title: "Gulustani-Iram and Scientific Historiography",
-                                    paragraphs: [
-                                        "Abbasgulu aga Bakikhanov, a foundational figure of nineteenth-century Azerbaijani Enlightenment thought, brought history, geography, astronomy, linguistics, and literature into disciplined inquiry. Gulustani-Iram systematically documented Shirvan, Baku, Quba, and Dagestan using chronicles, coins, inscriptions, and archival records.",
-                                        "By tracing causal chains and geographic context rather than mere annals, he moved regional historiography toward modern scholarly standards."
-                                    ]
-                                },
-                                {
-                                    title: "Pedagogy, Natural Sciences, and Civic Ideal",
-                                    paragraphs: [
-                                        "Across Kitabi-Askariyya, Kashf al-Gharaib, and Tahdhib al-Akhlaq, he treated scientific literacy, language study, and ethical cultivation as essential drivers of social progress.",
-                                        "His Gulistan circle in Quba fostered an intellectual hub that linked traditional learning with reformist inquiry."
-                                    ]
-                                }
-                            ]
-                        }
-                    }
-                },
-                {
-                    id: "zardabi", years: "1842–1907", image: "https://i.pinimg.com/originals/a0/67/61/a06761bfa92ebcd97b38e092e50b0877.jpg",
-                    i18n: {
-                        az: {
-                            name: "Həsən bəy Zərdabi",
-                            field: "Mətbuat, təbiətşünaslıq, maarifçilik",
-                            sections: [
-                                {
-                                    title: "«Əkinçi» və Ana Dilində Elmi Publisistika",
-                                    paragraphs: [
-                                        "Həsən bəy Zərdabi Azərbaycan milli mətbuatının, elmi publisistikasının və ictimai maarifçiliyinin ən böyük simasıdır. 1875-ci ildə nəşrə başlayan «Əkinçi» qəzeti ana dilində kənd təsərrüfatı, təbiət elmləri, gigiyena, hüquq və ictimai məsələləri sadə, anlaşılan dildə cəmiyyətə çatdırdı.",
-                                        "«Əkinçi»nin əhəmiyyəti təkcə məlumat yaymaqda deyildi; o, Azərbaycan ədəbi və publisistik dilini kitabi-sxolastik ağırlıqdan azad edərək canlı xalq nitqi ilə elmi anlayışlar arasında körpü yaratdı."
-                                    ]
-                                },
-                                {
-                                    title: "Təbiətşünaslıq, Məktəb və İctimai Təşkilatlanma",
-                                    paragraphs: [
-                                        "Təbiətşünas alim kimi Zərdabi ekoloji düşüncəni, torpaq mədəniyyətini, aqronomiyanı və dünyəvi təhsili müdafiə edirdi. Bakıda ilk müsəlman xeyriyyə cəmiyyətinin və teatr hərəkatının təşəbbüskarlarından biri kimi o, mədəni yüksəlişi kollektiv institutlarla əlaqələndirirdi.",
-                                        "Onun fəaliyyəti göstərdi ki, elmi bilik yalnız dar elitanın deyil, bütün cəmiyyətin gündəlik həyatının və özünüdərkinin parçasına çevrilməlidir."
-                                    ]
-                                }
-                            ]
-                        },
-                        ru: {
-                            name: "Гасан бек Зардаби",
-                            field: "Печать, естествознание, просветительство",
-                            sections: [
-                                {
-                                    title: "«Экинчи» и научная публицистика на родном языке",
-                                    paragraphs: [
-                                        "Гасан бек Зардаби — ключевая фигура азербайджанской национальной печати, научной публицистики и общественного просвещения. Газета «Экинчи» (1875) доносила на родном языке знания по агрономии, естествознанию, гигиене и общественной жизни.",
-                                        "Её значение состояло не только в информировании: издание сблизило литературный и публицистический язык с живой речью и точными понятиями."
-                                    ]
-                                },
-                                {
-                                    title: "Естествознание, школа и общественная инициатива",
-                                    paragraphs: [
-                                        "Как естествоиспытатель Зардаби отстаивал светское образование, агрономию и бережное отношение к природе. Участие в благотворительных и театральных начинаниях Баку показывало его веру в силу общественных институтов.",
-                                        "Его путь доказал, что наука должна становиться частью повседневной жизни и самосознания всего общества."
-                                    ]
-                                }
-                            ]
-                        },
-                        en: {
-                            name: "Hasan bey Zardabi",
-                            field: "Press, natural sciences, Enlightenment",
-                            sections: [
-                                {
-                                    title: "Ekinchi and Mother-Tongue Scientific Journalism",
-                                    paragraphs: [
-                                        "Hasan bey Zardabi anchored Azerbaijani press history, scientific journalism, and civic enlightenment. Launching Ekinchi in 1875, he brought agronomy, natural science, hygiene, and public debate into accessible mother-tongue print.",
-                                        "Beyond reporting news, the paper bridged everyday speech and modern concepts, reshaping prose and public discourse."
-                                    ]
-                                },
-                                {
-                                    title: "Natural History, Schooling, and Civic Institutions",
-                                    paragraphs: [
-                                        "As a naturalist, he championed secular schooling, sound land use, and ecological awareness, while helping spark charitable and theatrical initiatives in Baku.",
-                                        "His career showed that scientific knowledge endures best when woven into everyday civic life rather than kept behind elite walls."
-                                    ]
-                                }
-                            ]
-                        }
-                    }
-                },
-                {
-                    id: "mammadaliyev", years: "1905–1961", image: "https://avatars.mds.yandex.net/i?id=92bed705dbc67d8d03da80a9547b0350c9b501f9-4564518-images-thumbs&n=13",
-                    i18n: {
-                        az: {
-                            name: "Yusif Məmmədəliyev",
-                            field: "Kimya, neft-kimya sənayesi",
-                            sections: [
-                                {
-                                    title: "Neft-Kimya Elmi, Strateji Kəşflər və Akademik Məktəb",
-                                    paragraphs: [
-                                        "XX əsr Azərbaycan elminin modernləşməsində Yusif Heydər oğlu Məmmədəliyevin rolu həm laboratoriya kəşfləri, həm də elmi institutların qurulması ilə ölçülür. Ordubaddan başlanan elmi yol onu qısa zamanda üzvi kimya və neft-kimya sahəsinin ən nüfuzlu simalarından birinə çevirdi. O, Azərbaycan neftinə sadəcə ənənəvi yanacaq mənbəyi kimi deyil, mürəkkəb kimyəvi sintezin və yüksək əlavə dəyərli sənayenin əsası kimi yanaşırdı.",
-                                        "Məmmədəliyevin ən tanınmış nailiyyətlərindən biri neft qazlarının emalı əsasında aviasiya üçün yüksək oktanlı yanacağın alınmasının yeni üsuludur. Bu tədqiqat İkinci Dünya müharibəsi dövründə tətbiqi elmin nə qədər həlledici strateji amil olduğunu göstərdi. Bununla yanaşı, onun katalitik alkilləşmə, aromatik karbohidrogenlərin sintezi, xlorlaşma və polimer kimyası istiqamətində apardığı işlər müasir neft-kimya texnologiyalarının nəzəri və praktiki bazasını möhkəmləndirdi.",
-                                        "Alimin fəaliyyəti təkcə kabinet və ya laboratoriya ilə məhdudlaşmırdı. Azərbaycan Elmlər Akademiyasının prezidenti və Bakı Dövlət Universitetinin rektoru kimi o, yeni elmi şöbələrin, laboratoriyaların və tədqiqat mərkəzlərinin formalaşmasına rəhbərlik etdi. Astrofizika, kosmik tədqiqatlar və şərqşünaslıq da daxil olmaqla bir sıra sahələrin institusional dəstəklənməsi onun geniş elmi baxışını ortaya qoyur.",
-                                        "Yusif Məmmədəliyevin irsi göstərir ki, böyük alim öz adını yalnız patent və məqalələrdə deyil, yetişdirdiyi kadrların və qurduğu elmi məktəblərin davamlılığında yaşadır."
-                                    ]
-                                }
-                            ]
-                        },
-                        ru: {
-                            name: "Юсиф Мамедалиев",
-                            field: "Химия, нефтехимическая промышленность",
-                            sections: [
-                                {
-                                    title: "Нефтехимия, стратегические открытия и академическая школа",
-                                    paragraphs: [
-                                        "Роль Юсифа Гейдаровича Мамедалиева в модернизации азербайджанской науки XX века измеряется как лабораторными открытиями, так и созданием научных институтов. Путь, начавшийся в Ордубаде, быстро сделал его одной из самых авторитетных фигур в органической химии и нефтехимии. К азербайджанской нефти он относился не просто как к традиционному топливу, а как к основе сложного химического синтеза и высокотехнологичной промышленности.",
-                                        "Одно из самых известных его достижений — новый способ получения высокооктанового авиационного топлива из нефтяных газов. В годы Второй мировой войны эта работа наглядно показала, насколько решающим стратегическим фактором является прикладная наука. Наряду с этим его исследования по каталитическому алкилированию, синтезу ароматических углеводородов, хлорированию и химии полимеров укрепили теоретическую и практическую базу современной нефтехимии.",
-                                        "Деятельность учёного не ограничивалась кабинетом или лабораторией. На постах президента Академии наук Азербайджана и ректора Бакинского государственного университета он руководил созданием новых отделов, лабораторий и исследовательских центров. Институциональная поддержка астрофизики, космических исследований и востоковедения раскрывает широту его научного горизонта.",
-                                        "Наследие Юсифа Мамедалиева показывает, что крупный учёный сохраняет своё имя не только в патентах и статьях, но и в устойчивости подготовленных кадров и научных школ."
-                                    ]
-                                }
-                            ]
-                        },
-                        en: {
-                            name: "Yusif Mammadaliyev",
-                            field: "Chemistry, petrochemicals",
-                            sections: [
-                                {
-                                    title: "Petrochemical Science, Strategic Breakthroughs, and Academic Schools",
-                                    paragraphs: [
-                                        "Yusif Heydar oghlu Mammadaliyev's role in modernizing twentieth-century Azerbaijani science rests on both laboratory breakthroughs and institution-building. Starting from Ordubad, his path quickly made him a leading authority in organic chemistry and petrochemistry, treating Azerbaijani oil not merely as fuel, but as a foundation for complex chemical synthesis and higher-value industry.",
-                                        "Among his best-known achievements is a method for producing high-octane aviation fuel from refinery gases—a clear demonstration during World War II of applied science as a decisive strategic asset. His work on catalytic alkylation, aromatic hydrocarbon synthesis, chlorination, and polymer chemistry further anchored modern petrochemical engineering.",
-                                        "His influence extended far beyond the bench. As President of the Azerbaijan Academy of Sciences and Rector of Baku State University, he helped establish departments, laboratories, and research centers across disciplines including astrophysics, space studies, and Oriental studies.",
-                                        "Mammadaliyev's legacy endures not only in patents and papers, but in the continuity of the researchers and scientific schools he cultivated."
-                                    ]
-                                }
-                            ]
-                        }
-                    }
-                },
-                {
-                    id: "zadeh", years: "1921–2017", image: "https://avatars.dzeninfra.ru/get-zen_doc/3001030/pub_5ed0d82fe45c590ae627db6e_5ed0d9520716447d3111de36/scale_1200",
-                    i18n: {
-                        az: {
-                            name: "Lütfi Zadə",
-                            field: "Riyaziyyat, kompüter elmləri, süni intellekt",
-                            sections: [
-                                {
-                                    title: "Qeyri-Səlis Məntiq, Qeyri-Müəyyənlik və Müasir Hesablama",
-                                    paragraphs: [
-                                        "Lütfəli Rəhim oğlu Ələsgərzadə (Lütfi Zadə) dünya elmində klassik məntiqin, idarəetmə nəzəriyyəsinin və kompüter elmlərinin sərhədlərini genişləndirmiş alimdir. Bakıda başlayan həyat yolu onu İran və ABŞ-ın aparıcı elmi mərkəzlərinə, nəhayət Kaliforniya Universitetinin (Berkli) professorluq kürsünə gətirib çıxardı.",
-                                        "1965-ci ildə irəli sürdüyü qeyri-səlis məntiq (Fuzzy Logic) nəzəriyyəsi XX əsrin ən mühüm konseptual dönüşlərindən biri oldu. Uzun müddət mühəndislik və riyaziyyat dünyanı sərt ikiliklə — «doğru və ya yalan», «0 və ya 1» — modelləşdirməyə çalışırdı. Lakin real həyatın böyük hissəsi, insan dili və qərarvermə prosesləri dəqiq sərhədlərdən çox dərəcəlilik və qeyri-müəyyənlik ehtiva edir. Zadə bu qeyri-müəyyənliyi elmi zəiflik kimi yox, dəqiq riyazi dilin mövzusu kimi qəbul etdi.",
-                                        "Qeyri-səlis çoxluqlar və idarəetmə qaydaları sayəsində sistemlər tam dəqiq ölçmə olmadığı hallarda belə sabit və çevik işləyə bildi. Bu yanaşma sonradan süni intellekt arxitekturalarında, aviasiya və nəqliyyat idarəetməsində, tibbi diaqnostikada, optik sistemlərdə, kondisionerlərdə və sənaye avtomatlaşdırmasında geniş tətbiq tapdı. Sonrakı illərdə inkişaf etdirdiyi hesablama intellekti və zərif məntiq (soft computing) konsepsiyaları müasir texnologiyaların fəlsəfi və riyazi əsaslarını yeniləməyə davam edir."
-                                    ]
-                                }
-                            ]
-                        },
-                        ru: {
-                            name: "Лютфи Заде",
-                            field: "Математика, информатика, искусственный интеллект",
-                            sections: [
-                                {
-                                    title: "Нечёткая логика, неопределённость и современные вычисления",
-                                    paragraphs: [
-                                        "Лютфали Рагим оглы Алескерзаде (Лютфи Заде) — учёный, раздвинувший границы классической логики, теории управления и информатики. Жизненный путь, начавшийся в Баку, привёл его в ведущие научные центры Ирана и США, а затем на профессорскую кафедру Калифорнийского университета в Беркли.",
-                                        "Выдвинутая им в 1965 году теория нечёткой логики (Fuzzy Logic) стала одним из ключевых концептуальных сдвигов XX века. Долгое время инженерия и математика стремились описывать мир через жёсткую бинарность — «истина или ложь», «0 или 1». Однако значительная часть реальности, человеческого языка и процессов принятия решений содержит не столько резкие границы, сколько степень и неопределённость. Заде воспринял эту неопределённость не как слабость науки, а как предмет точного математического языка.",
-                                        "Благодаря нечётким множествам и правилам управления системы смогли работать устойчиво и гибко даже при отсутствии абсолютно точных измерений. Этот подход нашёл широкое применение в архитектурах искусственного интеллекта, управлении авиацией и транспортом, медицинской диагностике, оптике, климатических системах и промышленной автоматизации. Развитые им позже концепции вычислительного интеллекта и мягких вычислений (soft computing) продолжают обновлять философские и математические основания современных технологий."
-                                    ]
-                                }
-                            ]
-                        },
-                        en: {
-                            name: "Lotfi A. Zadeh",
-                            field: "Mathematics, computer science, AI",
-                            sections: [
-                                {
-                                    title: "Fuzzy Logic, Uncertainty, and Modern Computation",
-                                    paragraphs: [
-                                        "Lotfali Rahim oghlu Askar-Zadeh (Lotfi A. Zadeh) expanded the boundaries of classical logic, control theory, and computer science. A life that began in Baku led him through major research centers in Iran and the United States to a professorship at the University of California, Berkeley.",
-                                        "Introduced in 1965, fuzzy logic marked one of the major conceptual shifts of the twentieth century. Engineering and mathematics had long tried to model the world through strict binaries—true or false, zero or one—yet much of reality, human language, and decision-making involves degree and ambiguity. Zadeh treated uncertainty not as a flaw to hide, but as a subject for rigorous mathematics.",
-                                        "Through fuzzy sets and control rules, systems gained stability and adaptability even without exact measurements. The framework found broad use in artificial intelligence architectures, aerospace and transit control, medical diagnostics, optics, climate systems, and industrial automation—while his later work on soft computing continues to shape modern technology."
+                                        "Hajibeyli composed the music for the National Anthem of Azerbaijan. His foundational treatise Principles of Azerbaijani Folk Music (1945) systematically codified the theory of mugham.",
+                                        "He also anchored the conservatory, symphony orchestra, and generations of Azerbaijani musicians."
                                     ]
                                 }
                             ]
                         }
                     }
                 }
-            ];
-
-            const grid = document.getElementById("cardsGrid");
-            const listView = document.getElementById("listView");
-            const detailView = document.getElementById("detailView");
-            const searchInput = document.getElementById("searchInput");
-            const suggestions = document.getElementById("suggestions");
-
-            function applyUIText() {
-                const t = UI_TEXT[currentLang] || UI_TEXT.az;
-                document.documentElement.lang = currentLang;
-                document.title = t.title;
-                document.getElementById("heroTitle").textContent = t.heroTitle;
-                document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
-                searchInput.placeholder = t.searchPlaceholder;
-                document.getElementById("backBtn").textContent = t.backBtn;
-                document.getElementById("footerText").textContent = t.footer;
-                document.querySelectorAll(".lang-btn").forEach(function (b) {
-                    b.classList.toggle("active", b.dataset.lang === currentLang);
-                });
-            }
-
-            function renderCards() {
-                grid.innerHTML = scholars.map(function (s) {
-                    const c = s.i18n[currentLang] || s.i18n.az;
-                    return (
-                        '<div class="card" data-id="' + s.id + '">' +
-                            '<img src="' + s.image + '" alt="' + c.name + '" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'">' +
-                            '<div class="card-body">' +
-                                '<span class="card-tag">' + c.field.split(",")[0] + '</span>' +
-                                '<h3 class="card-title">' + c.name + '</h3>' +
-                                '<p class="card-years">' + s.years + '</p>' +
-                            '</div>' +
-                        '</div>'
-                    );
-                }).join("");
-            }
-
-            function openScholar(id) {
-                const s = scholars.find(function (x) { return x.id === id; });
-                if (!s) return;
-                const c = s.i18n[currentLang] || s.i18n.az;
-                currentId = id;
-
-                document.getElementById("detailName").textContent = c.name;
-                document.getElementById("detailMeta").textContent = s.years + " · " + c.field;
-                document.getElementById("detailText").innerHTML = c.sections.map(function (sec) {
-                    return "<h3>" + sec.title + "</h3>" + sec.paragraphs.map(function (p) { return "<p>" + p + "</p>"; }).join("");
-                }).join("");
-
-                const img = document.getElementById("detailImg");
-                img.onerror = function () { img.onerror = null; img.src = FALLBACK; };
-                img.src = s.image;
-                img.alt = c.name;
-                document.getElementById("detailCaption").textContent = c.name;
-
-                listView.style.display = "none";
-                detailView.style.display = "block";
-                window.scrollTo({ top: 0, behavior: "smooth" });
-            }
-
-            function goHome() {
-                currentId = null;
-                detailView.style.display = "none";
-                listView.style.display = "block";
-                window.scrollTo({ top: 0, behavior: "smooth" });
-            }
-
-            grid.addEventListener("click", function (e) {
-                const card = e.target.closest(".card[data-id]");
-                if (card) openScholar(card.dataset.id);
-            });
-
-            document.getElementById("backBtn").addEventListener("click", goHome);
-            document.getElementById("homeLogo").addEventListener("click", goHome);
-
-            document.querySelectorAll(".lang-btn").forEach(function (btn) {
-                btn.addEventListener("click", function () {
-                    currentLang = btn.dataset.lang;
-                    try { localStorage.setItem("haqaz_lang", currentLang); } catch (_) {}
-                    applyUIText();
-                    renderCards();
-                    if (currentId) openScholar(currentId);
-                });
-            });
-
-            searchInput.addEventListener("input", function () {
-                const q = searchInput.value.trim().toLowerCase();
-                if (!q) { suggestions.classList.remove("open"); return; }
-                const hits = scholars.filter(function (s) {
-                    const c = s.i18n[currentLang] || s.i18n.az;
-                    return c.name.toLowerCase().includes(q) || c.field.toLowerCase().includes(q);
-                });
-                suggestions.innerHTML = hits.map(function (s) {
-                    const c = s.i18n[currentLang] || s.i18n.az;
-                    return '<div class="suggestion-item" data-id="' + s.id + '">' + c.name + " · " + c.field + "</div>";
-                }).join("");
-                suggestions.classList.add("open");
-            });
-
-            suggestions.addEventListener("click", function (e) {
-                const item = e.target.closest(".suggestion-item[data-id]");
-                if (!item) return;
-                suggestions.classList.remove("open");
-                searchInput.value = "";
-                openScholar(item.dataset.id);
-            });
-
-            document.addEventListener("click", function (e) {
-                if (!e.target.closest(".search-wrap")) suggestions.classList.remove("open");
-            });
-
-            applyUIText();
-            renderCards();
-        })();
-    </script>
-</body>
-</html>
